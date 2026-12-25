@@ -29,7 +29,7 @@
 - [flight_ui.tsv](flight_ui.tsv)：指令選單與飛行提示。
 - [radio_names.tsv](radio_names.tsv)：說話者。未收錄的名稱維持英文。
 - [gui.tsv](gui.tsv)：任務之間的介面、導航圖與座艙文字，依類別收錄。值與數字由遊戲填入，只譯標籤與名稱。原文結尾的 `()` 表示機砲，用來區分同名的飛彈。
-- [pliers.tsv](pliers.tsv)：「老虎鉗」的戰機與武器解說。
+- [pliers.tsv](pliers.tsv)：「老虎鉗」的戰機與武器解說。遊戲沒有用到，僅供參考。
 
 一句話常拆成數則連續顯示，每則各自要能讀懂，語序可跨則調整。
 

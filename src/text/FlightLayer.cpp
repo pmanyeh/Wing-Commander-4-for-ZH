@@ -254,14 +254,17 @@ bool guiPicture(const DRAW_BUFFER_MAIN* buffer) {
 }
 
 void addGui(DRAW_BUFFER_MAIN* buffer, LONG x, LONG y, DWORD font, char* text, BYTE* palette, std::wstring zh,
-            float anchor = 0, bool colon = false) {
+            float anchor = 0, bool colon = false, bool fixed = false) {
     wc::gui::Item item;
     item.x = buffer->rc.left + x;
     item.y = buffer->rc.top + y;
     item.width = textWidth(font, text);
     item.height = LONG(reinterpret_cast<const DWORD*>(font)[2]);
     item.size = (std::min)((std::max)(float(item.height), guiMin), screenMax);
-    item.anchor = std::abs(item.x * 2 + item.width - GUI_WIDTH) <= 2 ? .5f : anchor;
+    // Hints and questions stand in the middle of the screen. The loadout's figures
+    // and the lines of a briefing may end up there by chance; these stay where they start.
+    const bool centred = !fixed && std::abs(item.x * 2 + item.width - GUI_WIDTH) <= 2;
+    item.anchor = centred ? .5f : anchor;
     float ems = .3f;
     for (wchar_t c : zh) ems += units(c);
     const size_t mark = zh.find(L'\uFF1A');
@@ -342,7 +345,9 @@ void drawGui(DRAW_BUFFER_MAIN* buffer, LONG x, LONG y, DWORD font, char* text, B
     static const std::set<DWORD> middle{0x43186A, 0x431B41, 0x47457C, 0x453294, 0x45AC99};
     // A pilot's record: the colons stand above each other.
     static const std::set<DWORD> record{0x475BAB, 0x475C0F, 0x475C6D, 0x475CE2, 0x475DA8, 0x475E66, 0x475F25, 0x476022};
-    addGui(buffer, x, y, font, text, palette, std::move(zh), middle.count(site) ? .5f : 0.f, record.count(site) != 0);
+    const bool loadout = site >= 0x431800 && site < 0x432000;
+    addGui(buffer, x, y, font, text, palette, std::move(zh), middle.count(site) ? .5f : 0.f, record.count(site) != 0,
+           loadout || record.count(site));
 }
 
 // The briefing for the first or second wing. The game has broken it into lines,
@@ -386,7 +391,7 @@ void drawBrief(BYTE* owner, DRAW_BUFFER_MAIN* buffer, LONG x, LONG y, DWORD font
                 for (LONG i = 0; i < scroll + row; ++i) typed -= (std::min)(typed, chinese[i].size());
                 zh = chinese[scroll + row].substr(0, typed);
             }
-            return addGui(buffer, x, y, font, text, palette, std::move(zh));
+            return addGui(buffer, x, y, font, text, palette, std::move(zh), 0, false, true);
         }
     }
     wc4_draw_text_to_buff(buffer, x, y, font, text, palette);

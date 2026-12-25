@@ -23,7 +23,7 @@ SCREENS = {"主選單": ("Language.tre", 1757), "設定": ("Language.tre", 1761)
 # The other spoken entries are dialogue choices, the mechanic's hangar tips,
 # and an older transcript of the movies. None of them is shown in flight.
 RADIO = {*range(1605), *range(1723, 1741)}
-TIPS = range(1675, 1723)  # Pliers on ships and weapons
+TIPS = range(1675, 1723)  # Pliers on ships and weapons: no voice files, never shown
 # Text between the missions: categories of gui.tsv that must match these records.
 # Ship guns come from Gameflow.tre 45, ship and missile names from the program.
 L, M = "Language.tre", "Wc4misc.tre"
