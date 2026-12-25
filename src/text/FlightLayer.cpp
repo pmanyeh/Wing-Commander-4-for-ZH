@@ -312,10 +312,13 @@ bool drawCockpit(DRAW_BUFFER_MAIN* buffer, LONG x, LONG y, DWORD font, char* tex
         const float size = std::round((std::max)(12.f, (std::min)((std::max)(high, guiMin - 1), screenMax) * sy));
         DrawSurface* pixels = raster(zh, size, menuOutline * sy, inkColor(font, text, palette), false, UINT(GUI_WIDTH * sx));
         float px = (x + indent) * sx;
-        if (std::abs(x * 2 + width - GUI_WIDTH) <= 6) {
+        // Warnings such as [ EJECTING ] are only roughly in the middle in English.
+        const bool warning = *text == '[';
+        const bool middle = std::abs(x * 2 + width - GUI_WIDTH) <= (warning ? 24 : 6);
+        if (middle || warning) {
             float ems = 0;
             for (wchar_t c : zh) ems += units(c);
-            px = GUI_WIDTH * .5f * sx - ems * size * .5f;
+            px = (middle ? GUI_WIDTH * .5f : x + width * .5f) * sx - ems * size * .5f;
         }
         frame.push_back({pixels, std::round(left + px), std::round(top + (y + high * .5f) * sy - pixels->GetHeight() * .5f)});
         return true;
