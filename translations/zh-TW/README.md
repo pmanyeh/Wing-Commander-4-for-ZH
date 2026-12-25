@@ -1,0 +1,18 @@
+# 《銀河飛將 IV》正體中文翻譯規範
+
+沿用[三代的翻譯規範](https://github.com/pmanyeh/Wing-Commander-3-for-ZH/blob/main/translations/zh-TW/README.md)，讓系列譯名與體例一致。
+
+## 譯名
+
+依序採用[一代正體中文版對照表](https://github.com/lightgreentw/wc1_CHT)、三代譯名、四代新譯。結果記在[譯名表](glossary.tsv)，標「暫譯」者尚待校定。軍階與身分以四代原文為準，三代譯名表的「用法」欄可能是三代當時的職務。
+
+飛官呼號一律加全形引號「」，標點、軍階留在引號外。真名、姓氏與艦名不加。
+
+## 影片字幕
+
+- 存成 UTF-8 的 `subtitles/<影片名>.zh-TW.srt`，檔名用小寫。
+- 每則最多兩行，每行最多 24 字，每秒最多 8 字（不計標點）。
+- 開始時間沿用英文檔。原檔是由每秒 15 格的遊戲資料轉成，合併字幕時保留第一則的開始時間。
+- 原檔的空白字幕只用來清除畫面，中文檔不保留。
+
+`python tools/movie_test.py "<WC4_Enhanced>" <影片名> --check-only` 會檢查以上規則、時間重疊與字型缺字。

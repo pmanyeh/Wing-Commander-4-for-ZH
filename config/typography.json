@@ -1,0 +1,10 @@
+{
+  "font": "D:/git/Fonts/jf-openhuninn-2.1.ttf",
+  "family": "jf-openhuninn-2.1",
+  "notices": ["jf-openhuninn-2.1-OFL.txt", "Apache-2.0.txt"],
+  "sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
+  "reference_height": 1080,
+  "roles": {
+    "subtitle": {"size": 48, "outline": 3, "color": "FFFFFF", "bottom": 60}
+  }
+}
