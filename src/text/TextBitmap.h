@@ -4,9 +4,17 @@
 #include <vector>
 
 namespace wc {
+// WIC needs COM. The game thread can already own an STA or MTA.
+struct Apartment {
+    HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    Apartment() { if (hr != RPC_E_CHANGED_MODE) checked(hr); }
+    ~Apartment() { if (SUCCEEDED(hr)) CoUninitialize(); }
+};
+
 // DirectWrite draws into a transparent WIC bitmap at the final output size.
 template<class Paint>
 std::vector<BYTE> textBitmap(UINT width, UINT height, Paint paint) {
+    Apartment apartment;
     ComPtr<IWICImagingFactory> wic;
     checked(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
                              IID_PPV_ARGS(&wic)));

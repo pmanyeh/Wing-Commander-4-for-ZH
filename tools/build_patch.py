@@ -11,6 +11,7 @@ import shutil
 import subprocess
 
 import choices
+import flight
 import stage_game
 
 ROOT = stage_game.ROOT
@@ -61,6 +62,23 @@ def patch_choices(src):
     replace(display, "static void Surfaces_Destroy() {\n", "static void Surfaces_Destroy() {\n    ResetMovieChoices();\n")
 
 
+def patch_flight(src):
+    display, dx11 = src / "Mod_Display.cpp", src / "Display_DX11_Functions.cpp"
+    replace(src / "dllmain.cpp", '#include "modifications.h"\n', '#include "modifications.h"\n#include "FlightLayer.h"\n')
+    replace(src / "dllmain.cpp", "    WC4W_Setup();\n", "    WC4W_Setup();\n    InstallFlightText();\n")
+    keyboard = src / "Mod_Keyboard.cpp"
+    replace(keyboard, '#include "input_config.h"\n', '#include "input_config.h"\n#include "FlightLayer.h"\n')
+    replace(keyboard, "    wc4_draw_text_to_buff(p_toBuff, x, y, unk1, text_buff, p_pal_offsets);\n",
+            "    DrawCommMenuRow(p_toBuff, x, y, unk1, text_buff, p_pal_offsets);\n")
+    replace(display, '#include "modifications.h"\n', '#include "modifications.h"\n#include "FlightLayer.h"\n')
+    clear = "        memset(pbuffer_space_2D, 0xFF, buffer_space_2D_pitch * GUI_HEIGHT);\n"
+    replace(display, clear, clear + "    BeginFlightText();\n")
+    replace(dx11, '#include "ChoiceText.h"\n', '#include "ChoiceText.h"\n#include "FlightLayer.h"\n')
+    replace(dx11, "        PresentMovieChoices();\n",
+            "        PresentMovieChoices();\n    if (present_type == PRESENT_TYPE::space)\n        PresentFlightText();\n")
+    replace(dx11, "    ResetMovieChoices();\n", "    ResetMovieChoices();\n    ResetFlightText();\n")
+
+
 def main():
     for repo, commit in PINS.items():
         if git(repo, "rev-parse", "HEAD").strip() != commit or git(repo, "status", "--porcelain"):
@@ -102,20 +120,23 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
 """)
 
     (src / "ChoiceTable.h").write_text(choices.header(stage_game.COPY, config, font_file), "ascii")
+    (src / "FlightTable.h").write_text(flight.header(stage_game.COPY, config, font_file), "ascii")
     patch_choices(src)
+    patch_flight(src)
 
     sdk = REF / "vlc-3.0.21/sdk"
     vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
     vs = subprocess.run([vswhere, "-latest", "-products", "*", "-property", "installationPath"],
                         check=True, capture_output=True, text=True).stdout.strip()
     libs = " ".join(f"{lib}.lib" for lib in LIBS)
+    checks = "".join(f"""cl /nologo /std:c++17 /EHsc /MT /Fo"{OUT}\\{name}.obj" /Fe"{OUT}\\{name}.exe" "{ROOT}\\tools\\{name}.cpp" || exit /b 1
+"{OUT}\\{name}.exe" || exit /b 1
+""" for name in ("check_choice", "check_flight"))
     # Flags follow upstream's "Release DVD". /sdl is required: it clears pointer
     # members that upstream leaves uninitialised, and without it the game crashes.
     (OUT / "build.cmd").write_text(f"""@echo off
 call "{vs}\\VC\\Auxiliary\\Build\\vcvars32.bat" -vcvars_ver=14.44 >nul || exit /b 1
-cl /nologo /std:c++17 /EHsc /MT /Fo"{OUT}\\check_choice.obj" /Fe"{OUT}\\check_choice.exe" "{ROOT}\\tools\\check_choice.cpp" || exit /b 1
-"{OUT}\\check_choice.exe" || exit /b 1
-cd /d "{src}" || exit /b 1
+{checks}cd /d "{src}" || exit /b 1
 rc /nologo /c1252 joystick_config.rc || exit /b 1
 rc /nologo /c1252 version.rc || exit /b 1
 cl /nologo /MP /std:c++17 /source-charset:windows-1252 /EHsc /sdl /O2 /Oi /Gy /GL /MD /LD /permissive- /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /DVERSION_WC4_DVD /DWIN32 /DNDEBUG /DWC4WEN_EXPORTS /D_WINDOWS /D_USRDLL /DUNICODE /D_UNICODE /I"{sdk}\\include" /I"{REF}\\libvlcpp" *.cpp joystick_config.res version.res /link /LIBPATH:"{sdk}\\lib" /DEF:exports.def /OUT:dwrap.dll /SUBSYSTEM:WINDOWS /SAFESEH:NO /LTCG /OPT:REF /OPT:ICF {libs} || exit /b 1

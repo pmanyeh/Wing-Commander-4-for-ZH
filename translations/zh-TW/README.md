@@ -22,3 +22,13 @@
 [choices.tsv](choices.tsv) 依編號與分支收錄。選項是布萊爾的內心想法，譯文要短，並與選擇後說出口的台詞相符。遊戲以英文原文查表，相同的原文只能有一種譯文；未收錄的選項維持英文。
 
 `python tools/choices.py "<WC4_Enhanced>"` 會核對原文、檢查缺字並列出未譯項目。
+
+## 空戰通訊
+
+- [radio.tsv](radio.tsv)：台詞，依資源編號與句序收錄。原文開頭的 `*名稱:` 不必譯。遊戲以英文原文查表，相同的原文只能有一種譯文。
+- [flight_ui.tsv](flight_ui.tsv)：指令選單與飛行提示。
+- [radio_names.tsv](radio_names.tsv)：說話者。未收錄的名稱維持英文。
+
+一句話常拆成數則連續顯示，每則各自要能讀懂，語序可跨則調整。
+
+`python tools/flight.py "<WC4_Enhanced>"` 會核對原文、檢查缺字並顯示進度；加 `--left` 列出未譯台詞。

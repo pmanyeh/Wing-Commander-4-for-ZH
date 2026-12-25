@@ -20,14 +20,6 @@
 
 namespace {
 using wc::ChoiceStyle;
-using wc::checked;
-
-// WIC needs COM. The game thread can already own an STA or MTA.
-struct Apartment {
-    HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    Apartment() { if (hr != RPC_E_CHANGED_MODE) checked(hr); }
-    ~Apartment() { if (SUCCEEDED(hr)) CoUninitialize(); }
-};
 
 struct Label {
     const wchar_t* text = nullptr;
@@ -46,7 +38,6 @@ std::mutex mutex;
 Option options[2];
 
 Label raster(const wchar_t* text, bool top, ChoiceStyle style, LONG movieHeight) {
-    Apartment apartment;
     static const wc::FontLayer font(choiceFont, choiceFamily);
     const float scale = clientHeight / referenceHeight;
     const float size = (std::max)(18.f, choiceSize * scale);
