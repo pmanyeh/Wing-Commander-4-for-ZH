@@ -31,6 +31,13 @@ using Key = std::tuple<std::wstring, int, unsigned>; // text, pixel size, colour
 std::map<Key, Cached> cache;
 struct Draw { DrawSurface* pixels; float x, y; };
 std::vector<Draw> frame; // one cockpit frame; can be presented more than once
+
+struct Screen {
+    bool open = false, drawing = false;
+    std::vector<Draw> text;
+    std::unique_ptr<DrawSurface> cursor;
+    bool cursorShown = false;
+} screen;
 unsigned generation = 0;
 Underlay underlay;
 
@@ -41,7 +48,7 @@ const Table& table() {
 
 // The HUD tint depends on the ship. Let the game draw the row into a scratch
 // buffer and use the palette colour of its most common ink.
-unsigned inkColor(DWORD font, char* text, BYTE* palette) {
+unsigned inkColor(DWORD font, char* text, BYTE* palette, bool fresh = false) {
     static std::map<std::pair<BYTE*, BYTE>, std::pair<unsigned, unsigned>> known;
     static BYTE scratch[48][GUI_WIDTH];
     std::memset(scratch, 0xFF, sizeof scratch);
@@ -53,7 +60,7 @@ unsigned inkColor(DWORD font, char* text, BYTE* palette) {
     count[0xFF] = 0;
     const BYTE ink = BYTE(std::max_element(count, count + 256) - count);
     auto& entry = known[{palette, ink}];
-    if (!entry.second || generation - entry.first > 60) { // palettes change between ships
+    if (fresh || !entry.second || generation - entry.first > 60) { // palettes change between ships
         const unsigned rgb = main_pal ? main_pal->GetColour(ink) & 0xFFFFFF : 0;
         entry = {generation, rgb ? rgb : menuFallback};
     }
@@ -130,6 +137,89 @@ void draw(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BY
     }
 }
 
+int textWidth(DWORD font, const char* text) {
+    static const auto charWidth = reinterpret_cast<int(*)(DWORD, int)>(0x4911F3);
+    int width = 0;
+    for (; *text; ++text) width += charWidth(font, *text);
+    return width;
+}
+
+// Text items of the settings screens. The game redraws all of them every frame.
+template<bool shadow>
+void drawScreen(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BYTE* palette) {
+    if (screen.open && !screen.drawing) {
+        screen.text.clear();
+        screen.drawing = true;
+        ++generation;
+    }
+    if (screen.open && surface_gui && font && text && x < GUI_WIDTH && y < GUI_HEIGHT && screen.text.size() < 200) {
+        try {
+            const std::wstring zh = table().screen(text);
+            if (!zh.empty()) {
+                if (shadow) return; // our text has its own outline
+                float left, top, sx, sy;
+                surface_gui->GetPosition(&left, &top);
+                surface_gui->GetScaledPixelDimensions(&sx, &sy);
+                const float height = float(reinterpret_cast<const DWORD*>(font)[2]);
+                const float size = std::round((std::max)(12.f, (std::min)(height, screenMax) * sy));
+                const int width = textWidth(font, text);
+                DrawSurface* pixels = raster(zh, size, screenOutline * sy, inkColor(font, text, palette, true),
+                                             false, UINT(GUI_WIDTH * sx));
+                const bool centered = std::abs(int(x) * 2 + width - GUI_WIDTH) <= 2;
+                const float px = centered ? left + (GUI_WIDTH * sx - pixels->GetWidth()) * .5f : left + x * sx;
+                screen.text.push_back({pixels, std::round(px),
+                                       std::round(top + (y + height * .5f) * sy - pixels->GetHeight() * .5f)});
+                return;
+            }
+            static std::set<std::string> seen;
+            if (!shadow && seen.insert(text).second) Debug_Info("Untranslated screen text: %.120s", text);
+        } catch (...) {
+            cache.clear();
+            screen.text.clear();
+            Debug_Info_Error("Could not draw Chinese screen text, using the original: %.120s", text);
+        }
+    }
+    wc4_draw_text_to_buff(buffer, x, y, font, text, palette);
+}
+
+// Our text lies over the game's picture, so the pointer has to be drawn again
+// on top. Pixels that come out the same on two backgrounds belong to it.
+LONG drawCursor(DRAW_BUFFER_MAIN* buffer, void* shape, DWORD index, DWORD x, DWORD y) {
+    const LONG result = wc4_shape_draw(buffer, shape, index, x, y);
+    screen.cursorShown = false;
+    if (!screen.open || !surface_gui || !main_pal || !shape) return result;
+    constexpr LONG side = 96, margin = 32;
+    static BYTE image[2][side][side];
+    static unsigned pixels[side][side];
+    for (int i = 0; i < 2; ++i) {
+        std::memset(image[i], i ? 0xFF : 0, sizeof image[i]);
+        DRAW_BUFFER db{image[i][0], {side - 1, side - 1, 0, 0}};
+        DRAW_BUFFER_MAIN target{&db, {0, 0, side - 1, side - 1}};
+        wc4_shape_draw(&target, shape, index, margin, margin);
+    }
+    unsigned color[256]{};
+    for (LONG row = 0; row < side; ++row) for (LONG col = 0; col < side; ++col) {
+        const BYTE ink = image[0][row][col];
+        const bool drawn = ink == image[1][row][col];
+        if (drawn && !color[ink]) color[ink] = main_pal->GetColour(ink) | 0xFF000000; // slow to read
+        pixels[row][col] = drawn ? color[ink] : 0;
+    }
+    if (!screen.cursor) {
+        auto cursor = std::make_unique<DrawSurface>(0.f, 0.f, side, side, 32, 0);
+        if (!cursor->isTexture()) return result;
+        cursor->Set_Default_SamplerState(pd3dPS_SamplerState_Point);
+        screen.cursor = std::move(cursor);
+    }
+    GetD3dDeviceContext()->UpdateSubresource(screen.cursor->GetTexture(), 0, nullptr, pixels, side * 4, 0);
+    float left, top, sx, sy;
+    surface_gui->GetPosition(&left, &top);
+    surface_gui->GetScaledPixelDimensions(&sx, &sy);
+    screen.cursor->ScaleTo(side * sx, side * sy, SCALE_TYPE::fill);
+    screen.cursor->SetPosition(left + (LONG(x) - margin) * sx, top + (LONG(y) - margin) * sy);
+    screen.cursorShown = true;
+    return result;
+}
+
 void copyRadioArea(DRAW_BUFFER_MAIN* from, LONG x, LONG y, DRAW_BUFFER_MAIN* to, LONG tx, LONG ty, DWORD mask) {
     underlay.source = nullptr;
     if (from && from->db && from->db->buff && from->db->buff == pbuffer_space_2D)
@@ -146,6 +236,11 @@ void InstallFlightText() {
     bind(0x44AF8B, copyRect, (DWORD)&copyRadioArea);
     bind(0x44B02A, drawText, (DWORD)&draw<true>);
     bind(0x411167, drawText, (DWORD)&draw<false>); // heading
+    bind(0x49F5F1, drawText, (DWORD)&drawScreen<true>);
+    for (DWORD call : {0x49F611, 0x49F8A7, 0x49F8CC, 0x49FA0F, 0x49FA35})
+        bind(call, drawText, (DWORD)&drawScreen<false>);
+    for (DWORD call : {0x49EE6D, 0x49EF3F})
+        bind(call, 0x48D6DC, (DWORD)&drawCursor);
 }
 
 void DrawCommMenuRow(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, char* text, BYTE* palette) {
@@ -167,7 +262,31 @@ void PresentFlightText() {
     }
 }
 
+void BeginScreenText() {
+    screen.text.clear();
+    screen.open = true;
+    screen.drawing = screen.cursorShown = false;
+}
+
+void PresentScreenText() {
+    if (!screen.open) return;
+    for (auto& item : screen.text) {
+        item.pixels->SetPosition(item.x, item.y);
+        item.pixels->Display();
+    }
+    if (screen.cursorShown && screen.cursor) screen.cursor->Display();
+    screen.drawing = false; // the next item starts a new frame
+}
+
+void EndScreenText() {
+    screen.text.clear();
+    screen.open = false;
+}
+
 void ResetFlightText() {
+    screen.text.clear();
+    screen.cursor.reset();
+    screen.cursorShown = false;
     frame.clear();
     cache.clear();
 }

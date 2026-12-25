@@ -18,6 +18,12 @@ from fontTools.ttLib import TTFont  # noqa: E402
 
 DIR = ROOT / "translations/zh-TW"
 MENUS = 1741, 1742  # Language.tre entries
+# Text records behind the settings screens (Alt+O and main menu) and the defeat screen.
+SCREENS = {"主選單": ("Language.tre", 1757), "設定": ("Language.tre", 1761), "戰敗": ("Wc4misc.tre", 3)}
+# The other spoken entries are dialogue choices, the mechanic's hangar tips,
+# and an older transcript of the movies. None of them is shown in flight.
+RADIO = {*range(1605), *range(1723, 1741)}
+KEY = re.compile(r"BKSP|TAB|SPACE|ENTER|CapsLock|F\d|(ALT|CTRL)-.")
 
 
 def normalize(text):
@@ -48,7 +54,7 @@ def originals(game):
             if entry.index in MENUS:  # a command letter, then the text
                 # 1742 also holds two formulas, "F[n,m]+G[n,m]". They are placeholders.
                 menu |= {s[1:].decode("cp437") for s in body.split(b"\0") if len(s) > 2 and b"[" not in s}
-            elif path == ("LANG",):
+            elif path == ("LANG",) and entry.index in RADIO:
                 try:
                     lines = [text.strip() for _, text in cues(body) if text.strip()]
                 except ValueError:
@@ -60,6 +66,24 @@ def originals(game):
         if path == ("PLAQ", "TEXT") and tag == "ENGL":  # 51-byte records
             notice |= {body[i + 1:i + 51].split(b"\0")[0].decode("cp437") for i in range(0, len(body), 51)}
     return radio, menu, notice
+
+
+def screens(game):
+    """{(screen, text)}. Key names, numbers and formats stay as they are."""
+    result = set()
+    for screen, (name, index) in SCREENS.items():
+        archive = Archive(game / name)
+        size = body = None
+        for path, tag, _, data in chunks(archive.read(archive.entries[index])):
+            if path == ("LANG",) and tag == "INFO":
+                size = data[0] + 1  # an id, then the text
+            elif path == ("LANG",) and tag == "ENGL":
+                body = data
+        for i in range(0, len(body), size):
+            text = body[i + 1:i + size].split(b"\0")[0].decode("cp437")
+            if re.search(r"[A-Za-z]{2}", text) and not KEY.fullmatch(text):
+                result.add((screen, text))
+    return result
 
 
 def entries(game, config):
@@ -87,6 +111,14 @@ def entries(game, config):
         add({"選單": "Menu", "提示": "Notice"}[row["類別"]], row["原文"], row["譯文"])
     if any(missing.values()):
         raise SystemExit(f"flight_ui.tsv 缺少：{missing}")
+    wanted = screens(game)
+    for row in table("screens.tsv"):
+        if (row["類別"], row["原文"]) not in wanted:
+            raise SystemExit(f"screens.tsv {row['原文']!r}：遊戲中沒有或重複")
+        wanted.remove((row["類別"], row["原文"]))
+        add("Screen", row["原文"], row["譯文"])
+    if wanted:
+        raise SystemExit(f"screens.tsv 缺少：{wanted}")
     for row in table("radio_names.tsv"):
         add("Name", row["原文"], row["譯文"])
     return result, radio
@@ -104,6 +136,8 @@ constexpr wchar_t flightFamily[] = L{quote(config["family"])};
 // Sizes are in units of the game's 640x480 cockpit.
 constexpr float radioSize = {float(radio["size"])}f, radioOutline = {float(radio["outline"])}f;
 constexpr float menuSize = {float(menu["size"])}f, menuOutline = {float(menu["outline"])}f;
+// Settings screens follow the height of the game's own font, up to screenMax.
+constexpr float screenMax = {float(config["roles"]["screen"]["max"])}f, screenOutline = {float(config["roles"]["screen"]["outline"])}f;
 constexpr unsigned radioColor = 0x{radio["color"]}, menuFallback = 0x{menu["color"]};
 constexpr unsigned radioPanel = 0x{panel["color"]};
 constexpr float radioPanelOpacity = {float(panel["opacity"])}f;
@@ -118,25 +152,15 @@ def main():
     parser.add_argument("--left", action="store_true")
     args = parser.parse_args()
     done, radio = entries(args.game, json.loads((ROOT / "config/typography.json").read_text("utf-8")))
-    movie = {normalize(c) for c in movie_lines(args.game)}
     unique = {}
     for (entry, _), text in radio.items():
         unique.setdefault(normalize(spoken(text)), (entry, text))
-    # Entries whose text is all in the movie subtitles are the movies themselves.
-    radio_only = {k: v for k, v in unique.items() if k not in movie or ("Radio", k) in done}
-    count = sum(("Radio", k) in done for k in radio_only)
-    print(f"通訊 {count}/{len(radio_only)} 句，選單與提示已全部翻譯")
+    count = sum(("Radio", k) in done for k in unique)
+    print(f"通訊 {count}/{len(unique)} 句，選單與提示已全部翻譯")
     if args.left:
-        for key, (entry, text) in radio_only.items():
+        for key, (entry, text) in unique.items():
             if ("Radio", key) not in done:
                 print(entry, text, sep="\t")
-
-
-def movie_lines(game):
-    import srt
-    for path in (game / "Master_FMVs_Upscaled/subtitles").glob("*.en.srt"):
-        for cue in srt.parse(path.read_bytes()):
-            yield from cue.text.split("\n")
 
 
 if __name__ == "__main__":

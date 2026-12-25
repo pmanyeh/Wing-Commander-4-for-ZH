@@ -29,7 +29,7 @@ def main():
     for i, item in enumerate(args.scenes):
         scene, _, end = item.partition(":")
         cues = srt.parse((mt.ROOT / f"translations/zh-TW/subtitles/{scene}.zh-TW.srt").read_bytes())
-        problems = mt.check(cues, srt.parse((folder / f"subtitles/{scene}.en.srt").read_bytes()), font)
+        problems = mt.check(cues, srt.parse((folder / f"subtitles/{scene}.en.srt").read_bytes()), font, mt.retimed(scene))
         if problems:
             raise SystemExit("\n".join(problems))
         (mt.OUT / f"{scene}.ass").write_text(mt.ass(cues, config, font, 1080), encoding="utf-8")

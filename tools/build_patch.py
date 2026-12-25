@@ -73,9 +73,12 @@ def patch_flight(src):
     replace(display, '#include "modifications.h"\n', '#include "modifications.h"\n#include "FlightLayer.h"\n')
     clear = "        memset(pbuffer_space_2D, 0xFF, buffer_space_2D_pitch * GUI_HEIGHT);\n"
     replace(display, clear, clear + "    BeginFlightText();\n")
+    loop = "    wc4_mio_screen_loop(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);\n"
+    replace(display, loop, "    BeginScreenText();\n" + loop + "    EndScreenText();\n")
     replace(dx11, '#include "ChoiceText.h"\n', '#include "ChoiceText.h"\n#include "FlightLayer.h"\n')
     replace(dx11, "        PresentMovieChoices();\n",
-            "        PresentMovieChoices();\n    if (present_type == PRESENT_TYPE::space)\n        PresentFlightText();\n")
+            "        PresentMovieChoices();\n    if (present_type == PRESENT_TYPE::space)\n        PresentFlightText();\n"
+            "    if (present_type == PRESENT_TYPE::gui)\n        PresentScreenText();\n")
     replace(dx11, "    ResetMovieChoices();\n", "    ResetMovieChoices();\n    ResetFlightText();\n")
 
 

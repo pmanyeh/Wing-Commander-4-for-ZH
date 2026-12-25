@@ -8,6 +8,7 @@ constexpr Entry entries[] = {
     {Group::Radio, "roger that.", L"\u6536\u5230\u3002"},
     {Group::Notice, "autopilot not allowed", L"\u7121\u6cd5"},
     {Group::Menu, "return to base", L"\u8fd4\u822a"},
+    {Group::Screen, "low", L"\u4f4e"},
     {Group::Name, "maniac", L"\u72c2\u4eba"},
 };
 
@@ -27,6 +28,8 @@ int main() {
     same("contact", table.menu("1 Maniac"), L"1 \u72c2\u4eba");
     same("heading", table.menu("Maniac"), L"\u72c2\u4eba");
     same("scrambled menu", table.menu("3 Sfuvso"), L"");
+    same("setting", table.screen("Low"), L"\u4f4e");
+    same("key name", table.screen("F1"), L"");
     same("empty", table.menu(""), L"");
 
     static unsigned char image[480 * 700];

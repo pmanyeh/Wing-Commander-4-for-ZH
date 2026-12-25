@@ -1,0 +1,152 @@
+類別	原文	譯文
+設定	Control	操控
+設定	Keyboard	鍵盤
+設定	Mouse	滑鼠
+設定	Joystick	搖桿
+設定	Thrustmaster	Thrustmaster
+設定	FS Pro	FS Pro
+設定	Detail Level	畫面細緻度
+設定	Low	低
+設定	Medium	中
+設定	High	高
+設定	Video Mode	顯示模式
+設定	VGA	VGA
+設定	SVGA	SVGA
+設定	Game Play	遊戲設定
+設定	Collisions Off	關閉碰撞
+設定	Invulnerable	無敵
+設定	Frame rate switch	依幀率切換
+設定	Alt. flt. mode	替代飛行模式
+設定	Cameras	視角
+設定	Victim	受擊目標
+設定	Missile	飛彈
+設定	Auto-switching	自動切換
+設定	Unlock	解除鎖定
+設定	Misc.	其他
+設定	Palette flash	畫面閃光
+設定	Jitter	畫面震動
+設定	Audio	聲音
+設定	Music	音樂
+設定	Speech	語音
+設定	Sub-titles	字幕
+設定	Sound FX	音效
+設定	Rumble	低頻震動音
+設定	Skill Level	難度
+設定	Rookie	菜鳥
+設定	Veteran	老手
+設定	Ace	王牌
+設定	Hard	困難
+設定	Crazy	瘋狂
+設定	Nightmare	夢魘
+設定	Save settings	儲存設定
+設定	Load settings	載入設定
+設定	Exit to spaceflight	返回飛行
+設定	Calibrate joystick	校正搖桿
+設定	Alt. dynamics	替代飛行特性
+設定	Help Screen	按鍵說明
+設定	Return to Options	返回設定
+設定	Flight	飛行
+設定	Increase Throttle	增加油門
+設定	Decrease Throttle	減少油門
+設定	Set Throttle to 0	油門歸零
+設定	Set Throttle to Max	油門全開
+設定	Afterburn	後燃器
+設定	Afterburn ON/OFF	後燃器開／關
+設定	Autopilot	自動駕駛
+設定	Nav Map	導航圖
+設定	Pause	暫停
+設定	Combat	戰鬥
+設定	Select Target	選擇目標
+設定	Select Target Turret	選擇目標砲塔
+設定	Match Speed of Current Target	與目標同速
+設定	Lock Target	鎖定目標
+設定	Smart Targetting	智慧瞄準
+設定	Switch Guns	切換機砲
+設定	Full Guns	全機砲齊射
+設定	Fire Guns	機砲開火
+設定	Fire Missiles	發射飛彈
+設定	Drop Decoy	投放誘餌
+設定	Video Display Units	顯示幕
+設定	Shield VDU	護盾顯示幕
+設定	Communications VDU	通訊顯示幕
+設定	Damage VDU	損傷顯示幕
+設定	Power VDU/Change System	動力顯示幕／切換系統
+設定	Increase Current System by 5%	目前系統動力增加 5%
+設定	Decrease Current System by 5%	目前系統動力減少 5%
+設定	Front View	前方視角
+設定	Left View	左側視角
+設定	Right View	右側視角
+設定	Rear View	後方視角
+設定	Chase Camera	追逐視角
+設定	Object Camera	物件視角
+設定	Missile Camera	飛彈視角
+設定	Victim Camera	受擊視角
+設定	Zoom In	拉近
+設定	Zoom Out	拉遠
+設定	For a comprehensive list of all spaceflight	完整的太空飛行按鍵清單，
+設定	controls, consult the README.TXT file on the CD.	請參閱光碟中的 README.TXT。
+設定	Next Screen	下一頁
+設定	Previous Screen	上一頁
+設定	Special Weapons	特殊武器
+設定	Roll Left	向左翻滾
+設定	Roll Right	向右翻滾
+設定	Slide	滑行
+設定	Advance MFD Display	切換多功能顯示幕
+設定	Target and Lock Closest Enemy	瞄準並鎖定最近的敵機
+設定	Afterburner Slide ON/OFF	後燃滑行開／關
+設定	Eject	彈射
+主選單	Control Parameters	控制選項
+主選單	-Sound-	－聲音－
+主選單	-Gameflow Video-	－遊戲畫面－
+主選單	-Movie Video-	－影片畫面－
+主選單	-Movie Options-	－影片選項－
+主選單	Calibrate Joystick	校正搖桿
+主選單	Return to Main Menu	返回主選單
+主選單	Ambient Sounds	環境音
+主選單	Sound Volume	音量
+主選單	Increase Volume	提高音量
+主選單	Decrease Volume	降低音量
+主選單	SVGA 8 bit	SVGA 8 位元
+主選單	SVGA 16 bit	SVGA 16 位元
+主選單	VGA	VGA
+主選單	Brightness	亮度
+主選單	Small Window	小視窗
+主選單	Fast Decompression	快速解壓縮
+主選單	Black and White	黑白
+主選單	Subtitles	字幕
+主選單	Increase Brightness	提高亮度
+主選單	Decrease Brightness	降低亮度
+戰敗	Replay the Mission	重新執行任務
+戰敗	Load Saved Game	讀取存檔
+戰敗	Exit the Game	離開遊戲
+戰敗	You have been defeated...	你被擊敗了……
+戰敗	You see a bright light and a voice booms:	你看見一道強光，有個聲音隆隆說道：
+戰敗	Three options are now available...	現在有三個選擇……
+戰敗	Intermission: time to get a snack!	中場休息：去吃點零食吧！
+戰敗	The war awaits:	戰爭還在等你：
+戰敗	When the trembling stops, choose:	等你不再發抖，請選擇：
+戰敗	When you open your eyes, you see:	你睜開眼睛，看見：
+戰敗	Colonel Blair, you must now choose:	布萊爾上校，你必須做出選擇：
+戰敗	Hmmmm, that didn't go as planned...	嗯……事情沒照計畫走……
+戰敗	Ouch!  That hurts...	哎喲！真痛……
+戰敗	Your request, Colonel?	有何吩咐，上校？
+戰敗	Maybe farming wasn't a bad choice after all...	也許當農夫也不是什麼壞選擇……
+戰敗	I hate it when they do that...	我最討厭他們來這招……
+戰敗	Maybe Maniac should be the Colonel.	也許該讓「狂人」來當上校。
+戰敗	I thought you were a professional?!	我還以為你是專業的？！
+戰敗	Are you an earthworm or an eagle?	你是蚯蚓還是老鷹？
+戰敗	Defeat is not always easy...	失敗並不總是好受……
+戰敗	If you could just get past this mission...	要是能過了這一關……
+戰敗	This is gonna be a long night!	今晚會很漫長！
+戰敗	Ha ha!	哈哈！
+戰敗	Please choose:	請選擇：
+戰敗	Try again?	再試一次？
+戰敗	Ok, this next problem is a little easier...	好，下一題簡單一點……
+戰敗	I think it was the electrical system...	我想是電力系統的問題……
+戰敗	Sorry, no funeral...	抱歉，沒有葬禮……
+戰敗	The Kilrathi may have been a little easier...	基拉西人也許還好對付一點……
+戰敗	Heart of the Chicken, choose:	「膽小鬼之心」，請選擇：
+戰敗	Heart of the Tiger, choose:	「虎之心」，請選擇：
+戰敗	You have been conquered...	你被征服了……
+戰敗	Your carrier was destroyed!	你的航艦被摧毀了！
+戰敗	Traitors never win.	叛徒永遠不會贏。

@@ -190,3 +190,1340 @@
 1322	0	Code?! We don't fly by no stinkin' code!	守則？！我們才不管什麼狗屁守則！
 1323	0	Come on! Let's see what you got then, flyboy!	來啊！讓我瞧瞧你的本事，飛行小子！
 1324	0	Damn... oh, systems failing... Damn it! Going dowm...  I'm goin' down!	可惡……系統失靈……該死！要墜毀了……我要墜毀了！
+462	0	That's a ten-four, partner.	收到照辦，夥伴。
+463	0	Not possible, good buddy.	辦不到啊，好兄弟。
+464	0	Looks like no one got our invitation...	看來沒人收到我們的邀請……
+465	0	We got some incoming...	有敵人過來了……
+466	0	We got lots of company, partner.	來了一大票客人，夥伴。
+467	0	Just say go, good buddy.	只等你一聲令下，好兄弟。
+468	0	Time to earn my pay.	該幹活賺薪水了。
+469	0	Huh, huh!..Ride 'em, cowboy!	哈哈！騎穩了，牛仔！
+470	0	These guys ain't so tough.	這些傢伙也沒多厲害嘛。
+471	0	Haven't lost your touch, Colonel.	寶刀未老啊，上校。
+472	0	Wouldn't mind a little help, Colonel.	能來幫個忙就好了，上校。
+473	0	Ya gotta know when to fold, good buddy	好兄弟，該蓋牌時就得蓋牌，
+473	1	-- and now's the time.	現在就是時候。
+474	0	Time for me to cash in. Aborting mission, Colonel.	我該兌現籌碼走人了。中止任務，上校。
+475	0	Sorry partner, but I gotta blow the hatch and bail.	抱歉，夥伴，我得開艙跳傘了。
+476	0	Ain't got a care in the world, good buddy.	一點煩惱都沒有，好兄弟。
+477	0	Just a few dings. Nothin' to worry about.	只有幾處擦撞，別擔心。
+478	0	I've got some problems.	我這邊有點狀況。
+479	0	This ship's just about totaled!	這架戰機快報銷了！
+480	0	I nailed that one!	打中一架！
+481	0	Do I get extra points for cap ships?!	打下主力艦有沒有加分啊？！
+482	0	Careful there, buddy.	小心點，兄弟。
+483	0	Hey!   Ain't we friends anymore?!	喂！我們不是朋友了嗎？！
+484	0	No more, Colonel! I'm cashing you in.	夠了，上校！我要送你出局。
+485	0	Can't believe you're a traitor...	真不敢相信你是叛徒……
+485	1	...but now you're gonna be dead.	……不過你馬上就會是死人了。
+486	0	All done here. Let's mosey on home.	這裡搞定了，慢慢晃回家吧。
+487	0	Second wing heading out, Colonel.	第二小隊出發，上校。
+488	0	Wing 2 standing by.	第二小隊待命中。
+489	0	Second wing here. Enemy targeted.	第二小隊呼叫，已鎖定敵人。
+490	0	Wing 2 proceeding as planned.	第二小隊按計畫進行。
+491	0	Wing 2 reporting:	第二小隊回報：
+491	1	we've run into some hot spots.	我們遇上一些麻煩。
+492	0	This is wing 2 -- I've lost my wingman.	這裡是第二小隊，我的僚機沒了。
+493	0	This is Wing 2. Their all over us!	這裡是第二小隊，他們到處都是！
+494	0	Second wing pulling out.	第二小隊撤出。
+495	0	Wing 2 happy to report mission success.	第二小隊很高興回報：任務成功。
+496	0	Sorry to report that Wing 2	很遺憾，第二小隊
+496	1	did not achieve mission objectives.	沒有達成任務目標。
+497	0	Wing 2 returning to base.	第二小隊返回基地。
+498	0	Yesiree!	沒問題！
+499	0	Negatory, partner.	不行啊，夥伴。
+500	0	Like a pea in a pod, partner.	好端端的，夥伴。
+501	0	I've had smoother rides, cowboy.	比這平穩的我也飛過，牛仔。
+502	0	Ready to bust this bronc, partner.	準備好馴服這匹野馬了，夥伴。
+503	0	This boy ain't quite ready for that, Colonel.	這小子還沒準備好，上校。
+505	0	Affirmative, Colonel.	遵命，上校。
+506	0	No sir!	不行，長官！
+507	0	Negative, Colonel.	恕難照辦，上校。
+508	0	Damn, nobody's here!	可惡，這裡沒人！
+509	0	Whew, no enemies spotted, sir.	呼，沒發現敵人，長官。
+510	0	Enemy spotted, sir.	發現敵人，長官。
+511	0	Ah, enemies present, Colonel.	啊，有敵人，上校。
+512	0	Lots of bogies here, sir.	這裡有很多敵機，長官。
+513	0	Wha... lots of bogies here sir!	哇……好多敵機啊，長官！
+514	0	I got an itch I'm ready to scratch, sir!	我手癢得很，長官！
+515	0	What should I do, sir!	我該怎麼做，長官！
+516	0	I'm going for it,Colonel!	我要上了，上校！
+517	0	Here goes!	上吧！
+518	0	Whooo! What a rush!	哇！太刺激了！
+519	0	Yeah!	好耶！
+520	0	Gonna show you how bad a cat acn scratch!	讓你們見識貓爪子有多利！
+521	0	You ever get a catscratch, you scum?	被貓抓過沒有，你們這些敗類？
+522	0	You are a living legend, Colonel.	你真是活生生的傳奇，上校。
+523	0	Awesome shot, sir!	打得太漂亮了，長官！
+524	0	Dammit.... I need some help, Colonel!	可惡……我需要支援，上校！
+525	0	Could use assistance, sir!	請求支援，長官！
+526	0	This one's pretty hairy, Colonel!	這場很難纏，上校！
+527	0	Request permission to abort, sir.	請求准許中止任務，長官。
+528	0	This cat's turning back, Colonel!	這隻貓要掉頭了，上校！
+529	0	Aborting mission, sir.	中止任務，長官。
+530	0	Ejecting now, Colonel!	我要彈射了，上校！
+531	0	Emergency, I'm ejecting!	緊急狀況，我要彈射了！
+532	0	Don't let me croak for nothing, Colonel!	別讓我白白送命，上校！
+533	0	Oh no... I'm gonna die!!	不……我要死了！！
+534	0	This cat is scratch free!	這隻貓毫髮無傷！
+535	0	Not a scratch, sir.	一點擦傷都沒有，長官。
+536	0	A few hits... no big deal, sir.	中了幾發……沒什麼大不了，長官。
+537	0	Took some damage, but I think I'm OK.	受了點損傷，應該沒事。
+538	0	I took damage, but they won't get rid of me that easy, sir.	我中彈了，但他們沒那麼容易甩掉我，長官。
+539	0	Pretty bad, sir, half my systems are out!	很糟，長官，一半的系統都停擺了！
+540	0	It's bad, sir, I hope I can make it back!	情況很糟，長官，希望我回得去！
+541	0	I'm screwed.	我完蛋了。
+542	0	Chalk one up for me, Colonel!	記我一筆，上校！
+543	0	Hey, I got one!	嘿，我打下一架！
+544	0	Hey can you believe it?	嘿，你敢相信嗎？
+544	1	I took out one of the big guys!	我幹掉一艘大傢伙！
+545	0	My God, I got a cap ship!	天啊，我打下主力艦了！
+546	0	This is hard enough, sir, without you firing at me!	已經夠難打了，長官，你還對我開火！
+547	0	I do something wrong, sir? Why are you firing at me?	我做錯什麼了，長官？為什麼對我開火？
+548	0	What's with you, Colonel?	你是怎麼了，上校？
+549	0	Aren't there rules against firing on your own men, Colonel?	不是有規定不准對自己人開火嗎，上校？
+550	0	Colonel you leave me no choice. Prepare to defend yourself.	上校，你逼我別無選擇。準備自衛吧。
+551	0	War hero or not, you're going to pay for this.	管你是不是戰爭英雄，你都要付出代價。
+552	0	How can you turn on us, Colonel?	你怎麼能背叛我們，上校？
+553	0	We did it, sir!	我們辦到了，長官！
+554	0	Thank God that's over!	謝天謝地，終於結束了！
+555	0	Second wing commencing mission.	第二小隊開始執行任務。
+557	0	Second wing here - enemy targeted.	第二小隊呼叫，已鎖定敵人。
+559	0	Second wing here. The ride's been a little bumpy.	第二小隊呼叫，一路上有點顛簸。
+560	0	Second wing here  -  we've lost a wingman!	第二小隊呼叫，我們損失了一架僚機！
+561	0	Second wing in trouble!	第二小隊有麻煩了！
+562	0	Second wing pulling out!	第二小隊撤出！
+563	0	Wing 2 happy to report: mission success.	第二小隊很高興回報：任務成功。
+564	0	Wing 2 reporting: negatory on mission objectives.	第二小隊回報：未達成任務目標。
+565	0	Wing 2 heading back - we're done here.	第二小隊返航，這裡結束了。
+566	0	Affirmative!	遵命！
+567	0	OK.	好。
+568	0	Negative!	不行！
+569	0	Can't do it, Colonel.	辦不到，上校。
+570	0	Looks like they're just too scared to show, Colonel!	看來他們嚇得不敢露面，上校！
+571	0	Guess I ain't gonna kill anyone here...	看來這裡沒人可以讓我殺……
+572	0	Enemy sighted, Colonel!	發現敵人，上校！
+573	0	There they are, the bastards.	他們來了，那群混蛋。
+574	0	Really gonna raise my kill score here!	這下我的戰果要大增了！
+575	0	Plenty of victims here, Colonel...	這裡有很多獵物，上校……
+576	0	Just say the word, Colonel, I can't wait!	你一聲令下就行，上校，我等不及了！
+577	0	Ready... and waiting...	準備好了……等你下令……
+578	0	These guys are history!	這些傢伙死定了！
+579	0	Breaking formation.	脫離編隊。
+580	0	I love to win!	我就愛贏！
+581	0	Down with Confed!	打倒聯邦！
+582	0	Prepare to meet your maker!	準備見閻王吧！
+583	0	Suck vacuum, you scum!	去吸真空吧，人渣！
+584	0	Damn good move, Colonel!	飛得真漂亮，上校！
+585	0	Nice one, Colonel.	漂亮，上校。
+586	0	I could use a hand here Colonel!	我需要幫手，上校！
+587	0	You wanna help me out, Colonel?	要不要幫我一把，上校？
+588	0	Damn! I need to retreat!	可惡！我得撤退！
+589	0	Need to abort mission, Colonel.	必須中止任務，上校。
+590	0	Heading back to base, Colonel!	我要返回基地了，上校！
+591	0	I'm outta here, Colonel.	我先閃了，上校。
+592	0	Ejecting!	彈射！
+593	0	I... I gotta bail!	我……我得跳傘了！
+594	0	No problem here Colonel!	我這裡沒問題，上校！
+595	0	Don't worry about me, Colonel...	別擔心我，上校……
+596	0	Not bad, Colonel!	還不錯，上校！
+597	0	I'll make it.	我撐得住。
+598	0	Half my systems are shot, but I'll make it.	半數系統都壞了，但我撐得住。
+599	0	Half my systems are shot!	我一半的系統都壞了！
+600	0	I'm in bad shape, Colonel!	我狀況很糟，上校！
+601	0	It couldn't be worse.	不可能更糟了。
+602	0	Yesss! Look at 'em burn!	好耶！看他們燒起來！
+603	0	Another one down!	又打下一架！
+604	0	Oh, I love takin' out those big ones!	噢，我最愛打那些大傢伙！
+605	0	One cap ship down, Colonel!	擊毀一艘主力艦，上校！
+606	0	Watch your aim, Colonel!	瞄準一點，上校！
+607	0	Watch it, Colonel!	小心點，上校！
+608	0	You're shootin' at the wrong guy, Colonel!	你打錯人了，上校！
+609	0	Hey... why are you firing at me?	喂……你為什麼對我開火？
+610	0	Always knew you were on their side -- get ready to die!	早知道你站在他們那邊，受死吧！
+611	0	I'm taking you out, you Confed lover!	我要幹掉你，你這聯邦走狗！
+612	0	Always knew you couldn't be trusted, Colonel!	早知道你不能信任，上校！
+613	0	Another op down, Colonel!	又完成一次行動，上校！
+614	0	This one's over; headin' home.	這場結束了，回家。
+616	0	Wing 2...  standing by.	第二小隊……待命中。
+618	0	Second wing here...remote going well.	第二小隊呼叫……一路順利。
+619	0	Second wing here... the ride's been a little bumpy.	第二小隊呼叫……一路上有點顛簸。
+621	0	Wing 2 facing heavy resistance!	第二小隊遭遇頑強抵抗！
+623	0	Chalk one up for wing 2... mission success.	記第二小隊一筆……任務成功。
+624	0	Second wing here... we didn't get what we wanted.	第二小隊呼叫……沒達到目的。
+625	0	Wing 2 returning to base!	第二小隊返回基地！
+629	0	No way.	門都沒有。
+630	0	Nobody's home.	沒人在家。
+631	0	I like it when nobody's home.	沒人在家最好。
+632	0	There's the bad guys.	壞蛋來了。
+633	0	Uh-oh! Enemy spotted!	糟糕！發現敵人！
+634	0	Lots of bogies.	好多敵機。
+635	0	Looks like we're in for a real fight.	看來要大打一場了。
+636	0	Ready to dance!	準備開舞！
+637	0	Ready to engage.	準備接戰。
+638	0	Movin' in...	上了……
+639	0	Engaging enemy now.	正與敵人交戰。
+640	0	Pour it on!	火力全開！
+641	0	Yessss!	好耶！
+642	0	Let's dance, you bastards!	來跳支舞吧，混蛋們！
+643	0	Say goodbye, bad guy!	說再見吧，壞蛋！
+644	0	Great shot, Colonel!	打得好，上校！
+645	0	Nice work.	幹得好。
+646	0	Needs some help, Colonel!	我需要支援，上校！
+647	0	I need assistance.	我需要協助。
+648	0	Hate to say it, but I need to pull out.	我也不想，但我必須撤出。
+649	0	I need to abort mission.	我得中止任務。
+650	0	I'm pulling out. Good luck, Colonel.	我要撤出了。祝你好運，上校。
+651	0	Aborting mission.	中止任務。
+652	0	I'm ejecting!	我要彈射了！
+653	0	I'm bailing out!	我要跳傘了！
+654	0	Not a mark on me, Colonel!	毫髮無傷，上校！
+655	0	I'm fine.	我沒事。
+656	0	Just a few dents, Colonel.	只有幾處凹痕，上校。
+657	0	Only minor damage to report.	只有輕微損傷。
+658	0	I took some hits: 50% damage.	我中了幾發，損傷五成。
+659	0	I've had better days.	今天真不順。
+660	0	Sorry, Colonel, but I've about had it.	抱歉，上校，我快撐不住了。
+661	0	Lots of damage.	損傷慘重。
+661	1	I'll be lucky to get back to base.	能回到基地就算走運了。
+662	0	Score one for the good guys!	好人得一分！
+663	0	I got one.	我打下一架。
+664	0	I got one of the big guys, Colonel!	我幹掉一艘大傢伙，上校！
+665	0	Enemy cap ship taken out.	敵方主力艦已擊毀。
+666	0	Careful, Colonel.	小心，上校。
+667	0	Watch your fire!	注意你的火線！
+668	0	Is there something wrong with your guidance systems, Colonel?	你的導引系統出問題了嗎，上校？
+668	1	That is me your shooting at!	你打的是我！
+669	0	Stop firing at me!	別再對我開火！
+670	0	Guess you've decided to go back to their side!	看來你決定回到他們那邊了！
+670	1	Prepare to die!	受死吧！
+671	0	You leave me no choice, Mr. Turncoat.	是你逼我的，變節先生。
+672	0	See you back at the ship, Colonel.	艦上見，上校。
+673	0	That's it. We're done here.	好了，這裡結束了。
+675	0	Second wing standing by, Colonel.	第二小隊待命中，上校。
+677	0	Wing 2 looking good, sir.	第二小隊一切順利，長官。
+678	0	Second wing's run into some trouble.	第二小隊遇上一些麻煩。
+680	0	Second wing is in trouble.	第二小隊有麻煩了。
+682	0	Second wing here. Mission objectives accomplished.	第二小隊呼叫，任務目標已達成。
+683	0	Wing 2 reporting. Negatory on mission objectives.	第二小隊回報，未達成任務目標。
+684	0	Second wing returning to base, sir.	第二小隊返回基地，長官。
+687	0	I suppose no-one wants to die today.	看來今天沒人想死。
+688	0	Enemy in sight.	敵人在視線內。
+689	0	Heavy enemy presence.	敵人兵力龐大。
+690	0	Armed and ready.	武裝就緒。
+691	0	Now engaging.	開始接戰。
+692	0	Death is sweet.	死亡真甜美。
+693	0	Border Worlders: prepare to die.	邊境世界的人，受死吧。
+694	0	Not bad, Colonel.	還不錯，上校。
+695	0	Damage? You must be joking.	損傷？你在說笑吧。
+696	0	A few chance hits; nothing worth mentioning.	幾發僥倖命中，不值一提。
+697	0	Random damage; nothing I can't handle.	零星損傷，我應付得來。
+698	0	My craft is nearly totalled, but it's not the machine...	我的戰機快報銷了，但重要的不是機器……
+698	1	it's the man.	而是人。
+699	0	One less Border Worlder in space.	太空中又少了一個邊境世界的人。
+700	0	Killing cap ships is much more efficient.	打主力艦有效率多了。
+701	0	Trying to get my attention, Colonel?	想引起我的注意嗎，上校？
+702	0	Don't cross me, Colonel --  you'll regret it.	別惹我，上校，你會後悔的。
+703	0	Time to die, Colonel.	受死吧，上校。
+704	0	This one's history, Colonel.	這個完蛋了，上校。
+705	0	Obviously your kind won't be around for long.	看來你們這種人活不久了。
+706	0	I've been playing with you so far. Now, I'm going to finish you off!	剛才只是陪你玩玩，現在我要解決你！
+707	0	The Black Lance will soon rule the Galaxy!	黑槍部隊很快就會統治銀河！
+707	1	Ha ha ha ha ha ha ha!	哈哈哈哈哈哈哈哈！
+708	0	My breeding is clearly outclassing you Colonel -	我的血統顯然比你優越，上校，
+708	1	you just can't kill me, can you?	你就是殺不了我，對吧？
+709	0	Your tactics are useless.	你的戰術毫無用處。
+709	1	Better come up with something if, you want to live!	想活命就拿出點本事來！
+710	0	I have failed! Aaaaaaaaaggghhhhh!	我失敗了！啊──！
+711	0	Roger.	收到。
+712	0	No, sir.	不行，長官。
+713	0	No victims around, Colonel.	附近沒有獵物，上校。
+714	0	Victims in sight, Colonel.	發現獵物，上校。
+715	0	Plenty of victims here, Colonel.	這裡有很多獵物，上校。
+716	0	Just say the word, sir.	你一聲令下就行，長官。
+717	0	Takin' it to them, Colonel!	我去教訓他們，上校！
+718	0	Die, you mothers!	去死吧，混蛋！
+719	0	I'm death on wings!	我是長翅膀的死神！
+720	0	Love to see 'em  burn, Colonel, nice shot!	就愛看他們燒起來，上校，打得好！
+721	0	I got enemy up the ass, sir, could use some help!	敵人咬著我的屁股，長官，快來幫忙！
+722	0	Gettin' too hot, Colonel, I need to pull out!	打得太激烈了，上校，我得撤出！
+723	0	Pulling back sir!	後撤，長官！
+724	0	She breaking up -- ejecting!	機身要解體了，彈射！
+725	0	Son of a....!!!!!	狗娘……！！！
+726	0	I'm fine, and ready to them damage!	我沒事，準備給他們好看！
+727	0	Nothin' that's gonna stop me from gettin' my quota of bad guys!	沒什麼能阻止我殺滿壞蛋的配額！
+728	0	I'm hangin' in there, sir.	我還撐得住，長官。
+729	0	It looks pretty bad, sir!	看來很糟，長官！
+730	0	Next victim!	下一個獵物！
+731	0	Those cap ships make a big boom, don't they?	主力艦炸起來還真大聲，是吧？
+732	0	What the hell are you shootin' at?	你到底在打什麼？
+733	0	You've been warned, Colonel!	我警告過你了，上校！
+734	0	Nobody shoots at me and lives!	對我開火的人都別想活！
+735	0	Unbelieveable! You're a traitor!	不敢相信！你是叛徒！
+736	0	Guess that's it, sir!	看來結束了，長官！
+742	0	This is wing 2 - I've lost my wingman!	這裡是第二小隊，我的僚機沒了！
+743	0	Second wing - we're in deep trouble here!	第二小隊呼叫，我們麻煩大了！
+744	0	Second wing aborting mission!	第二小隊中止任務！
+745	0	Wing 2 reporting - mission success, Colonel!	第二小隊回報：任務成功，上校！
+746	0	Sorry to report, wing 2 did not achieve mission objectives!	很遺憾，第二小隊未達成任務目標！
+748	0	Wing 2 leader lost, we're aborting the mission!	第二小隊隊長陣亡，我們中止任務！
+749	0	Yes sir.	是，長官。
+750	0	Negative, sir.	恕難從命，長官。
+751	0	Good, no enemy present here.	很好，這裡沒有敵人。
+752	0	Oh, there they are, Colonel!	噢，他們來了，上校！
+753	0	Oh man, there's a pack of 'em!	天啊，來了一大群！
+754	0	Awaiting your command, Colonel!	等候你的命令，上校！
+755	0	Here goes nothing!	豁出去了！
+756	0	Yeeeeehaaaaah!	呀呼──！
+757	0	Sit still so I can fry your butt!	坐好別動，讓我烤焦你的屁股！
+758	0	Wow, nice shot, sir!	哇，打得好，長官！
+759	0	They're all over me Colonel, I need help!	他們全纏著我，上校，我需要支援！
+760	0	I can't handle this, I wanna abort!	我應付不來，我想中止任務！
+761	0	Sorry sir, but I'm -- falling back!	抱歉，長官，我……要後撤了！
+762	0	My ship's destroyed, I'm ejecting!	我的戰機毀了，我要彈射了！
+763	0	Remember me, sir -- Waaaaaaaaaghhhhhh!	記得我，長官……啊──！
+764	0	I'm OK, sir.	我沒事，長官。
+765	0	I'll get by, I hope...	我撐得過去，希望啦……
+766	0	Could be a lot better, sir.	不太好，長官。
+767	0	I'm in really bad shape, sir!	我狀況真的很糟，長官！
+768	0	Hey! I got one!	嘿！我打下一架！
+769	0	Unbelieveable, I finished a cap ship!	不敢相信，我解決了一艘主力艦！
+770	0	Sir, I think you just shot at me!	長官，你剛才好像打到我了！
+771	0	Something wrong with your systems, Colonel?	你的系統出問題了嗎，上校？
+772	0	I've no choice but to return fire on you, sir!	我只能對你還擊了，長官！
+773	0	You're gonna die, you ... you traitor!	你死定了，你……你這叛徒！
+774	0	Time to get outta here!	該離開這裡了！
+789	0	No enemy presence, sir.	沒有敵人，長官。
+790	0	Enemy spotted, Colonel.	發現敵人，上校。
+791	0	Considerable enemy presence, sir!	敵人為數不少，長官！
+792	0	Moose! ...ready to engage!	「麋鹿」……準備接戰！
+793	0	Engaging enemy, sir!	正與敵人交戰，長官！
+794	0	Yeeeehaaaaaaaahh, ha ha ha!	呀呼──！哈哈哈！
+795	0	You guys ready to meet your maker?	你們準備好見閻王了嗎？
+796	0	Excellent shot, sir!	打得好極了，長官！
+797	0	Need assistance, sir!	需要支援，長官！
+798	0	Request permission to retreat, sir!	請求准許撤退，長官！
+799	0	Aborting mission, sir!	中止任務，長官！
+800	0	Sorry Colonel, ejecting!	抱歉，上校，我要彈射了！
+801	0	Mayday! Mayday! Aaaaaaaaaaaggggghhhhh!	求救！求救！啊──！
+802	0	All systems go!	所有系統正常！
+803	0	Nothing bad, just cosmetics!	沒什麼，只傷到外觀！
+804	0	Half the systems are out!	一半的系統都停擺了！
+805	0	Critical sir, massive damage!	情況危急，長官，損傷慘重！
+806	0	Enemy engaged and destroyed!	已接戰並殲滅敵人！
+807	0	Yeah! Cap ship obliterated!	好耶！主力艦灰飛煙滅！
+808	0	Colonel,  you just hit me!	上校，你剛才打中我了！
+809	0	Consider this a warning, sir!	這算是警告，長官！
+810	0	I have no choice, sir, you are now directly in my sights.	我別無選擇，長官，你已在我的準星裡。
+811	0	You traitorous bastard!	你這叛國混蛋！
+812	0	Mission completed!	任務完成！
+825	0	Sure thing, sir.	沒問題，長官。
+826	0	That's a big N-O, sir.	答案是大大的不行，長官。
+827	0	Guess they didn't get our invites!	看來他們沒收到我們的邀請！
+828	0	Time to party!	派對時間到！
+829	0	It's gonna be a party to remember!	這會是一場難忘的派對！
+830	0	Ready to roast them, Colonel.	準備好烤熟他們了，上校。
+831	0	Yeehaaww! Here I come!	呀呼！我來了！
+832	0	Party!	開派對囉！
+833	0	I'm gonna barbecue you chickens!	我要把你們這群膽小雞烤來吃！
+834	0	Yes! You really nailed 'em, sir!	好！你真的打中他們了，長官！
+835	0	I got enemy up the ass, Colonel, gimme a hand!	敵人咬著我的屁股，上校，幫個忙！
+836	0	Hell with this, I gotta retreat, Colonel!	管他的，我得撤退了，上校！
+837	0	Makin' a strategic withdrawal!	進行戰略性撤退！
+838	0	I'm poppin' the top!	我要掀蓋子跳傘了！
+839	0	No way ... noooaaaaawwwoooaaaaghh!	不會吧……不──！
+840	0	Couldn't be better!	好得不能再好！
+841	0	Nothing's slowing me down yet!	目前沒什麼能拖慢我！
+842	0	Hell, I can fly with only one wing!	拜託，只剩一邊機翼我也能飛！
+843	0	The Chief Tech ain't gonna like this!	技術長看了一定不高興！
+844	0	Enemy down! ... Who's next?	敵機擊落！……下一個是誰？
+845	0	Man! Cap ships make great fireworks, don't they?	嘿！主力艦真是上好的煙火，對吧？
+846	0	Woah, you tryin' to tell me something Colonel?	哇，你是想告訴我什麼嗎，上校？
+847	0	Is this the way it's gonna be, Colonel?	一定要這樣嗎，上校？
+848	0	Time I used you for target practice!	該拿你來練靶了！
+849	0	You're gonna pay, traitor!	你要付出代價，叛徒！
+850	0	It's party time! Drinks are on me!	派對開始！酒錢算我的！
+863	0	Absolutely, Colonel.	當然，上校。
+865	0	Enemy presence: zero.	敵人數量：零。
+866	0	Enemy presence detected, sir.	偵測到敵人，長官。
+867	0	Woah! Looks like we got quite a crowd here, Colonel.	哇！看來這裡擠了不少人，上校。
+868	0	Ready to go to work, Colonel.	準備開工，上校。
+869	0	Firing away, Colonel!	開火，上校！
+870	0	Woooooh! Let's kick some ass!	哇！去痛扁他們！
+871	0	My pleasure is your pain!	你的痛苦就是我的快樂！
+872	0	Lookin' good! One for the books, sir!	漂亮！這一幕值得載入史冊，長官！
+873	0	Meeting heavy resistance, sir! Need backup now!	遭遇頑強抵抗，長官！立刻需要支援！
+874	0	Colonel, we've got problems here, permission to abort?	上校，我們有麻煩了，准許中止嗎？
+875	0	Colonel, withdrawing from conflict!	上校，我要退出戰鬥了！
+876	0	Afraid I must eject, Colonel!	恐怕我得彈射了，上校！
+877	0	Sir, I'm -- aaaaaaaaghhhhhhh!	長官，我……啊──！
+878	0	Tip top, sir, never better.	好極了，長官，再好不過。
+879	0	A few scratches, don't worry, sir.	只是一點擦傷，別擔心，長官。
+880	0	It's pretty bad, but I'm still movin'.	很糟，但我還能動。
+881	0	Yeah, I won't last if it gets any worse!	唉，再糟下去我就撐不住了！
+882	0	One more for the killboard, eh, sir?	戰績板上再添一架，是吧，長官？
+883	0	My, what a loud noise they make, huh, Colonel?	哎呀，它們炸得可真響，是吧，上校？
+884	0	That hit me, Colonel!	那發打到我了，上校！
+885	0	Colonel, control your fire!	上校，控制你的火力！
+886	0	You've left me no choice, it's open season on Colonel Blair!	你逼我別無選擇，布萊爾上校人人可殺！
+887	0	I can't think of anything more repulsive than a traitor!	我想不出比叛徒更噁心的東西！
+888	0	Mission concluded, sir.	任務結束，長官。
+891	0	Wing 2 is engaging enemy, sir.	第二小隊正與敵人交戰，長官。
+893	0	Second wing's got trouble here.	第二小隊這裡有麻煩了。
+896	0	This is second wing - aborting mission!	這裡是第二小隊，中止任務！
+896	1	Repeat! We're aborting mission!	重複！我們要中止任務！
+898	0	This is wing 2, we did not achieve mission objectives!	這裡是第二小隊，我們未達成任務目標！
+901	0	Right away, Colonel.	馬上辦，上校。
+902	0	No way, Colonel.	不可能，上校。
+903	0	My screens are scannin' zip.	我的螢幕上什麼都沒有。
+904	0	Bogies in sight!	發現敵機！
+905	0	Jeez, what's this... a damn convention?	天啊，這是什麼……在開大會嗎？
+906	0	Ain't getting  younger, lemme at 'em!	再等我都老了，讓我上！
+907	0	Gonna kick me some Confed butt!	我要去踹聯邦的屁股！
+908	0	Damn, I'm good!	可惡，我真厲害！
+909	0	Eat this!	吃我這招！
+910	0	Good work, Colonel, fry their butts!	幹得好，上校，烤焦他們的屁股！
+911	0	They're buzzin' me bad, Colonel, where the hell are you?	他們纏得我好慘，上校，你到底在哪？
+912	0	It's hairy-ass hot here! I gotta split!	這裡打得太兇了！我得閃了！
+913	0	I'm makin' like vapor!	我要像蒸氣一樣消失了！
+914	0	Damnit to hell! I'm ejecting!	真該死！我要彈射了！
+915	0	Nail every last one of 'em Colonel -- aaaaghhh!	把他們一個不留全幹掉，上校……啊──！
+916	0	Those fools can't touch my ass!	那群蠢蛋連我的屁股都碰不到！
+917	0	They're gonna have to hit me a lot more than this!	要打倒我，這幾發還早得很！
+918	0	I've only got half a ship!	我的戰機只剩一半了！
+919	0	Piece of garbage is breakin' into pieces!	這堆破銅爛鐵快散了！
+920	0	Choke on that, bastard!	嚐嚐這個，混蛋！
+921	0	Wreckin' the big ones is such a rush!	打爛大傢伙真是過癮！
+922	0	Help like that... I don't need!	這種幫忙……我可不需要！
+923	0	Hey Colonel, you wanna see tomorrow?	喂，上校，你還想看到明天嗎？
+924	0	That's it man, your number's is up!	夠了，老兄，你死期到了！
+925	0	Traitors get special treatment!	叛徒有特別招待！
+926	0	Damn, that was some fun! Let's head home!	可惡，真好玩！我們回家吧！
+939	0	Affirmative, sir.	遵命，長官。
+941	0	Coast is clear, sir.	一路暢通，長官。
+942	0	Enemies coming our way, sir!	敵人朝我們來了，長官！
+943	0	Gotta lot o' dots here, sir!	螢幕上一堆光點，長官！
+944	0	I'm ready to engage, Colonel!	我準備好接戰了，上校！
+945	0	Gonna get me some 'Quality' time!	該享受我的「優質」時光了！
+946	0	Wahooo!	哇呼！
+947	0	I will have to kill you now.	我現在非殺了你不可。
+948	0	Solid Jackson, sir!	打得結實，長官！
+949	0	Get over here Colonel, I need help!	快過來，上校，我需要支援！
+950	0	Requesting to abort the mission, sir!	請求中止任務，長官！
+951	0	Aborting! See you back at the base!	中止任務！基地見！
+952	0	Gotta to eject, sir!	得彈射了，長官！
+953	0	NO.. no... aaagh!!!!	不……不……啊──！！
+954	0	Perfect condition!	狀況完美！
+955	0	Quality's still in the house, sir, but i've got minor damage.	「優質」還在場上，長官，只是有點小損傷。
+956	0	Pretty big repairs when we get back!	回去之後得大修一番了！
+957	0	We got all kinds of trouble here!!!!	這裡什麼麻煩都有！！
+958	0	Bon apetit, scumbag!	請慢用，敗類！
+959	0	Woow! What a sight! Cap ship destroyed,	哇！真壯觀！主力艦已擊毀，
+959	1	pedestrians neutralized!	閒雜人等全數清除！
+960	0	Clean your gunsight, Colonel, that was me!	擦一擦你的瞄準器，上校，那是我！
+961	0	Quit firing on me, sir!	別再打我了，長官！
+962	0	You've pushed me over the top, Colonel. You've fired your last!	你把我逼過頭了，上校。那是你最後一次開火！
+963	0	Affirmative. Targeting Colonel Blair now.	遵命，現在鎖定布萊爾上校。
+964	0	Heading back home, sir, mission complete!	返航回家，長官，任務完成！
+969	0	Second wing's in trouble.	第二小隊有麻煩了。
+977	0	Yes Colonel.	是，上校。
+978	0	No sir.	不行，長官。
+979	0	Scanners report nothing here, sir.	掃描器沒有發現，長官。
+980	0	Incoming ships sir! Easy pickings...	敵機接近，長官！輕鬆解決……
+981	0	We got our work cut out, Colonel!	有得忙了，上校！
+982	0	Ready to rain down on 'em, sir!	準備好給他們一場砲火雨，長官！
+983	0	Miner's goin' in to get some!	「礦工」要上場撈一票了！
+984	0	Line 'em up! Yeah!	排好隊受死！好耶！
+985	0	Your families' are next!	接下來就輪到你們家人！
+986	0	Hey, great work, Colonel!	嘿，幹得好，上校！
+987	0	Sir, I could use assistance!	長官，我需要支援！
+988	0	Request we abort the mission, Colonel!	請求中止任務，上校！
+989	0	I'm pulling out, good luck sir!	我要撤出了，祝好運，長官！
+990	0	Damnit - ejecting!	該死，彈射！
+991	0	No way -- no - waaaaaaghhhh!	不會吧……不……哇啊──！
+992	0	Nobody's aimed straight yet!	到現在還沒人打得準！
+993	0	Uh, some systems are out... minor damage.	呃，幾個系統停擺了……輕微損傷。
+994	0	It's not looking too good Colonel.	情況不太妙，上校。
+995	0	One more hit and I'm outta here!	再中一發我就得走人了！
+996	0	Took out another one sir!	又幹掉一架，長官！
+997	0	Burn, you bastards!	燒吧，混蛋們！
+998	0	Back off, what's up with you?	退後，你是怎麼回事？
+999	0	Lay off the friendly fire!	別再誤擊友軍了！
+1000	0	You're a traitor -- eat this!	你是叛徒，吃我這招！
+1001	0	Too bad you're rotten on the inside, Blair...	可惜你骨子裡爛透了，布萊爾……
+1002	0	Ahhh, one more for my memoirs...	啊，回憶錄又多一筆……
+1015	1	You're on your own now, good luck.	接下來靠你自己了，祝好運。
+1016	0	Now these are the bogies we've been looking for!	我們要找的敵機就是這些！
+1018	0	Sure thing, dude.	沒問題，老兄。
+1019	0	No way, man!	不行啊，老兄！
+1020	0	It's cool here. Let's split.	這裡很平靜，我們閃吧。
+1021	0	Gnarly lookin' dudes comin' to visit Colonel!	有幾個凶神惡煞來拜訪了，上校！
+1022	0	Man, we got some heavy dudes comin' at us now!	老兄，來了一票狠角色！
+1023	0	Ready to rock these guys, sir!	準備好震翻這些傢伙了，長官！
+1024	0	I could negotiate with these guys.....naaaagh!	我可以跟這些傢伙談判……才怪！
+1025	0	Dude, we rock!	老兄，我們太強了！
+1026	0	You're gonna be sky-high tonight, mother!	今晚就讓你飛上天，混蛋！
+1027	0	Dude,  you really rock!	老兄，你真的很強！
+1028	0	Sir, can you slide over here and help me out?	長官，能不能溜過來幫我一把？
+1029	0	Request we split this scene, man... this is way too hard!	我們閃人吧，老兄……這實在太難了！
+1030	0	Headin' back... keep cool man!	返航了……冷靜點啊，老兄！
+1031	0	Gotta eject!	得彈射了！
+1032	0	Shoot!!!!	糟糕！！
+1033	0	Everything's cool here!	這裡一切都好！
+1034	0	I took some hits... backups are handling it.	我中了幾發……備用系統撐著。
+1035	0	I ain't looking too good!	我看起來不太妙！
+1036	0	I got space for one more hit on this patchwork!	這身補丁只剩再挨一發的空間了！
+1037	0	Low life destroyed, sir!	人渣已消滅，長官！
+1038	0	Border World cap ship - burnin' nicely, sir!	邊境世界主力艦燒得正旺，長官！
+1039	0	Cool it, dude!	冷靜點，老兄！
+1040	0	Man you got a serious attitude problem!	老兄，你的態度大有問題！
+1041	0	Too much bad karma, you're goin' down!	你造孽太多，要倒大楣了！
+1042	0	I had a bad vibe about you all along, traitor!	我早就覺得你不對勁，叛徒！
+1043	0	Time to enjoy what I got stashed back at the base...	該回基地享用我的私藏了……
+1046	0	Radar's empty - let's move on.	雷達上空空的，繼續前進吧。
+1047	0	We got company!	有客人來了！
+1048	0	Lots of targets to practice on!	一堆靶子可以練習！
+1049	0	Ready to engage, Colonel!	準備接戰，上校！
+1050	0	Maybe I'll just negotiate with them today... on second thought!	今天也許跟他們談判就好……還是算了！
+1051	0	Yippeee! Shakalaka!	呀呼！痛快！
+1052	0	How the hell did you get out of flying school???	你到底是怎麼從飛行學校畢業的？
+1054	0	I - I'm - I'm up to my neck in laserfire, sir, requesting assistance!	我……我……我被雷射淹沒了，長官，請求支援！
+1055	0	Let's skip this mission, sir, the odds are against us.	跳過這次任務吧，長官，勝算不大。
+1056	0	Aborting mission, Colonel.	中止任務，上校。
+1057	0	Damn, this is no good! Ejecting...!	可惡，這下完了！彈射……！
+1058	0	Daaaaaaaaaagggghhhh!	啊──！
+1059	0	No problems so far, sir.	目前沒問題，長官。
+1060	0	I'm a little toasted... no problem.	有點烤焦……沒事。
+1061	0	I've been takin' some real hits!	我被打得很慘！
+1062	0	I think my ship is about to break up!	我的戰機快解體了！
+1063	0	Enemy target destroyed!	敵方目標已擊毀！
+1064	0	Capital ship neutralized, Colonel!	主力艦已殲滅，上校！
+1065	0	Hold your fire,  that would be me, Colonel!	停火，那是我，上校！
+1066	0	Sir! Don't make me defend myself!	長官！別逼我自衛！
+1067	0	You've fired on me for the last time, traitor!	你沒有機會再對我開火了，叛徒！
+1068	0	Enemies inside our ranks too? You're dead, traitor!	自己人裡也有敵人？你死定了，叛徒！
+1069	0	Mission complete, sir! Let's get back to safety!	任務完成，長官！回到安全的地方吧！
+1082	0	Anything you say, Colonel.	都聽你的，上校。
+1083	0	Sorry, sir, can't do it.	抱歉，長官，辦不到。
+1084	0	Guess we're alone, Colonel...	看來只有我們倆，上校……
+1085	0	Time for some fun, Colonel!	找點樂子吧，上校！
+1086	0	Ooh, lots of boys to play with!	噢，好多男孩可以玩！
+1087	0	Ready...  and willing, Colonel...	準備好了……也很樂意，上校……
+1088	0	Gonna give 'em a taste of my heat!	讓他們嚐嚐我的火辣！
+1089	0	Oooh, this feels so good!	噢，感覺真棒！
+1090	0	These guys are all show, no action!	這些傢伙中看不中用！
+1091	0	Yeah, I love it when you do that, Colonel!	對，我就愛看你這樣，上校！
+1092	0	Where's my hero? I need help!	我的英雄在哪？我需要支援！
+1093	0	It's too hot to handle, sir, I need to pull out!	這太燙手了，長官，我得撤出！
+1094	0	See you back at the base, sir.	基地見，長官。
+1095	0	Have to eject! Yanking the stick now!	必須彈射！現在拉桿！
+1096	0	Oh no! Aaaagggghhhh!	噢，不！啊──！
+1097	0	I'm picture perfect, sir.	我完美如畫，長官。
+1098	0	Nothing I can't handle.	沒有我應付不來的。
+1099	0	They hit me, but I'm still with you, sir.	他們打中我了，但我還在，長官。
+1100	0	I can't take much more of this!	我撐不了多久了！
+1101	0	Oh, I get such a rush from takin' out bad boys!	噢，幹掉壞男孩真是過癮！
+1102	0	I love takin' out the big boys!	我最愛打倒大塊頭！
+1103	0	Careful where you point that thing, sir!	小心你那玩意指著誰，長官！
+1104	0	You sure know how to get under a girl's skin, sir!	你還真懂得怎麼惹毛女孩子，長官！
+1105	0	I'm gonna take some pleasure in killing you, traitor!	殺你會是一種享受，叛徒！
+1106	0	Too bad you're rotten on the inside!	可惜你骨子裡爛透了！
+1107	0	Time to head back and relax!	該回去放鬆一下了！
+1110	0	All clear here, man.	這裡很安全，老兄。
+1111	0	I've got bogies!	我這裡有敵機！
+1112	0	99 dots, and all red!	九十九個光點，全是紅的！
+1113	0	Let me loose, man!	放我出去吧，老兄！
+1114	0	I'm hazardous to their health!	我可是有害他們的健康！
+1115	0	I love this job!	我愛死這份工作了！
+1116	0	Your mother was a goat and your father was a dung-beetle!	你媽是山羊，你爸是糞金龜！
+1117	0	Smooth shootin'!	打得真俐落！
+1118	0	Hey Colonel, bail me out over here!	喂，上校，過來救救我！
+1119	0	Let's drop tail and haul buns!	夾起尾巴快溜吧！
+1120	0	I'm out, it's too hot!	我退出，打得太激烈了！
+1121	0	Send out a medic, I'm bailin'!	派個醫護兵來，我要跳傘了！
+1122	0	I'm on fiiiiiirrrreeeeee!	我著──火──了──！
+1123	0	All clean on this end!	我這邊乾乾淨淨！
+1124	0	Could be better, but I'm OK.	不算很好，但我沒事。
+1125	0	Shot full of holes, these guys are good!	被打得千瘡百孔，這些傢伙很厲害！
+1126	0	She can't take much more of this, Colonel!	她撐不了多久了，上校！
+1127	0	Take down!	擊落！
+1128	0	Whoo hooo! Look at the pretty lights!	哇呼！看看那漂亮的火光！
+1129	0	Hey, that's me you're shootin'!	喂，你打的是我！
+1130	0	Back off, man!	退後，老兄！
+1131	0	Benefit of the doubt has been revoked! Stand still for me, Colonel!	不再相信你是無心的了！站著別動，上校！
+1132	0	If you're one of them, you're not one of us!	你是他們的人，就不是我們的人！
+1133	0	All's well that ends well, returning to base.	結局好就一切都好，返回基地。
+1136	0	There's nothing here, sir, just space-dust.	這裡什麼都沒有，長官，只有太空塵。
+1137	0	Incoming Border Worlders!	邊境世界的人來了！
+1138	0	It's a whole tribe, Colonel!	整個部落都來了，上校！
+1139	0	Ready to exterminate, Colonel!	準備消滅他們，上校！
+1140	0	Time to show 'em how cold Steel is.	讓他們見識鋼鐵有多冰冷。
+1141	0	There's nothing like precision flying, is there, Colonel!	沒什麼比得上精準飛行，對吧，上校！
+1142	0	You Border Worlder low-life!	你這邊境世界的人渣！
+1143	0	Great work, sir.	幹得好，長官。
+1144	0	I'm trapped over here, Colonel! Need your help!	我被困在這裡了，上校！需要你支援！
+1145	0	We can still cut our losses if we get out now, sir!	現在撤離還能止損，長官！
+1146	0	Aborting, sir. There's always next time.	中止任務，長官。總有下一次。
+1147	0	Ejecting, Colonel! Make sure I get picked up!	我要彈射了，上校！記得派人來接我！
+1148	0	Noooooooooooo!!!	不──！！
+1149	0	Everything's still 100%, sir.	一切依然百分之百，長官。
+1150	0	Urh, not perfect like I used to be.	呃，不像先前那麼完美了。
+1151	0	Thanks for asking, I'm getting toasted here!	多謝關心，我快被烤焦了！
+1152	0	I don't think I can take much more damage, sir!	我承受不了更多損傷了，長官！
+1153	0	One less Border Worlder!	又少了一個邊境世界的人！
+1154	0	Whew, that put down a few Border Worlder's, eh, Colonel?	呼，一口氣解決不少邊境世界的人，對吧，上校？
+1155	0	Sir! Watch your fire, you just hit me!	長官！注意火線，你剛打中我了！
+1156	0	Colonel, I will not take this lying down!	上校，我可不會默默挨打！
+1157	0	I have no choice. Targeting your craft now, traitor!	我別無選擇，現在鎖定你的戰機，叛徒！
+1158	0	Now you're on the Border World's side? Not while I'm around.	你站到邊境世界那邊了？有我在就休想。
+1159	0	Mission accomplished, sir. Let's get back to the Intrepid.	任務完成，長官。我們回無畏號吧。
+1160	0	Die, inferior race!	受死吧，劣等種族！
+1161	0	You're not worth the energy from my blasts!	你不值得我浪費光束！
+1162	0	I wouldn't waste a missle on you, scum!	我才不會在你身上浪費飛彈，人渣！
+1163	0	There's no challenge in you!	你毫無挑戰性！
+1164	0	You fly like an inferior!	你飛得像個劣等人！
+1165	0	Wooooaaaaaggghhhhh!	哇啊──！
+1167	0	That's a negative, sir.	恕難從命，長官。
+1168	0	This waypoint appears to be secure, Colonel!	這個航點看來很安全，上校！
+1169	0	Couple of wandering Border Worlders!	幾個遊蕩的邊境世界傢伙！
+1170	0	Lots of Border World animals approaching, sir.	一大群邊境世界的畜生接近中，長官。
+1171	0	Waiting on your command, Colonel!	等候你的命令，上校！
+1172	0	Slashing my way to #1 on the killboard!	我要一路殺上戰績榜第一名！
+1173	0	These scum are dying left and right!	這些人渣一個接一個死了！
+1174	0	You're nothing but gutter dogs, Border Worlders!	你們不過是陰溝裡的狗，邊境世界的傢伙！
+1175	0	Good kill, Colonel!	擊落得好，上校！
+1176	0	I need help with these Border World dogs, Colonel!	我需要支援對付這些邊境世界的狗，上校！
+1177	0	Colonel, we should quit now and finish this another day!	上校，我們該收手，改天再來解決！
+1178	0	Aborting, sir. I'll do better next time!	中止任務，長官。我下次會表現更好！
+1179	0	Ejecting! Make sure they pick me up!	彈射！記得要他們來接我！
+1180	0	Aaaaaaaaaaaggggghhhhhh!	啊──！
+1181	0	No damage, sir. Border Worlders can't touch me!	沒有損傷，長官。邊境世界的人碰不到我！
+1182	0	I made a couple of mistakes... no problem.	我犯了幾個錯……沒問題。
+1183	0	I've made some serious errors, Colonel... major damage!	我犯了嚴重的錯誤，上校……損傷慘重！
+1184	0	God, these.. these damn Border Worlders are besting me!	天啊，這些……這些該死的邊境世界人竟然贏過我！
+1185	0	Hah! One fewer Border Worlder in the Galaxy!	哈！銀河裡又少了一個邊境世界的人！
+1186	0	Cap ship full of Border World dogs no longer with us, sir!	滿載邊境世界走狗的主力艦已從世上消失，長官！
+1188	0	Colonel I will not take this lying down!	上校，我可不會默默挨打！
+1195	0	A couple of wandering Border Worlders!	幾個遊蕩的邊境世界傢伙！
+1200	0	So you Border World dogs think you want a piece of the man?	你們這些邊境世界的狗，想跟本大爺較量？
+1207	0	No damage, sir. The Border Worlders can't  touch the man!	沒有損傷，長官。邊境世界的人碰不到本大爺！
+1210	0	No, it can't be... The Border Worlders are besting me!	不，不可能……邊境世界的人竟然贏過我！
+1211	0	One fewer Border Worlder in the Galaxy!	銀河裡又少了一個邊境世界的人！
+1212	0	An entire cap ship just stung by the man, sir!	整艘主力艦都敗在本大爺手下，長官！
+1213	0	Colonel, I must not be fired upon like this!	上校，不准這樣對我開火！
+1214	0	Are you a Border Worlder in disguise?	你是邊境世界的人假扮的嗎？
+1215	0	I should have known you were a traitor to the Confederation, Blair!	我早該知道你背叛了聯邦，布萊爾！
+1216	0	Now you get to see what I do to Border Worlders!	讓你看看我怎麼對付邊境世界的人！
+1217	0	Another successful killing spree, sir,	又一場大開殺戒，長官，
+1217	1	see you back at the Lexington!	列星頓號上見！
+1218	0	You animals are wasting my time!	你們這些畜生在浪費我的時間！
+1219	0	Gutter slime! You'll all be dead soon!	陰溝裡的爛泥！你們很快就會死光！
+1220	0	Your race is a dying breed, scum!	你們的種族快滅絕了，人渣！
+1221	0	Show me some flying or you'll die	拿出像樣的飛行技術，不然就等著
+1221	1	by the hand of the man!	死在本大爺手裡！
+1222	0	Admit it, Border Worlders, you are the weaker!	承認吧，邊境世界的傢伙，你們才是弱者！
+1223	0	No, wait..no... Aaaaaaaaaaaggggghhhhhh!	不，等等……不……啊──！
+1226	0	I'm not reading anything here, sir. Let's move on.	沒偵測到任何東西，長官，繼續前進吧。
+1227	0	Enemies approaching, Colonel!	敵人接近中，上校！
+1228	0	We must have disturbed the nest, sir!	我們一定是捅了蜂窩，長官！
+1229	0	Ready to engage and destroy, Colonel!	準備接戰殲敵，上校！
+1230	0	Breaking off now, sir!	現在脫離編隊，長官！
+1231	0	Excellent! This is a great day!	太好了！今天真是個好日子！
+1232	0	Give in to your superior race, mutants!	向優越的種族投降吧，變種人！
+1233	0	Nice work, sir.	幹得好，長官。
+1234	0	Requesting assistance, Colonel!	請求支援，上校！
+1234	1	They're putting up a fight for once.	他們難得認真反抗了。
+1235	0	I think we should pull back sir, request to abort mission.	我認為該撤退，長官，請求中止任務。
+1236	0	Heading back; we'll get our revenge.	返航了，這個仇我們會報的。
+1237	0	Losing the ship... I've got to eject!	戰機快不行了……我得彈射！
+1238	0	Fools! You don't know who you're up agaiiiiinnnnnn...	蠢蛋！你們不知道自己惹上誰──啊──！
+1239	0	No problems yet, sir -- this is easier than I thought.	目前沒問題，長官，比我想的簡單。
+1240	0	Minor system damage, sir.	系統輕微損傷，長官。
+1241	0	Sorry, Colonel, my ship is pretty badly damaged!	抱歉，上校，我的戰機損傷很嚴重！
+1242	0	Structure's not holding up... damn ship's almost inoperative, sir!	機體撐不住了……這破機快動不了了，長官！
+1243	0	Hah! One less Border Worlder in the Galaxy!	哈！銀河裡又少了一個邊境世界的人！
+1244	0	The capital ship is history, Colonel! What's next?	主力艦完蛋了，上校！接下來呢？
+1245	0	Control your weapon fire, sir!	控制你的火力，長官！
+1246	0	Colonel stop!  You're hitting a Confederation ship!	上校，住手！你打的是聯邦的船！
+1247	0	I'm not dealing with this!	我不想再忍了！
+1247	1	Bringing guns to bear down on you, traitor!	砲口現在對準你了，叛徒！
+1248	0	Should of realized you were fighting for the Border Worlders!	早該看出你在替邊境世界打仗！
+1248	1	You're dead now!	你死定了！
+1249	0	Objectives accomplished, Colonel... I'm heading back.	目標達成，上校……我要返航了。
+1250	0	Immediately,sir.	立刻去辦，長官。
+1252	0	This nav point is clear, sir, nothing at all!	這個導航點很安全，長官，什麼都沒有！
+1253	0	Easy pickings, Colonel! Let's terminate 'em!	輕鬆獵物，上校！消滅他們！
+1254	0	Look at all those kills! Let's go, Colonel!	看看這麼多戰果！我們上，上校！
+1255	0	Waiting to open fire, Colonel!	等候開火命令，上校！
+1256	0	Moving in to annihilate, sir!	上前殲滅敵人，長官！
+1257	0	Yes! Proof we are superior!	好！證明我們更優越！
+1259	0	Excellent kill, Colonel!	漂亮的一擊，上校！
+1260	0	Can't shake this one, Colonel, can you give me a hand?	我甩不掉這一架，上校，能幫個忙嗎？
+1261	0	Request to abort mission, sir, this one's too tough!	請求中止任務，長官，這場太難了！
+1262	0	Returning to base, sir.	返回基地，長官。
+1263	0	This ship's had it! Ejecting Colonel!	這架戰機完了！我要彈射了，上校！
+1264	0	Losing power... shields... Coloneeeelll!!!!	動力……護盾都沒了……上校──！！
+1265	0	No damage, Colonel.	沒有損傷，上校。
+1266	0	Everything is operational, sir.	一切運作正常，長官。
+1267	0	I've taken too much damage to keep flying like this!	損傷太重，沒辦法再這樣飛下去了！
+1268	0	Most of the ship is blown! I'm not going to last much longer!	機體大半都毀了！我撐不了多久！
+1269	0	Yeah! Got that scum!	好耶！幹掉那個人渣了！
+1270	0	Cap ship destroyed, Colonel!	主力艦已擊毀，上校！
+1271	0	Stop firing on me, sir!	別再對我開火，長官！
+1272	0	I can defend myself, sir... don't make me!	我有能力自衛，長官……別逼我！
+1273	0	OK, you've forced me to wipe you out... like Border World trash.	好，是你逼我把你當邊境世界的垃圾一樣清掉。
+1274	0	Traitor! Now you die, like a Border Worlder!	叛徒！現在就像邊境世界的人一樣死吧！
+1275	0	Let's head home, sir, this mission is complete!	我們回家吧，長官，任務完成了！
+1276	0	Didn't think this would be so easy!	沒想到這麼容易！
+1277	0	How's it feel fighting on the losing side?	替輸家打仗是什麼感覺？
+1278	0	Who taught you to fly, the Kilrathi?	誰教你開飛機的，基拉西人嗎？
+1279	0	Border World's low-life!	邊境世界的人渣！
+1280	0	Call that hunk of junk a fighter?	那堆破爛也叫戰鬥機？
+1281	0	Nooooooaaaaaaaaaaaagh!	不──啊──！
+1282	0	Mission complete.	任務完成。
+1283	0	Unable to complete mission.	無法完成任務。
+1284	0	Enemy near. Autopilot not allowed.	附近有敵機，無法使用自動駕駛。
+1329	0	How's my exhaust smell?	我的廢氣好聞嗎？
+1330	0	Hope your will's made out!	希望你遺囑寫好了！
+1331	0	You'll never see another landing deck, buddy!	你再也見不到起降甲板了，兄弟！
+1332	0	Count the minutes till you die!	數數你還能活幾分鐘吧！
+1333	0	Only an idiot flies for Border World wages!	只有白癡才為邊境世界那點薪水賣命！
+1334	0	Wwwaaaaaggghhhhhh!!!	哇啊──！！
+1335	0	Time to die!	受死吧！
+1336	0	See how this tastes!	嚐嚐這個！
+1337	0	What's the view like from back there!	從後面看風景如何啊！
+1338	0	My grandma got better moves than that!	我奶奶的身手都比你好！
+1339	0	How's it feel to be on the loser's side?	站在輸家那邊感覺如何？
+1340	0	Aaaaaaaahhhhhhh!!!!!!	啊──！！！
+1341	0	You imperialist lackey!	你這帝國主義走狗！
+1342	0	Hope your ejection pod's working!	希望你的彈射艙沒壞！
+1343	0	We'll fight you to the end!	我們會跟你們奮戰到底！
+1344	0	I've never seen such pathetic flying!	沒見過這麼可悲的飛行技術！
+1345	0	You'll never crush the Border World!	你們永遠打不垮邊境世界！
+1346	0	Border Worlds forever...waaaaaagghhhhh!	邊境世界萬歲……哇啊──！
+1347	0	You worthless traitor!	你這一文不值的叛徒！
+1348	0	Chew on this, low-life!	嚐嚐這個，人渣！
+1349	0	Save us some time and surrender, Border World scum!	省點時間投降吧，邊境世界的人渣！
+1350	0	War hero, my ass!	狗屁戰爭英雄！
+1351	0	You call that a warbird!	你那也叫戰鳥！
+1352	0	Aaaaaaaaggggghhhhhhh!!!	啊──！！！
+1353	0	You're dead now, slime!	你死定了，爛泥！
+1354	0	This day's your last!  Ha ha!	今天就是你的末日！哈哈！
+1355	0	Flying like that will get you killed, you know!	飛成那樣會送命的，你知道吧！
+1356	0	Surrender now or die!	現在投降，不然就死！
+1357	0	You're a waste of time...get over here!	你在浪費時間……給我過來！
+1358	0	Nooooooooooooooooooo!!!!	不──！！！
+1359	0	Just like I thought, a newbie!	果然不出我所料，是個菜鳥！
+1361	0	Your luck's running out, pilgrim!	你的運氣快用完了，外地人！
+1362	0	If you flew any slower you'd be backin' up!	你再飛慢一點就要倒退了！
+1363	0	Just one good shot, that's all I need!	只要打準一發，一發就夠了！
+1364	0	AAAAAAGGGGGGGGGHHHHHHH!!!!!!	啊──！！！！
+1365	0	You're gonna be belly up before this day's over!	今天結束前你就會翻肚！
+1366	0	This is easier than target practice, hah!	這比打靶還簡單，哈！
+1367	0	Wishin' this was all a dream?	希望這只是一場夢？
+1367	1	Here's your wake-up call!	我來叫你起床！
+1368	0	It's past your bedtime, sucker! Night-night!	你該上床睡覺了，笨蛋！晚安！
+1369	0	Come on! Show me what you're packin'!	來啊！讓我看看你有什麼本事！
+1370	0	eeeeeeiiiiiiihhhhhhhhh!	咿──！
+1371	0	I'm gonna turn you into space-powder!	我要把你變成太空粉末！
+1372	0	You can NOT be serious! You're pathetic!	你不是認真的吧！真可悲！
+1373	0	Ha-ha! What kind of a move was that?	哈哈！那算哪門子的動作？
+1374	0	Does that clunker come with a manual?	你那堆破銅爛鐵有附說明書嗎？
+1375	0	I'm just about sick of this! Time to die, loser!	我受夠了！受死吧，輸家！
+1376	0	Shhhhhiiiiiii...!!!!!	該死……！！！
+1377	0	One more mark for my ship! Hold still!	我的戰機又能添一道戰績了！別動！
+1378	0	I can't believe you're still alive, flying like that!	飛成那樣還活著，真不敢相信！
+1379	0	Another Academy drop-out!	又一個軍校退學生！
+1379	1	Come to momma, now!	快到媽媽這裡來！
+1380	0	Here I come, amateur!  Watch this!	我來了，外行！看好了！
+1381	0	The Fat Lady's singin'!	好戲收場了！
+1382	0	aaaaaaaaaaggggggggghhhhhhhh!!!!!!	啊──！！！！
+1388	0	Nooooooooooooooooooo!!!!!	不──！！！！
+1389	0	Die, inferior!	受死吧，劣等人！
+1391	0	Admit it, you are the weaker!	承認吧，你才是弱者！
+1392	0	There is no challenge in killing you!	殺你毫無挑戰性！
+1393	0	I wouldn't waste a missile on you, scum!	我才不會在你身上浪費飛彈，人渣！
+1394	0	Nnnnnnooooooooooooo!!!!!!	不──！！！
+1395	0	Any last requests!?!	有什麼遺言嗎！？
+1396	0	You can't escape me!	你逃不出我的手掌心！
+1397	0	Are you ready to die?	準備好受死了嗎？
+1398	0	Who taught you to fly?	誰教你開飛機的？
+1399	0	Fly or die, loser!	認真飛，不然就死，輸家！
+1400	0	Aaaaaaaaaaggggggggggghhhhhhh!!!!	啊──！！！！
+1403	0	You fly like a rookie!	你飛得像個菜鳥！
+1404	0	Ha ha ha ha ha ha!	哈哈哈哈哈哈！
+1405	0	You can't defeat me!	你打不贏我！
+1406	0	Aaaaaaaaaggggggggghhhhhhhhh!	啊──！
+1407	0	Good, my next victim...	很好，下一個獵物……
+1408	0	You're dead meat!	你死定了！
+1409	0	Better find that eject button!	快找你的彈射鈕吧！
+1410	0	You're mine! Ha ha!	你是我的了！哈哈！
+1411	0	Hey chicken, I'm over here!	喂，膽小鬼，我在這裡！
+1412	0	Aaaaaaaaagggggggggggghhhhhhhhhh!!	啊──！！
+1413	0	Look can't hide, chicken!	看吧，你躲不掉的，膽小鬼！
+1414	0	Look, he's running, ha ha!!	看，他在逃，哈哈！！
+1415	0	You will die!!!	你會死！！！
+1416	0	You're going home in a box!	你會躺在棺材裡回家！
+1417	0	Die, sucker!	去死吧，笨蛋！
+1418	0	Aaaaaaaaggggghhhhhh!!!!	啊──！！！！
+1419	0	Die, scum!	去死吧，人渣！
+1420	0	Fight, you loser!	還手啊，輸家！
+1421	0	Hah!  Too easy!	哈！太簡單了！
+1422	0	Low- life!	人渣！
+1423	0	Ha ha ha ha ha!!!	哈哈哈哈哈！！！
+1424	0	Aaaaaaagggggggghhhhhhhh!!!!!	啊──！！！！
+1425	0	You cannot win!	你贏不了的！
+1426	0	Give up or die!	投降，不然就死！
+1427	0	This one's easy!	這個好對付！
+1428	0	One more victim!	又一個獵物！
+1429	0	Closer, scum!	再靠近點，人渣！
+1430	0	Aaaaaaaaaggggggghhhhhhh!	啊──！
+1432	0	Die, weakling!	去死吧，弱雞！
+1435	0	Why fight it? You are the weaker!	何必掙扎？你才是弱者！
+1436	0	Aaaaagggghhhhhhhhhh!!!!	啊──！！！！
+1437	0	Long live the Black Lance!	黑槍部隊萬歲！
+1438	0	Enemy target destroyed.	敵方目標已擊毀。
+1439	0	Mayday!! Mayday!!	求救！！求救！！
+1440	0	Target engaged and eliminated.	已接戰並消滅目標。
+1442	0	We need help, Colonel!	我們需要支援，上校！
+1443	0	Save your own skin, Colonel! We're going down!	你自己保命吧，上校！我們要墜毀了！
+1444	0	We're fine,sir.	我們沒事，長官。
+1445	0	We've taken a lot more damage than this and survived.	比這更重的損傷我們都撐過來了。
+1446	0	We've taken a lot of hits, Colonel.	我們中了很多發，上校。
+1447	0	We couldn't be worse, Colonel.	不可能更糟了，上校。
+1448	0	Target obliterated, Colonel.	目標灰飛煙滅，上校。
+1449	0	We need link-up, Colonel.	我們需要連線，上校。
+1450	0	Confirming autopilot link. Enter escort formation.	確認自動駕駛連線，請進入護航編隊。
+1451	0	Thanks for the cover, Colonel.	感謝掩護，上校。
+1452	0	Howdy, Colonel.	你好啊，上校。
+1453	0	We could sure use some help up here, sir.	我們這裡很需要支援，長官。
+1454	0	Oh no! We've had it! Going down!	噢，不！我們完了！要墜毀了！
+1455	0	We've got a clean ship, sir.	本艦毫無損傷，長官。
+1456	0	We've taken a few hits, sir.	我們中了幾發，長官。
+1457	0	Getting pretty banged up, Colonel.	被打得很慘，上校。
+1458	0	We're in bad shape here, sir!	我們情況很糟，長官！
+1459	0	Target eliminated.	目標已消滅。
+1460	0	Need to establish link for autopilot, Colonel.	需要建立自動駕駛連線，上校。
+1461	0	Link-up confirmed. Proceed with autopilot.	連線確認，請啟動自動駕駛。
+1462	0	Thanks for the escort, Colonel.	感謝護航，上校。
+1463	0	Hello there, Colonel.	你好，上校。
+1464	0	We could use some help, Colonel.	我們需要支援，上校。
+1465	0	That's all she wrote for us! We're going down!	我們玩完了！要墜毀了！
+1466	0	We couldn't be better.	好得不能再好。
+1467	0	Slight damage. No problem.	輕微損傷，沒問題。
+1468	0	We're bruised... but still cruising.	雖然帶傷……照樣航行。
+1469	0	A few more hits and we're done for!	再中幾發我們就完了！
+1470	0	Bogie wiped her off the screens!	那架敵機已從螢幕上消失！
+1471	0	Looking for a link confirmation, sir.	等候連線確認，長官。
+1472	0	Link-up established. Drop into escort pattern.	連線已建立，請進入護航編隊。
+1473	0	Thanks for looking out for us, Colonel.	感謝你照應我們，上校。
+1475	0	We need assistance, Colonel!	我們需要協助，上校！
+1477	0	No damage, sir.	沒有損傷，長官。
+1478	0	We've taken some hits, Colonel.	我們中了幾發，上校。
+1479	0	Half our systems are down, Colonel.	我們一半的系統停擺了，上校。
+1480	0	Our situation is critical, Colonel!	我們情況危急，上校！
+1481	0	Target engaged and destroyed.	已接戰並擊毀目標。
+1482	0	Requesting autopilot link, sir.	請求自動駕駛連線，長官。
+1483	0	Link established. Entering escort pattern.	連線已建立，進入護航編隊。
+1521	0	We got a clean ship, sir.	本艦毫無損傷，長官。
+1555	0	Enemy incoming.	敵機接近。
+1556	0	TCS Lexington requests assistance.	列星頓號請求支援。
+1557	0	Mayday! Lexington situation critical. Mayday! Mayday! Mayday...	求救！列星頓號情況危急。求救！求救……
+1558	0	No damage to report.	沒有損傷。
+1559	0	Minor damage, sir.	輕微損傷，長官。
+1560	0	We've sustained some critical damage.	我們遭受嚴重損傷。
+1561	0	We've sustained major damage.	我們損傷慘重。
+1562	0	Enemy capital ship destroyed.	敵方主力艦已擊毀。
+1564	0	Need autopilot link, Colonel.	需要自動駕駛連線，上校。
+1565	0	Autopilot link confirmed, Colonel.	自動駕駛連線確認，上校。
+1566	0	Mission accomplished.	任務完成。
+1567	0	Major Marshall's ejection pod has been retrieved.	馬歇爾少校的彈射艙已回收。
+1568	0	Lieutenant Chang has been tractored aboard.	張中尉已由牽引光束救回艦上。
+1569	0	We have retrieved Lieutenant Carter's pod.	我們已回收卡特中尉的彈射艙。
+1570	0	We have recovered your wingman's ejection pod.	我們已回收你僚機的彈射艙。
+1571	0	We have tractored in all ejected wingman.	所有彈射的僚機飛行員都已救回。
+1572	0	You got it, sir.	沒問題，長官。
+1574	0	We've got company -- and they don't look friendly.	有客人來了，看起來不太友善。
+1575	0	Sir! Enemies swarming all over us!	長官！敵人蜂擁而上！
+1576	0	Mayday! Mayday! Situation critical! We require assistance!	求救！求救！情況危急！我們需要支援！
+1577	0	Yes! We are sittin' pretty, sir.	對！我們好得很，長官。
+1578	0	Well, we've got a scratch or two.	嗯，有一兩處擦傷。
+1579	0	Sir, damage is building up. We may need help.	長官，損傷持續增加，可能需要支援。
+1580	0	A..a..approach...approaching critical, sir. We're in deep trouble here.	快……快……快到臨界了，長官。我們麻煩大了。
+1581	0	Yes! Whooo! Bye bye, big boy! ha ha ha ha!	好耶！哇！再見了，大塊頭！哈哈哈！
+1582	0	Target demolished!	目標粉碎！
+1583	0	We need an autopilot link-up, sir.	我們需要自動駕駛連線，長官。
+1584	0	OK, we got a firm link-up, Colonel.	好，連線穩定了，上校。
+1585	0	Mission accomplished. Bring it on home.	任務完成，回家吧。
+1586	0	Oh, sir! I got some good news and some bad news:	噢，長官！有好消息和壞消息：
+1586	1	The good news is; we scooped up Maniac.	好消息是，我們救回了「狂人」。
+1586	2	The bad news is; we scooped up Maniac.	壞消息是，我們救回了「狂人」。
+1587	0	And -- happy to report we've recovered Vagabond's pod, sir.	還有，很高興回報：我們找回「浪子」的彈射艙了，長官。
+1587	1	He lives to play another hand.	他又能多玩一局了。
+1588	0	Also -- not to worry about Catscratch:	另外，不用擔心「貓爪」：
+1588	1	We've just pulled in his ejection pod.	我們剛收回他的彈射艙。
+1589	0	By the way -- Hawk's ejection pod has been recovered.	對了，「老鷹」的彈射艙已經回收。
+1590	0	Don't worry -- we've just tractored Panther back in.	別擔心，我們剛把「黑豹」拉回來。
+1591	0	Also, sir -- we have just retrieved your wingman's ejection pod.	還有，長官，我們剛回收你僚機的彈射艙。
+1592	0	Happy to say sir, we've recovered all your wingmen.	很高興回報，長官，你的僚機全都救回來了。
+1592	1	Must've been rough out there.	外頭一定打得很辛苦。
+1593	0	Huh, yes, sir.	呃，是，長官。
+1595	0	It's the only way to fly!	要飛就該這樣飛！
+1596	0	I'd rather be back at my Comm desk,sir.	我寧可回去坐我的通訊臺，長官。
+1597	0	Ready to launch, sir.	準備起飛，長官。
+1598	0	Hold on, sir.... Not ready to launch, sir.	請稍等，長官……還沒準備好起飛，長官。
+1599	0	You got it, boss.	沒問題，老大。
+15	0	Guess your're lucky to be returning Colonel.	你能回來算你走運，上校。
+15	2	If you can manage it.	如果你還降得下來的話。
+16	0	You've done well, Colonel, but I got more work for you.	做得好，上校，不過我還有事要你做。
+16	1	Confed Intel has reports of a seemingly aggressive	聯邦情報單位接獲回報，疑似有
+16	2	Border Worlds probe invading Hellespont	來意不善的邊境世界偵察隊侵入赫勒斯滂
+16	3	air space. Now we don't know where	空域。目前還不清楚
+16	4	this wing of fighters is but the Lexington	這支戰機小隊在哪，但列星頓號
+16	5	has just picked an S.O.S. from a civilian transport	剛收到一艘民用運輸艦的求救訊號，
+16	6	carrying terraforming colonist and their families.	船上載著星球改造拓荒者和他們的家人。
+16	7	Now I'm sending a contingent from here	我會從這裡派出一支分遣隊，
+16	8	but I want you to check it out too.	但我要你也去查看一下。
+16	9	Naismith's updated your nav map.	奈史密斯已更新你的導航圖。
+17	0	Understand it was rough out there, Colonel,	我知道外頭打得很辛苦，上校，
+17	1	but I can't give you clearance yet.	但我還不能准你降落。
+17	2	Confed Intel has a report of a seemingly	聯邦情報單位接獲回報，疑似有來意不善的
+17	3	aggressive Border Worlds probe invading Hellespont	邊境世界偵察隊侵入赫勒斯滂
+17	4	air space. Now we don't know where this wing of fighters is	空域。目前還不清楚這支戰機小隊在哪，
+17	5	but the Lexington just picked up an S.O.S from a civilian	但列星頓號剛收到一艘民用運輸艦的求救訊號，
+17	6	transport carrying terraforming colonists and their families.	船上載著星球改造拓荒者和他們的家人。
+17	7	I'm sending a contingent from here, but I want you to check it out, too.	我會從這裡派出一支分遣隊，但我要你也去查看一下。
+18	0	Colonel, this is Alpha Shuttle from the	上校，這裡是列星頓號的
+18	1	Lexington. We're clear here: -- uh-- no	阿爾發接駁艇。這裡很安全……呃……沒有
+18	2	sign of the Border Worlds probe, so we	邊境世界偵察隊的蹤影，所以
+18	3	don't know if they were involved. This	不確定是不是他們幹的。這艘
+18	4	transport was full of civilian colonists --	運輸艦上原本滿載平民拓荒者……
+19	0	*Maniac: 'Was' being the operative word.	重點在「原本」兩個字。
+19	1	*Shuttle Pilot: We've been scanning the wreckage and it appears	我們掃描了殘骸，看來
+19	2	*Shuttle Pilot: that a new kind of weapon was used here.	這裡用上了一種新型武器。
+19	3	*Shuttle Pilot: Something super-heated the artificial atmosphere within the transport	有東西讓運輸艦內的人造大氣急遽升溫，
+19	4	*Shuttle Pilot: to the point where it flash-ignited -- turning the interior into an inferno.	直到瞬間起火，把艦內變成一片煉獄。
+19	5	*Shuttle Pilot: It was over in a matter of seconds.	幾秒鐘就結束了。
+19	6	*Maniac: Why would anyone do this to a bunch of civies?	怎麼會有人對一群平民做這種事？
+19	7	*Shuttle Pilot: We've done all there is to do here. See you back at the Lexington.	能做的我們都做了。列星頓號上見。
+27	0	You have clearance, Colonel.	准許降落，上校。
+28	0	Well done, Colonel.	做得好，上校。
+28	1	You're clear to land.	准許降落。
+29	0	Excuse me, but you did say you were	不好意思，你剛才說你就是
+29	1	the Colonel Christopher Blair, right?	那位克里斯多福．布萊爾上校，對吧？
+29	2	Clear to land.	准許降落。
+30	0	This is Troop Trans 5 - 3 - 5. We have collected the package.	這裡是部隊運輸艦五三五，貨已到手。
+30	1	Get us out of here, Colonel.	帶我們離開這裡，上校。
+31	0	Extraction successful, Colonel.	撤離成功，上校。
+31	1	We're on our way out of the system.	我們正要離開這個星系。
+32	0	Tough luck out there, Colonel.	這趟運氣不好，上校。
+32	1	You're clear to land --	准許降落……
+32	2	but I'm told some 'new' orders will be awaiting you.	不過聽說有「新」命令等著你。
+32	3	Maybe it'll be something you can handle.	說不定是你應付得來的差事。
+33	0	Colonel Blair, report to the Briefing Room.	布萊爾上校，請到簡報室報到。
+33	1	Message from Confed HQ.	聯邦總部傳來訊息。
+34	0	Thanks for clearing us a path, Colonel.	謝謝你替我們開路，上校。
+34	1	We're moving in.	我們要進去了。
+35	0	This tin can's all ours, Colonel.	這個鐵罐頭是我們的了，上校。
+35	1	We'll take it from here.	接下來交給我們。
+36	0	Encountered heavy resistance.	遭遇頑強抵抗。
+36	1	We're getting out of here, Colonel.	我們要離開這裡，上校。
+37	0	Captain Paulsen passes on his congratulations.	鮑爾森艦長要我轉達祝賀。
+38	0	*Lexington: Attention Border Worlds contingent.	邊境世界部隊請注意，
+38	1	*Lexington: You are in violation of Confed Edict 4992. This is your final warning:	你們已違反聯邦第四九九二號法令。這是最後警告：
+38	2	*Lexington: Turn back and leave Confed airspace or heave to for proper escort.	立刻掉頭離開聯邦空域，否則停船接受押送。
+38	3	*Cruiser: You have illegally apprehended a Border Worlds spacelab.	你們非法扣押了邊境世界的太空實驗室。
+38	4	*Cruiser: We have no intentions of heeding orders from thieves.	我們沒打算聽從小偷的命令。
+39	0	Attention all Confed fighters: We hereby surrender	所有聯邦戰機請注意：我們在此投降，
+39	1	and are setting our course for immediate exit of the Masa system.	並立即設定航向離開馬薩星系。
+40	0	Captain Paulsen is pleased with your performance, Colonel.	鮑爾森艦長對你的表現很滿意，上校。
+40	1	Congratulations. You have clearance.	恭喜，准許降落。
+41	0	Captain Paulsen's disappointed	鮑爾森艦長對你的表現
+41	1	with your performance, Colonel.	很失望，上校。
+41	2	But,  you're cleared here.	不過，准許降落。
+42	0	Colonel Blair, report to the Briefing Room immediately.	布萊爾上校，請立刻到簡報室報到。
+42	1	This is an emergency.	這是緊急狀況。
+43	0	I'm not firing on the captain.	我不會對艦長開火。
+43	1	I'm going with him. You with me?	我要跟他走。你跟我一起嗎？
+45	0	How 'bout it, Colonel. You gonna make a decision.	怎麼樣，上校？你決定好了沒？
+45	1	I'm going with Eisen. Are you with me?	我要跟艾森走。你跟我一起嗎？
+46	0	*Vagabond: Fight the good fight, Heart of the Tiger.	為正義奮戰吧，「虎之心」。
+46	1	*Catscratch: I'm with you too,sir.	我也跟你走，長官。
+47	0	Colonel, you better follow us.	上校，你最好跟上我們，
+47	1	Otherwise you'll 'miss the boat.'	不然就要「錯過這班船」了。
+48	0	Guess Paulson ain't gonna let us just waltz away.	看來鮑爾森不會讓我們大搖大擺離開。
+49	0	You don't have any idea what it means to me that	你們肯跟我走這一趟，
+49	1	you boys came along for this ride.	你們不知道這對我意義有多大。
+49	2	We're landing on the BWS Intrepid.	我們要降落在無畏號上。
+49	3	Now, I don't think you'll get clearance going in the other direction.	往另一邊去的話，我想你是拿不到降落許可的。
+49	4	Make it quick, too.	動作要快，
+49	5	We're jumping out soon as you land.	你一降落我們就跳躍離開。
+49	6	And thanks.	還有，謝謝。
+50	0	That was the shortest defection in history, Colonel.....C'mon in.	這是史上最短的一次叛逃，上校……進來吧。
+51	0	I deeply regret what I'm about to do, Colonel.	對我接下來要做的事，我深感遺憾，上校。
+52	0	I've ejected.	我已經彈射了。
+53	0	Colonel, report back to the Lexington immediately.	上校，立刻返回列星頓號報到。
+53	1	We know where he is now	我們現在知道他在哪了，
+53	2	and Eisen hasn't heard the last from us.	我們跟艾森還沒完。
+55	0	Attention! This is a scramble.	注意！緊急起飛。
+55	1	Looks like the Lexington followed us through the jump point. Incoming fighters!!	列星頓號似乎跟著我們穿過了跳躍點。敵機接近！！
+55	2	All pilots up. Repeat: all pilots up.	所有飛行員起飛。重複，所有飛行員起飛。
+55	3	We ain't out of the woods yet, people!	我們還沒脫險，各位！
+56	0	Hey, nice work, Colonel. First lieutenant Velina Sosa --	嘿，幹得好，上校。我是薇莉娜．索薩中尉，
+56	1	I run the 'switchboard' here. And you... are clear to land.	這裡的「總機」歸我管。至於你……准許降落。
+57	0	OK. Great work, Colonel,	好，做得漂亮，上校，
+57	1	but there's been a change of plans:	不過計畫有變：
+57	2	We've discovered a 'back door' jump point	我們發現一個「後門」跳躍點，
+57	3	that'll be easier for Intrepid	以無畏號目前的狀況，
+57	4	to navigate in her current condition.	走那裡會比較容易。
+57	5	So, you have clearance.	所以，准許降落。
+58	0	Ok. Doesn't look like the Lexington's	好，看來列星頓號
+58	1	going to go away quietly, Colonel	不打算乖乖離開，上校。
+58	3	Captain Eisen's decided to try getting	艾森艦長決定試著從
+58	4	through another jump point.	另一個跳躍點脫身。
+59	0	Don't get sentimental on me, Colonel.	別跟我講感情，上校。
+59	1	You know what you have to do.	你知道該怎麼做。
+59	2	If Lexington gets that jump point before we do...	要是列星頓號比我們先到那個跳躍點……
+59	3	it's all over for us.	我們就完了。
+60	0	All I can say is we're lucky to have you on our side, Colonel.	我只能說，有你站在我們這邊真是幸運，上校。
+60	1	You're clear to land and you better make it quick,	准許降落，動作最好快一點，
+60	2	we can't wait to leave this system in our stellar dust.	我們等不及要把這個星系拋在星塵後頭了。
+61	0	We owe you bigtime, Colonel. Thank you.	我們欠你一份大人情，上校。謝謝你。
+62	0	You're cleared, sir.	准許降落，長官。
+63	0	I'm sure you did your best, Colonel.	我相信你盡力了，上校。
+63	1	May those folks on the convoy ships rest in peace. You're clear.	願護航船團上的人安息。准許降落。
+64	0	MIPs are secured. Yer clear for take-off, kid.	突入艙固定好了。准許起飛，小子。
+65	0	MIPs are secured. Cloaker's ready to go.	突入艙固定好了，隱形裝置也準備好了。
+65	1	You're clear for take-off, kid.	准許起飛，小子。
+66	0	Thanks for the ride, partner.	多謝載我們一程，夥伴。
+66	1	They tell us there's only a few comm-techs in here.	聽說裡面只有幾個通訊技師，
+66	2	Probably hide under their desks when they see our guns.	看到我們的槍，大概會躲到桌子底下吧。
+67	0	I got bad news, kid -- you got incoming patrols ... bigtime.	壞消息，小子，有巡邏隊接近……一大票。
+68	0	I got bad news and bad news, kid:	我有壞消息，還有另一個壞消息，小子：
+68	1	Number one -- you got incoming patrols.	第一，有巡邏隊接近。
+68	2	Number two -- I miscalculated the half-life of that crystal	第二，我算錯了那顆晶體的半衰期，
+68	3	so my cloakin' gimmick probably ain't gonna work no more.	所以我的隱形玩意大概不能再用了。
+68	4	Sorry 'bout that.	抱歉啦。
+69	0	We're in, but things have gotten complicated.	我們進來了，但事情變複雜了。
+70	0	Cloaker's ready to go.	隱形裝置準備好了。
+70	1	You're clear for take-off.	准許起飛。
+71	0	Vagabond's dead, sir. But I'm launching. Come get me, quick!	「浪子」死了，長官。但我正在升空。快來接我！
+72	0	Sorry, Colonel. Only a traitor would leave Sosa behind.	抱歉，上校，只有叛徒才會丟下索薩。
+72	1	And there's no room on my ship for traitors.	我的艦上容不下叛徒。
+73	0	You're clear, kid. Bring her in.	准許降落，小子。把她開進來。
+74	0	One of our other squadrons engaged primary target.	我方另一支中隊已與主要目標交戰。
+74	1	Your immediate return is requested, Colonel...	請立刻返回，上校……
+74	2	we've picked up the scent again,	我們又找到線索了，
+74	3	we're going to get these bastards.	一定要逮到那群混蛋。
+75	0	Captain Paulsen again expresses his admiration	鮑爾森艦長再次對你的身手
+75	1	for your prowess, Colonel. You're clear to land.	表示讚賞，上校。准許降落。
+76	0	You're cleared, Colonel.	准許降落，上校。
+77	0	We're recalling all forces, Colonel:	我們正在召回所有部隊，上校，
+77	1	it's clear the Border World ship isn't here.	邊境世界的船顯然不在這裡。
+77	2	Return to the Lexington at once.	立刻返回列星頓號。
+78	0	Colonel, if you can hear me,	上校，如果你聽得到，
+78	1	there is a great deal of information I've uncovered.	我查出了大量情報。
+78	2	I want to extend to you an invitation to join the Border Worlds Union.	我想邀請你加入邊境世界聯盟。
+78	3	I know such a move will be the most difficult thing	我知道，這會是你這輩子
+78	4	you've ever had to do.	最艱難的決定。
+78	5	But I believe the Confederation we fought for	但我相信，我們當年為之奮戰的聯邦，
+78	6	is not  the Confederation we now have.	已經不是現在這個聯邦了。
+78	7	You and I need to be on the same side, my friend.	你我必須站在同一邊，朋友。
+78	8	I don't think you'll regret it...	我想你不會後悔的……
+79	0	Eisen's giving you a second chance, partner!	艾森再給你一次機會，夥伴！
+79	1	Are you with us?	要不要跟我們走？
+80	0	*Catscratch: I'm going with you, Colonel.	我跟你走，上校。
+80	1	*Eisen: Received your transmission, Colonel,	收到你的通訊了，上校，
+80	2	*Eisen: and you don't know how happy I am.	你不知道我有多高興。
+80	3	*Eisen: But we've got to get out of this system,	但我們得離開這個星系，
+80	4	*Eisen: and the Lexington herself intends to block us.	而列星頓號打算親自攔截我們。
+80	5	*Eisen: If she gets to the jump point before we do, it's all over for us.	要是她比我們先到跳躍點，我們就完了。
+81	0	You're a sight for sore eyes, Colonel.	見到你真是太好了，上校。
+81	1	You've got big time clearance. Catscratch, too.	大大歡迎你降落，「貓爪」也是。
+82	0	Then kiss your ass goodbye, Colonel.	那就跟你的小命說再見吧，上校。
+83	0	Jeez! It's the cats!	天啊！是大貓！
+85	0	Jeez! It's the cats!!	天啊！是大貓！！
+86	0	Jeez! It's the cats!! --	天啊！是大貓！！
+93	0	Jeez! It's - It's the cats!!	天啊！是……是大貓！！
+96	0	*Melek: Stop! Do not fire! It is we who need assistance.	住手！別開火！需要援助的是我們。
+96	1	*Melek: Ah. The Heart of the Tiger!	啊，「虎之心」！
+96	2	*Melek: Colonel, my old foe, can you cast aside the prejudices of a lifetime?	上校，我的老對手，你能放下一輩子的成見嗎？
+96	3	*Melek: We are unarmed here....	我們在這裡手無寸鐵……
+97	0	*Maniac: Guess these are the bogies we've been looking for.	看來我們要找的敵機就是這些。
+97	1	*Melek: We are in your hands, Colonel.	我們的命運交給你了，上校。
+98	0	*Catscratch: I guess these are the bogies we've been looking for.	我猜我們要找的敵機就是這些。
+108	0	*Miner: Now these are the bogies we've been looking for.	我們要找的敵機就是這些了。
+110	0	Nice work, Colonel.	幹得好，上校。
+110	1	Captain Eisen has already spoken to the Kilrathi Shintahr.	艾森艦長已經跟基拉西的欣塔爾談過了。
+110	2	He -- or it -- plans on coming aboard...  You have clearance.	他……還是牠……打算登艦……准許降落。
+111	0	Ahh! Tough luck out there, Colonel. But  you have clearance.	啊！這趟運氣不好，上校。不過准許降落。
+111	1	Oh,  guess what?  The Kilrathi Shintahr is coming aboard...	噢，你猜怎麼著？基拉西的欣塔爾要登艦了……
+112	0	Hey! Word is travelling fast.	嘿！消息傳得真快。
+112	1	I hear the Kilrathi down on Pasqual X have a new Terran hero, sir.	聽說帕斯夸爾十號星上的基拉西人有了一位新的地球英雄，長官。
+112	2	Excellent!  You are clear to land.	太棒了！准許降落。
+113	0	Sir, I'm sorry to report that	長官，很遺憾向你報告，
+113	1	most of Pasqual X has been ravaged.	帕斯夸爾十號星大半都已遭到蹂躪，
+113	2	There aren't many Kilrathi survivors.	基拉西倖存者不多。
+113	3	That's OK,  you gave it your best shot.	沒關係，你盡力了。
+113	4	You have clearance, sir.	准許降落，長官。
+114	0	Looks quiet here, Colonel.	這裡看來很平靜，上校。
+114	1	Shall we call in the shuttles?	要叫接駁艇進來嗎？
+116	0	Looks quiet here, Colonel. Should we call in the shuttles?	這裡看來很平靜，上校。該叫接駁艇進來嗎？
+118	0	Looks quiet, Colonel. Shall we call in	看來很平靜，上校。要不要叫
+118	1	the shuttles?	接駁艇進來？
+122	0	Colonel, looks quiet here. Shall we call in	上校，這裡看來很平靜。要不要叫
+127	0	All is clear, sir.	一切安全，長官。
+128	0	All's clear, sir.	全都安全，長官。
+129	0	All's clear, sir. Should we call in the shuttles?	全都安全，長官。該叫接駁艇進來嗎？
+131	0	All's clear, sir. Shall we call in the shuttles?	全都安全，長官。要叫接駁艇進來嗎？
+132	0	All's clear, sir. Shall we call in	全都安全，長官。要不要叫
+140	0	We're coming in with the 'package' boss.	我們帶著「包裹」進來了，老大。
+141	0	Where did these guys come from?	這些傢伙從哪冒出來的？
+143	0	Where did these guys come from?!!	這些傢伙從哪冒出來的？！！
+145	0	Where did these guys come from? !!	這些傢伙從哪冒出來的？！
+154	0	The cat's back in his lair, boss. We're heading out.	大貓回巢了，老大。我們要離開了。
+155	0	You have my eternal gratitude, Heart of the Tiger.	我永遠感激你，「虎之心」。
+156	0	*Melek: Aaaaaaarrrrrrrrggghh!	啊──！！
+156	1	*Dekker: We tried, boss. We're getting the hell out of here.	我們盡力了，老大。快離開這鬼地方。
+157	0	Ah! Great work, Colonel.  You're cleared.	啊！幹得好，上校。准許降落。
+158	0	Sorry, Colonel.	遺憾，上校。
+158	1	I know getting Melek home meant something to you.	我知道送梅萊克回家對你很重要。
+159	0	OK, Colonel, I believe you've crossed the 'jamming threshold'	好，上校，你應該已經越過「干擾界線」，
+159	1	and are entering the 'dead zone'.	正要進入「死亡地帶」。
+159	2	Now  we're getting some signals that enemy fighters are in the area --	我們收到一些訊號，顯示附近有敵機，
+159	3	but you may not hear us much longer.	不過你可能快聽不到我們了。
+160	0	These bogies are coming out of nowhere, Colonel!	這些敵機憑空冒出來，上校！
+160	1	And they sure ain't affected by the jamming!	他們根本不受干擾影響！
+161	0	These bogies are coming out of nowhere Colonel.	這些敵機憑空冒出來，上校。
+162	0	These bogies are coming out of nowhere Colonel,	這些敵機憑空冒出來，上校，
+162	1	and they sure aren't affected by the jamming!	而且他們根本不受干擾影響！
+173	0	Hostile forces emerging from the dead zone, Colonel.	敵軍正從死亡地帶現身，上校。
+173	1	I'm downloading new coordinates --	我正在傳送新座標……
+174	0	Tractor in that flyboy, boss. He might just know something.	把那個飛行小子拉進來，老大，他說不定知道些什麼。
+175	0	OK. I'm sending out a tractor-capable ship to scoop up that pod, Colonel.	好，我派一艘有牽引光束的船去撈那具彈射艙，上校。
+175	1	But you're gonna have to cover it til they get there.	不過在他們抵達前，你得掩護它。
+176	0	Pleased to have you back out of the 'hole,' Colonel.	很高興你從「洞」裡回來了，上校。
+176	1	We're looking forward to what the ejected pilot has to say.	我們很期待那個彈射的飛行員會說些什麼。
+177	0	You're clear, Colonel, by the way,	准許降落，上校。對了，
+177	1	we've recovered an enemy ejection pod.	我們回收了一具敵方彈射艙。
+177	2	Maybe we can get some info out of the pilot.	也許能從飛行員口中問出些情報。
+178	0	Leaving signal radius, Colonel..  Good luck out there.	即將離開訊號範圍，上校……祝你好運。
+179	0	You have clearance, Colonel.  We're fully operational again.	准許降落，上校。我們已完全恢復運作。
+180	0	Emergency. Colonel Blair, Colonel Blair, please report to C.I.C.	緊急狀況。布萊爾上校，布萊爾上校，請到戰情中心報到。
+180	1	Please report to the C.I.C.	請到戰情中心報到。
+181	0	I'm flying safe and sane just for you, Colonel.	我可是為了你才飛得這麼規矩，上校。
+181	1	Did you really think I'd forget how you let Dekker show me up?	你真以為我忘了你讓德克搶我鋒頭？
+182	0	Great work, Colonel. You're cleared.	幹得好，上校。准許降落。
+183	0	Ah! Better luck next time, sir.  You're clear.	啊！下次會更順利的，長官。准許降落。
+184	0	Sir... sir, Catscratch is in big trouble.	長官……長官，「貓爪」有大麻煩了。
+184	1	He's recovered the satellite,	他取回了衛星，
+184	2	but the enemy's tracked him down and leeched his craft.	但敵人追上他，吸乾了他戰機的動力。
+184	3	He's a sitting duck, sir...	他成了活靶，長官……
+185	0	What do you say, Colonel?	怎麼說，上校？
+185	1	We going to scrub our original mission?	我們要放棄原本的任務嗎？
+186	0	What do you say, Colonel? We going to scrub	怎麼說，上校？我們要放棄
+186	1	the original mission?	原本的任務嗎？
+187	1	Should we scrub our original mission?	我們該放棄原本的任務嗎？
+188	1	our orignal mission?	我們原本的任務？
+189	0	What do you say, Colonel? We gonna to scrub	怎麼說，上校？我們是要放棄
+192	0	What do you think, Colonel? We going to scrub	你覺得呢，上校？我們要放棄
+194	1	the orignal mission?	原本的任務嗎？
+197	0	What's it gonna be, sir?	要怎麼做，長官？
+197	1	Are the mission objectives 86'd?	任務目標要取消嗎？
+198	0	What's it gonna be, sir? Are the mission	要怎麼做，長官？任務目標
+198	1	objectives 86'd?	要取消嗎？
+209	0	All right, I'm downloading a new nav map to you, sir.	好，我正把新的導航圖傳給你，長官。
+210	0	Roger that, sir.	收到，長官。
+212	0	You got it, Colonel.	沒問題，上校。
+222	0	If you guys clear out some of these bogies, I can eject!	你們清掉一些敵機的話，我就能彈射！
+224	0	Colonel! If he ejects, we can demolish his ship.	上校！他一彈射，我們就能炸毀他的戰機。
+224	1	The enemy won't ever get their satellite back then.	敵人就永遠拿不回衛星了。
+224	2	Heh! Heh!	嘿嘿！
+225	0	Colonel, if he ejects, we can demolish	上校，他一彈射，我們就能炸毀
+225	1	his ship. The enemy won't ever get their satellite	他的戰機。敵人就永遠拿不回
+225	2	back then.	衛星了。
+226	0	Colonel, if he ejects, we can demolish his ship.	上校，他一彈射，我們就能炸毀他的戰機。
+228	0	Colonel, if he ejects we can demolish his ship!	上校，他一彈射我們就能炸毀他的戰機！
+228	1	The enemy will never get their satellite back.	敵人永遠別想拿回衛星。
+231	0	Look Colonel, if he ejects, we can demolish	聽著，上校，他一彈射，我們就能炸毀
+231	1	his ship. They won't ever get their satellite	他的戰機。他們永遠拿不回那顆衛星
+232	2	back.	了。
+236	0	OK, you gotta cover him, sir.	好，你得掩護他，長官。
+236	1	I'm sending out a ship to tractor him in.	我正派船去把他拉回來。
+237	0	I do this for the Border Worlds, and for Velina Sosa...	我這麼做是為了邊境世界，也為了薇莉娜．索薩……
+239	0	You're cleared, sir.  And...Thank you...  thank you...	准許降落，長官。還有……謝謝……謝謝你……
+239	1	From the bottom of my heart.	我由衷感謝。
+240	0	You're clear...sir...	准許降落……長官……
+241	0	All right! I'm downloading the new nav point for you	好！我正把新的導航點傳給你，
+241	1	and we're sending Dekker and his men in a shuttle.	我們也派德克和他的人搭接駁艇過去。
+241	2	Also -- that Circean web data? -- it contained Confed IFF codes!	還有，瑟西網路資料裡有聯邦的敵我識別碼！
+241	3	Should I download those to you now, sir?	要現在傳給你嗎，長官？
+243	0	*Sosa: Let me play you a recording, sir.	讓我放一段錄音給你聽，長官。
+243	1	*Catscratch: I do this for the Border Worlds, and for Velina Sosa..	我這麼做是為了邊境世界，也為了薇莉娜．索薩……
+243	2	*Sosa: He went down with his ship, sir. He gave everything.	他與戰機共存亡了，長官。他付出了一切。
+244	0	Sorry, Colonel -- that crystal just burns out too fast.	抱歉，上校，那顆晶體燒得太快了。
+244	1	Guess it's back to the drawing board.	看來得從頭設計了。
+245	0	Colonel, we've got an urgent situation:	上校，我們有緊急狀況：
+245	1	Intelligence reports an extraordinary	情報顯示，你附近有一艘
+245	2	Confed ship in your vicinity,	非比尋常的聯邦船艦，
+245	3	with a top secret cargo that could be	船上載有最高機密的貨物，
+245	4	highly critical to our efforts.	可能對我們的行動至關重要。
+245	5	It's imperative that you disable	你務必癱瘓
+245	6	and take control of this vessel.	並控制這艘船艦。
+245	7	Repeat: Disable.	重複：癱瘓它，
+245	8	Do not destroy it.	不要摧毀它。
+245	9	We need what's on that ship.	我們需要那艘船上的東西。
+246	1	and we're sending Dekkerand his men in a shuttle.	我們也派德克和他的人搭接駁艇過去。
+246	2	Also -- that Circean web data?	還有，那份瑟西網路資料？
+246	3	--  it contained Confed IFF codes!	裡面有聯邦的敵我識別碼！
+247	0	Those codes could be very helpful,Colonel.	那些識別碼可能很有用，上校。
+248	0	Those codes can be very helpful, Colonel.	那些識別碼會很有用，上校。
+250	0	Those codes could be very helpful, Colonel.	那些識別碼可能很有用，上校。
+252	0	These codes could be very helpful,Colonel.	這些識別碼可能很有用，上校。
+254	0	Those codes would be very helpful,Colonel.	那些識別碼應該很有用，上校。
+261	0	Activate IFF codes, Colonel.	啟動敵我識別碼，上校。
+275	0	We're in, boss.	我們進來了，老大。
+275	1	Just keep those bogies away from me while I do my thing.	我辦事的時候，別讓那些敵機靠近就好。
+276	0	I need more time, boss.	我需要更多時間，老大。
+276	1	Bet ya thought I forgot how you stood up for Maniac, huh?	你一定以為我忘了你替「狂人」撐腰的事吧？
+277	0	We're in control here.	這裡由我們控制了。
+277	1	Looks like we just bagged something very special boss.	看來我們撈到了很特別的東西，老大。
+278	0	Good to have you back, sir.	很高興你回來，長官。
+278	1	We're shuttling pilots out to collect what's in that cap ship.	我們正派飛行員搭接駁艇去接收那艘主力艦裡的東西。
+278	2	You're cleared.	准許降落。
+279	0	Clearance, Colonel.	准許降落，上校。
+280	0	It's a cake walk, Colonel. I'll be done here in 60 seconds.	輕鬆得很，上校。六十秒就搞定。
+281	0	I need 2 more minutes, sir. They're puttin' up a fight here.	我還要兩分鐘，長官。他們在這裡頑抗。
+282	0	It's bad down here, boss. You gotta buy me 3 more minutes.	這裡情況很糟，老大。你得再替我爭取三分鐘。
+283	0	We're all done down here, boss. We're launching the pods.	這裡全搞定了，老大。我們要發射逃生艙了。
+283	1	Come and get us before this place goes boom!	趁這地方爆炸前來接我們！
+284	0	Can't do it, boss.	辦不到，老大。
+284	1	Security's spotted us, we're getting the hell out of here.	警衛發現我們了，我們要快點離開這裡。
+284	2	Come and get us.	來接我們。
+285	0	Alright, I'm downloading the new nav points for you...	好，我正把新的導航點傳給你……
+285	1	Also... that Circean web data?... it contained Confed IFF codes!	還有……那份瑟西網路資料？……裡面有聯邦的敵我識別碼！
+286	0	We're ready for re-insertion, boss.	我們準備好再次突入了，老大。
+286	1	I'm dying to see what's in that tub.	我等不及要看那艘船裡有什麼了。
+287	0	Fire us in there, boss.	把我們射進去吧，老大。
+288	0	Nice work, Colonel. This is BWS Tango and we're here	幹得好，上校。這裡是探戈號，
+288	1	to collect those birds. We'll take it from here.	我們來接收那些戰機，接下來交給我們。
+289	0	All right!  Dekker and his men are on the way, Colonel.	好！德克和他的人已經出發了，上校。
+291	0	All the guns and missles in here are now stamped	這裡的槍砲和飛彈，現在全都蓋上
+291	1	'property of the Border Worlds,' boss.	「邊境世界財產」的戳記了，老大。
+291	2	The fleet's sending a ship to haul it in. We're on the move.	艦隊會派船來拖走它，我們要動身了。
+292	1	Looks like the Border Worlds Union just got itself another carrier.	看來邊境世界聯盟又多了一艘航艦。
+292	2	This is the BWS Hopkins,	這裡是霍普金斯號，
+292	3	we're going to check out the inventory.	我們來清點一下存貨。
+293	1	Oh, I hear Pliers is doing cartwheels across the launch deck,	噢，聽說「老虎鉗」正在起飛甲板上翻筋斗，
+293	2	so take care not to run him over...	小心別撞到他……
+294	0	Alright, what's it gonna be, boss?	好吧，到底要怎樣，老大？
+294	1	It's getting pretty damn hot and cramped in here.	這裡變得又熱又擠了。
+295	0	You're the boss, Colonel.	你是老大，上校。
+296	0	We've got lots of goodies that go 'boom' on this ship	這艘船上有一大堆會「轟」的好東西，
+296	1	and they're all ours, Colonel.	全是我們的了，上校。
+296	2	We've alerted fleet command to send in their big boats	我們已通知艦隊司令部派大船過來，
+296	3	and we're launching the pods.	也要發射逃生艙了。
+296	4	Scoop us up and take us home.	把我們撈起來帶回家吧。
+296	5	Let's move out.	我們撤。
+297	0	We're buggin' out, Colonel.	我們要撤了，上校。
+297	1	I'm not hanging my men out to dry here.	我不會把我的人丟在這裡送死。
+297	2	Come on, let's move.	快點，動作快。
+298	0	*Sosa: Alright, I'm downloading the new nav point for you, sir.	好，我正把新的導航點傳給你，長官。
+299	0	Sir, I'm downloading the new nav point for you	長官，我正把新的導航點傳給你。
+300	0	Whooa!! Would you look at that boat!	哇！！看看那艘大船！
+301	0	Would you look at that boat, Colonel?	看到那艘船了嗎，上校？
+302	0	Would you look at that boat?	看到那艘船了嗎？
+304	0	Would you look at that boat?!!	看到那艘船了嗎？！！
+313	0	They're make a run for the jump point, Colonel!	他們要往跳躍點逃，上校！
+313	1	No telling who they'll alert on the other side.	天曉得他們會向另一邊的誰通風報信。
+314	0	They're making a run for the jump point, Colonel!	他們正往跳躍點逃，上校！
+314	1	No telling who they'll alert on the other side!	天曉得他們會向另一邊的誰通風報信！
+326	0	*Maniac: Time for you to make the jump, Colonel.	該你跳躍了，上校。
+326	1	*Maniac: You're on your own from here. Good luck.	接下來就靠你自己了，祝好運。
+326	2	*Sosa: Hold on...hold it...hold it... hold it... sir - before you jump,	等等……稍等……稍等……稍等……長官，在你跳躍之前，
+326	3	*Sosa: I'm downloading coordinates to you for a star*Catscratch:base we've located	我正把一座太空基地的座標傳給你，
+326	4	*Sosa: orbiting the second planet in Axius.	它環繞艾克修斯的第二顆行星。
+326	5	*Sosa: Now we've just detected it through the jump point and one thing for sure:	我們剛透過跳躍點偵測到它，有一點可以確定：
+326	6	*Sosa: This thing is way too big for you to try and take on by yourself.	這東西太大了，你不可能單獨對付。
+326	7	*Sosa: So we are assuming you'll be attempting to slip in quietly	所以我們推測，你會設法悄悄溜進去，
+326	8	*Sosa: without opening fire and land there. Good luck, Colonel.	一槍不發地降落在那裡。祝好運，上校。
+327	3	*Sosa: I'm downloading coordinates to you for a starbase we've located	我正把我們找到的一座太空基地座標傳給你
+328	1	*Hawk: You're on your own from here on out. Good luck.	從這裡開始就靠你自己了，祝好運。
+330	1	*Blade: You're on your own now. Good luck.	現在就靠你自己了，祝好運。
+333	1	*Yaeger: You're on your own now.  Good luck!	現在就靠你自己了，祝好運！
+334	0	*Turbo: Your turn to make the jump now, Colonel.	現在輪到你跳躍了，上校。
+334	1	*Turbo: You're on your own. Good luck.	靠你自己了，祝好運。
+337	0	*Miner: Time for you to make the jump now, Colonel.	現在該你跳躍了，上校。
+339	0	Need identification algorithm for clearance.	需要識別演算碼才能放行。
+340	0	Clearance to land.	准許降落。
+341	0	Unauthorized intruder.	未經授權的入侵者。
+342	0	Welcome back, Colonel.  I'm glad I don't have to light a candle for you.	歡迎回來，上校。真高興不必替你點蠟燭。
+342	1	Our tracking systems show a massive cap ship leaving	我們的追蹤系統顯示，有一艘巨大的主力艦
+342	2	the Axius quadrant you were just in...	正離開你剛才所在的艾克修斯象限……
+343	0	You're cleared, sir -- and hurry:	准許降落，長官，而且要快：
+343	1	we're going through the jump point in under a minute...	我們再不到一分鐘就要通過跳躍點……
+344	0	Sir, the situation is really desperate here.  .	長官，這裡的情況真的很危急。
+344	1	We need your presence onboard. You're clear to land.	我們需要你回到艦上。准許降落。
+344	2	Look, our sensors detect the presence of another ship.	聽著，感測器偵測到另一艘船艦。
+345	0	Great, sir. Captain Eisen has ordered St. Helens	太好了，長官。艾森艦長已下令聖海倫號
+345	1	and Intrepid through the jump point.	與無畏號通過跳躍點。
+345	2	Proud to say,  you're cleared to land.	我很榮幸地說，准許降落。
+346	0	Sir, we're tracking a drop-ship	長官，我們正在追蹤一艘空降艦，
+346	1	that left the Vesuvius before its successful targeting.	它在維蘇威號被擊中前離開了。
+346	2	You're cleared for refueling and rearming...	准許降落，進行加油與掛彈……
+347	0	Time to finish what we started, Colonel. You're on the wrong side --	該把我們之間的事了結了，上校。你站錯邊了，
+347	1	standing with humanity's past instead of its future.	你擁護的是人類的過去，而不是未來。
+347	2	Guess that makes sense,	這也難怪，
+347	3	since you're nothing but a symbol of the past.	因為你不過是過去的象徵。
+348	0	Mayday, Colonel! The Intrepid's come under heavy attack.	求救，上校！無畏號遭到猛烈攻擊。
+348	1	Confed ships are swarming all over us.	聯邦船艦蜂擁而上。
+348	2	Look, we been hit hard!	聽著，我們傷得很重！
+348	3	We're going down!	我們要墜毀了！
+400	0	We've got to finish what we've started, the mission is too important!	已經開始的事就得做完，這任務太重要了！
+400	1	Sorry, but the kid will have to fend for himself.	抱歉，那孩子得自己想辦法了。
+401	0	Sounds like a good idea, Sosa... download IFF codes.	好主意，索薩……下載敵我識別碼。
+402	0	We've got too many people relying on us, we can't pull the plug!	太多人指望我們了，不能就這樣收手！
+504	0	Right away, sir!	馬上辦，長官！
+685	0	Of course, Colonel.	當然，上校。
+1044	0	Yes, sir.	是，長官。
+1108	0	Right away, sir.	馬上辦，長官。
+1325	1	*Eisen: Confed has a code of stellar flight, Colonel.	聯邦有星際飛行守則，上校。
+1325	2	*Eisen: There's no place on my ship for a pilot who fires on one of his own.	對自己人開火的飛行員，我的艦上容不下。
+1326	0	*Naismith: Not likely, sir.	恐怕不行，長官。
+1326	1	*Paulsen: Confederation pilots operate under a code of conduct, Colonel.	聯邦飛行員必須遵守行為守則，上校。
+1326	2	*Paulsen: A code which you have broken. There's no room on this ship for traitors.	而你違反了守則。這艘艦上容不下叛徒。
+1327	0	*Sosa: No can do, sir.	辦不到，長官。
+1327	1	*Eisen: You may have changed sides, Colonel.	你也許換了陣營，上校。
+1327	2	*Eisen: But the proper code of conduct while piloting remains enforced.	但飛行時該守的守則依然有效。
+1327	3	*Eisen: There's no room on this ship for a man who fires on his own.	對自己人開火的人，這艘艦上容不下。
+1328	0	*Sosa: Not a chance, Colonel.	想都別想，上校。
+1328	1	*Sosa: We may not be a fully organized force,	我們也許不是編制完整的部隊，
+1328	2	*Sosa: but we still fly with a code of conduct.	但飛行時一樣有守則要守。
+1328	3	*Pliers: Guess you don't know what side you're on  kid.	看來你搞不清楚自己站哪邊，小子。
+1328	4	*Pliers: But we don't need your kind around here.	我們這裡不需要你這種人。
+1360	0	C'mon!	來啊！
+1441	0	Good to see you, Colonel.	很高興見到你，上校。
+1474	0	Greetings, Colonel.	你好，上校。
+1601	0	Like a bug in a rug, boss.	舒服得很，老大。
+1602	0	Feeling like dead meat in a can, boss.	感覺像罐頭裡的死肉，老大。
+1603	0	Ready to fly, boss.	準備起飛，老大。
+1604	0	What's with you, boss?	你是怎麼回事，老大？
+1604	1	Did it look like I was ready to die back there in the briefing?	簡報的時候，我看起來像準備去死嗎？
+1723	0	We need help, Heart of the Tiger!	我們需要支援，「虎之心」！
+1724	0	Sivar! I have failed you!	席瓦！我辜負您了！
+1725	0	No damage.	沒有損傷。
+1726	0	Slight damage.	輕微損傷。
+1727	0	We are in trouble here!	我們有麻煩了！
+1728	0	Severe damage, Heart of the Tiger!	損傷慘重，「虎之心」！
+1729	0	Awaiting autopilot link-up.	等候自動駕駛連線。
+1730	0	Link established.	連線已建立。
+1731	0	Enemy fighters decloaking!	敵機解除隱形！
+1732	0	Hah! Enemy destroyed!	哈！敵人已消滅！
+1733	0	Harakkhh!	哈拉克！
+1734	0	Enemy approaching!	敵人接近！
+1735	0	Hah, Hah! Drenghi claims one more victim!	哈哈！德倫吉又拿下一個獵物！
+1736	0	For the honor of my clan!	為了我氏族的榮譽！
+1737	0	Clearance denied, sir.	不准降落，長官。
+1738	0	Mayday!! Mayday!! BWS Intrepid under attack, we require assistance!	求救！！求救！！無畏號遭到攻擊，我們需要支援！
+1739	0	Mayday!! Mayday!! BWS Intrepid, we going down... we going down...	求救！！求救！！無畏號要墜毀了……要墜毀了……
+1740	0	Damn it!  I'm goin' down!	該死！我要墜毀了！

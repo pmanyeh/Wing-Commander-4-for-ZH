@@ -22,7 +22,13 @@ OUT = ROOT / "build/p1"
 MAX_CHARS, MAX_LINES, MAX_RATE = 24, 2, 8.0
 
 
-def check(cues, original, font):
+def retimed(name):
+    """Start times corrected by hand because the stock file is out of step with the voice."""
+    rows = (ROOT / "translations/zh-TW/retimed.tsv").read_text("utf-8").splitlines()[1:]
+    return {start for movie, start, _ in (row.split("\t") for row in rows) if movie == name.lower()}
+
+
+def check(cues, original, font, corrected=()):
     """Return a list of problems. An empty list means the file is ready."""
     problems, previous = [], 0
     starts = [c.start for c in original]
@@ -34,7 +40,7 @@ def check(cues, original, font):
         for bad, note in (
             (not cue.text, "空白"),
             (cue.start < previous or cue.end <= cue.start, "時間重疊或顛倒"),
-            (cue.start not in starts, "開始時間不在原檔"),
+            (cue.start not in starts and srt.stamp(cue.start) not in corrected, "開始時間不在原檔"),
             (len(lines) > MAX_LINES or max(map(len, lines)) > MAX_CHARS, "行數或字數過多"),
             (rate > MAX_RATE, f"每秒 {rate:.1f} 字"),
             (missing, f"缺字 {''.join(sorted(missing))}"),
@@ -91,7 +97,7 @@ def main():
     folder = args.game / f"Master_FMVs_{args.quality}"
     original = srt.parse((folder / f"subtitles/{args.scene}.en.srt").read_bytes())
     cues = srt.parse((ROOT / f"translations/zh-TW/subtitles/{args.scene}.zh-TW.srt").read_bytes())
-    problems = check(cues, original, font)
+    problems = check(cues, original, font, retimed(args.scene))
     print(f"{len(cues)} 則字幕，{len(problems)} 個問題")
     print("\n".join(problems))
     if args.check_only or problems:

@@ -3,3 +3,69 @@
 0	FALS	Straighten him out.	好好訓他一頓。
 1	TRUE	This pisses me off.	真讓人火大。
 1	FALS	Ain't my business.	不關我的事。
+3	TRUE	I like this kid.	我喜歡這小子。
+3	FALS	What's this kid want from me?...	這小子想要我怎樣？……
+4	TRUE	New brass--pain in the ass.	新長官，真討厭。
+4	FALS	Kid asks too many questions.	這小子問題真多。
+5	TRUE	Confed's abusing their authority.	聯邦濫用職權。
+5	FALS	Confed needs to clamp down.	聯邦該嚴加管制。
+6	TRUE	Kid's got a point...	這小子說得有理……
+6	FALS	Who's he to question Confed?	他憑什麼質疑聯邦？
+7	TRUE	I need to see what's going on.	我得看看出了什麼事。
+7	FALS	I don't feel like spending time in the brig.	我可不想進禁閉室。
+8	TRUE	Bet this old coot knows what he's doing.	這老傢伙想必很有一套。
+8	FALS	Here's a guy they should have put out to pasture.	這種人早該退休了。
+9	TRUE	Well, he is resourceful.	他倒是很有辦法。
+9	FALS	I knew this guy was trouble.	我就知道這人是麻煩。
+10	TRUE	Yeah...  You'd think...	是啊……照理說……
+10	FALS	She's dreaming...	她在作夢……
+11	TRUE	This thing could be very useful...	這東西可能很有用……
+11	FALS	I can't trust this guy.	我不能信任這傢伙。
+12	TRUE	Gotta admit.  I did.	得承認，我想過。
+12	FALS	This guy's bloodthirsty.	這傢伙真嗜血。
+13	TRUE	What a self-important bastard.	自以為是的混蛋。
+13	FALS	Everything's going to hell.	一切都完蛋了。
+14	TRUE	Straighten this kid out.	好好開導這孩子。
+14	FALS	Do I look like I have all the answers?	我像是什麼都懂嗎？
+15	TRUE	He's missing the point...	他沒搞懂重點……
+15	FALS	Bitter guy.	滿腹怨氣的傢伙。
+16	TRUE	I owe him...	我欠他的……
+16	FALS	I owe him nothing.	我不欠他什麼。
+17	TRUE	Panther's right.	「黑豹」說得對。
+17	FALS	Hawk's right.	「老鷹」說得對。
+18	TRUE	Maniac's gonna get creamed.	「狂人」會被打爆。
+18	FALS	This I gotta see...	這我一定要看……
+19	TRUE	Tempting, but I can't let that happen.	很誘人，但我不能坐視。
+19	FALS	Maniac's on his own.	「狂人」自己看著辦。
+20	TRUE	Who needs wingmen?	誰需要僚機？
+20	FALS	I prefer a wingman.	我想要有僚機。
+21	TRUE	There's always hope...	希望總是有的……
+21	FALS	We die trying...	至死方休……
+22	TRUE	Shut down the supply line.	切斷補給線。
+22	FALS	Send Dekker in.	派德克進去。
+23	TRUE	Time to be a captain.	該拿出艦長的樣子。
+23	FALS	What a whiner.	真會發牢騷。
+24	TRUE	I could use the extra firepower.	我需要更強的火力。
+24	FALS	I got a need for speed.	我就愛速度。
+25	TRUE	Collect weapons.	收集武器。
+25	FALS	Collect fighters	收集戰機
+26	TRUE	Let me at these babies.	讓我試試這些寶貝。
+26	FALS	They could be death-traps.	它們可能是死亡陷阱。
+27	TRUE	Panther's right.  We can't kill civilians.	「黑豹」說得對，不能殺平民。
+27	FALS	Hawk's right.  This is war.	「老鷹」說得對，這是戰爭。
+28	TRUE	It's now or never.	機不可失。
+28	FALS	Too risky.	太冒險了。
+29	TRUE	Seize the moment.	把握當下。
+29	FALS	Careful.  Fools rush in...	小心，別莽撞……
+30	TRUE	Don't panic.	別慌。
+30	FALS	Tolwyn's a liar!	托爾溫是騙子！
+31	TRUE	You're not sucking me in.	我不會上當。
+31	FALS	Two can play that game.	這招我也會。
+32	TRUE	Confront him.	跟他正面對質。
+32	FALS	Dance around him...	跟他兜圈子……
+33	TRUE	He'll trip himself up.	他會自己露出馬腳。
+33	FALS	He's mad with power.	他被權力沖昏頭了。
+34	TRUE	Like bioweapons?	像生化武器？
+34	FALS	Like secret, unmarked fighters?	像沒有標記的祕密戰機？
+35	TRUE	Attack Tolwyn.	抨擊托爾溫。
+35	FALS	Tell them more...	告訴他們更多……

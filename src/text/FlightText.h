@@ -6,7 +6,7 @@
 #include <cstring>
 
 namespace wc::flight {
-enum class Group { Radio, Notice, Menu, Name };
+enum class Group { Radio, Notice, Menu, Name, Screen };
 struct Entry { Group group; const char* en; const wchar_t* zh; };
 
 // Same rule as normalize() in tools/flight.py.
@@ -49,6 +49,12 @@ public:
         if (colon == raw.npos || !colon) return {};
         auto line = find(Group::Radio, raw.substr(colon + 1));
         return line ? name(raw.substr(0, colon)) + L"\uFF1A" + line : std::wstring();
+    }
+
+    // Settings, help and defeat screens.
+    std::wstring screen(std::string_view raw) const {
+        auto zh = find(Group::Screen, raw);
+        return zh ? zh : std::wstring();
     }
 
     // Rows are "%d %s": a command, or somebody to call. The heading is a bare name.
