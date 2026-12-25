@@ -1,0 +1,107 @@
+"""Build dwrap.dll (wc4enh 0.11.3 plus our Chinese text) and stage it in the game copy.
+
+python tools/build_patch.py
+Needs Visual Studio C++ and, in references/ (see reports/phase-1.md):
+wc4enh, libvlcpp and vlc-3.0.21/sdk. Upstream sources are only read.
+"""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+import stage_game
+
+ROOT = stage_game.ROOT
+REF = ROOT / "references"
+OUT = ROOT / "build/patch"
+PINS = {"wc4enh": "6e92e18dada90a1cd9488a0f31e1fd8de9921cec",
+        "libvlcpp": "3f9e8d1546771984be7393f660abe4e96e9a93d4"}
+FONT_DIR = "zh-TW/fonts"
+LIBS = "User32 Gdi32 Ole32 Shell32 Advapi32 WindowsApp Winmm Comdlg32 Uuid".split()
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", REF / repo, *args], check=True, capture_output=True, text=True).stdout
+
+
+def replace(path, old, new):
+    data = path.read_bytes()
+    old, new = (s.replace("\n", "\r\n").encode("ascii") for s in (old, new))
+    if data.count(old) != 1:
+        raise SystemExit(f"{path.name}: 上游原始碼與預期不符：{old!r}")
+    path.write_bytes(data.replace(old, new))
+
+
+def main():
+    for repo, commit in PINS.items():
+        if git(repo, "rev-parse", "HEAD").strip() != commit or git(repo, "status", "--porcelain"):
+            raise SystemExit(f"references/{repo} 必須是未修改的 {commit}")
+    config = json.loads((ROOT / "config/typography.json").read_text("utf-8"))
+    font, style = Path(config["font"]), config["roles"]["subtitle"]
+    if hashlib.sha256(font.read_bytes()).hexdigest() != config["sha256"]:
+        raise SystemExit(f"字型雜湊不符：{font}")
+
+    src = OUT / "src"
+    if src.exists():
+        shutil.rmtree(src)
+    shutil.copytree(REF / "wc4enh/wc4w_en", src)
+    for name in ("VlcFont.h", "VlcFont.cpp"):
+        shutil.copyfile(ROOT / "src/text" / name, src / name)
+    quote = json.dumps
+    font_file = f"{FONT_DIR}/{font.name}".replace("/", "\\")
+    # VLC sizes text as a whole fraction of the picture height.
+    fraction = config["reference_height"] // style["size"]
+    (src / "vlc_font_config.h").write_text(f"""#pragma once
+constexpr wchar_t vlcFontFile[] = L{quote(font_file)};
+constexpr wchar_t vlcFontFamily[] = L{quote(config["family"])};
+#define VLC_FONT_OPTIONS {quote("--freetype-font=" + config["family"])}, "--freetype-rel-fontsize={fraction}"
+""", "ascii")
+    replace(src / "libvlc_Common.cpp", "\nVLC::Instance vlc_instance = VLC::Instance(0, nullptr);\n", """
+#include "vlc_font_config.h"
+static const char* const vlc_options[] = { VLC_FONT_OPTIONS };
+VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
+""")
+    replace(src / "libvlc_Movies.cpp", '#include "libvlc_Movies.h"\n', '#include "libvlc_Movies.h"\n#include "VlcFont.h"\n')
+    replace(src / "libvlc_Movies.cpp", """    //Debug_Info("LibVlc_Movie: Create Start");
+    Set_Movie_Settings();
+""", """    //Debug_Info("LibVlc_Movie: Create Start");
+    static bool font_checked = false;
+    if (!font_checked && !InstallVlcFont())
+        Debug_Info_Error("Chinese subtitle font not loaded, using a system font");
+    font_checked = true;
+    Set_Movie_Settings();
+""")
+
+    sdk = REF / "vlc-3.0.21/sdk"
+    vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
+    vs = subprocess.run([vswhere, "-latest", "-products", "*", "-property", "installationPath"],
+                        check=True, capture_output=True, text=True).stdout.strip()
+    libs = " ".join(f"{lib}.lib" for lib in LIBS)
+    # Flags follow upstream's "Release DVD". /sdl is required: it clears pointer
+    # members that upstream leaves uninitialised, and without it the game crashes.
+    (OUT / "build.cmd").write_text(f"""@echo off
+call "{vs}\\VC\\Auxiliary\\Build\\vcvars32.bat" -vcvars_ver=14.44 >nul || exit /b 1
+cd /d "{src}" || exit /b 1
+rc /nologo /c1252 joystick_config.rc || exit /b 1
+rc /nologo /c1252 version.rc || exit /b 1
+cl /nologo /MP /std:c++17 /source-charset:windows-1252 /EHsc /sdl /O2 /Oi /Gy /GL /MD /LD /permissive- /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /DVERSION_WC4_DVD /DWIN32 /DNDEBUG /DWC4WEN_EXPORTS /D_WINDOWS /D_USRDLL /DUNICODE /D_UNICODE /I"{sdk}\\include" /I"{REF}\\libvlcpp" *.cpp joystick_config.res version.res /link /LIBPATH:"{sdk}\\lib" /DEF:exports.def /OUT:dwrap.dll /SUBSYSTEM:WINDOWS /SAFESEH:NO /LTCG /OPT:REF /OPT:ICF {libs} || exit /b 1
+""", "ascii")
+    subprocess.run(["cmd", "/c", OUT / "build.cmd"], check=True)
+
+    if not stage_game.COPY.exists():
+        raise SystemExit("建置完成；請先執行 stage_game.py 建立遊戲副本")
+    backup = OUT / "dwrap.original.dll"
+    if not backup.exists():
+        shutil.copyfile(stage_game.COPY / "dwrap.dll", backup)
+    shutil.copyfile(src / "dwrap.dll", stage_game.COPY / "dwrap.dll")
+    fonts = stage_game.COPY / FONT_DIR
+    fonts.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(font, fonts / font.name)
+    for notice in config["notices"]:
+        shutil.copyfile(ROOT / "licenses/fonts" / notice, fonts / notice)
+    print(f"已放入 {stage_game.COPY}")
+
+
+if __name__ == "__main__":
+    main()

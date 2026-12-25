@@ -31,11 +31,29 @@ python tools/movie_test.py "<安裝目錄>\WC4_Enhanced" sc_0010a
 在隔離副本 `build/game/WC4_Enhanced`（Steam 版複製，原安裝目錄未改動）以中文 SRT 取代 `sc_0010a.en.srt` 等檔，用 `-L0` 啟動。
 
 - **中文字幕可直接顯示**：開場前段看到六則，單行與雙行都正常，沒有亂碼或缺字。
-- **字型不是粉圓**：播放器使用系統後備黑體。隨附的 libVLC 外掛沒有 libass，SRT 也無法指定字型；要用粉圓，須修改補丁 DLL 載入字型。
+- **字型為粉圓 2.1**：以下節的補丁載入，字形與大小同測試影片，行距略窄。未套用補丁時，播放器使用系統後備黑體。
 - 尚未測到酒吧段落、對話選項與後續遊戲流程。
 
 ```powershell
 python tools/stage_game.py "<安裝目錄>\WC4_Enhanced"   # 首次建立副本
 python tools/stage_game.py                             # 之後只同步字幕
 tools\preview_game.cmd
+```
+
+## 遊戲內字型
+
+libVLC 透過 DirectWrite 依名稱查詢系統字型，看不到未安裝的檔案。[VlcFont.cpp](../src/text/VlcFont.cpp) 攔截這項查詢，在遊戲程序內加入 `zh-TW/fonts/` 的粉圓，不需安裝到 Windows（需 Windows 10 1703 以上）。字型檔不存在時改用系統字型，並在 `wc4w_en.log` 記錄一行，遊戲照常執行。
+
+[build_patch.py](../tools/build_patch.py) 以上游 0.11.3 原始碼加上此模組重建 `dwrap.dll`，與遊戲附的版本相同，並放入遊戲副本。原 DLL 備份在 `build/patch/dwrap.original.dll`。編譯參數必須含 `/sdl`，缺少時遊戲啟動即當機。
+
+需要 Visual Studio C++（v14.44 工具組）、[字型設定](../config/typography.json)指向的字型檔，以及 `references/` 下的固定版本：
+
+| 位置 | 來源 |
+|---|---|
+| `wc4enh` | [上游補丁](https://github.com/mattwells77/Wing_Commander_IV_Enhancement_Patch) `wc4w_en_v0.11.3` |
+| `libvlcpp` | [libvlcpp](https://github.com/videolan/libvlcpp) `3f9e8d1` |
+| `vlc-3.0.21/sdk` | [VLC 3.0.21 Win32 7z](https://download.videolan.org/pub/videolan/vlc/3.0.21/win32/) 內的 `sdk` |
+
+```powershell
+python tools/build_patch.py
 ```
