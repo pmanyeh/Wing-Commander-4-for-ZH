@@ -32,6 +32,8 @@ GUI = {"簡報": [(L, 1744), (L, 1745)], "任務": [(L, 1744)], "星系": [(L, 1
        "提示": [(L, 1755)], "廣播": [(M, 1)]}
 # In flight: nav map, places, mission notes, instruments and the weapons in the cockpit.
 FLIGHT = "導航", "地點", "訊息", "儀表", "座艙武器"
+# Names in the program itself, from the loadout screen and the score of the virtual fight with Maniac.
+PROGRAM = re.compile(rb"LOADOUT\.CPP\0(.*?)loadout1\0", re.S), {"BEK", "Captel", "Ungelenkt", "Torpille", "Sangsue"}  # German, French
 CODE = re.compile(r"mis[sk]\w+|sc_\d+")  # movies and missions that follow, among the notes
 # Unused missions, a developer's joke, and the login screen, which is typed letter by letter.
 UNUSED = re.compile(r"Mission \d+|HEY LOOK MA! NO PANTS!")
@@ -206,7 +208,13 @@ def entries(game, config):
         raise SystemExit(f"screens.tsv 缺少：{wanted}")
     known, flight = gui(game), in_flight(game)
     left = {(name, normalize(text)) for name, texts in flight.items() for text in texts}
+    pattern, foreign = PROGRAM
+    code = (game / "wc4dvd.exe").read_bytes()
+    program = {t.decode("cp850") for t in re.findall(rb"[ -~]{3,}", pattern.search(code)[1])} - foreign | {"Blair"}
     for row in table("gui.tsv"):
+        if row["類別"] in ("戰機", "飛彈", "計分") and row["原文"].encode() + b"\0" not in code:
+            raise SystemExit(f"gui.tsv {row['原文']!r}：程式中沒有")
+        program.discard(row["原文"])
         records = GUI.get(row["類別"])
         if records and not any(k.endswith(normalize(row["原文"])) for key in records for k in known[key]):
             raise SystemExit(f"gui.tsv {row['原文']!r}：遊戲中沒有")
@@ -217,6 +225,8 @@ def entries(game, config):
         add("Gui", row["原文"], row["譯文"])
     if left:
         raise SystemExit(f"gui.tsv 缺少：{sorted(left)}")
+    if program:
+        raise SystemExit(f"gui.tsv 缺少程式裡的名稱：{sorted(program)}")
     everything = tuple(key for group, key in result if group == "Gui")
     for key, texts in known.items():
         left = {t for t in texts if not t.endswith(everything)}

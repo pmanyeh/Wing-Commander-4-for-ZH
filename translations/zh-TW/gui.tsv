@@ -108,7 +108,7 @@
 提示	Look at Kill Board.	查看擊墜紀錄榜
 提示	Eisen's Cabin is Locked.	艾森的艙房已上鎖
 提示	Go to Galley.	前往餐廳
-提示	Go to CIC & Chart Room.	前往作戰情報中心與海圖室
+提示	Go to CIC & Chart Room.	前往作戰情報中心與星圖室
 提示	Receive Communique.	接收通訊
 提示	Go to Launch Deck.	前往發射甲板
 提示	Configure Ship Loadout.	配置戰機武裝
@@ -150,7 +150,7 @@
 提示	Officers' Lounge	軍官交誼廳
 提示	Flight Control	塔台
 提示	Flight Deck	飛行甲板
-提示	C.I.C & Chart Room	作戰情報中心與海圖室
+提示	C.I.C & Chart Room	作戰情報中心與星圖室
 提示	Control Bay	控制艙
 提示	Launch Deck	發射甲板
 提示	Storage Hold	貨艙
@@ -158,7 +158,7 @@
 提示	Hangar Bay	機庫
 提示	Eisen's Cabin is Locked	艾森的艙房已上鎖
 提示	Officers' Lounge is Closed	軍官交誼廳已關閉
-提示	C.I.C. & Chart Room is Locked	作戰情報中心與海圖室已上鎖
+提示	C.I.C. & Chart Room is Locked	作戰情報中心與星圖室已上鎖
 提示	Storage Hold is Locked	貨艙已上鎖
 提示	Galley is Closed	餐廳已關閉
 提示	Hangar Bay is Deserted	機庫空無一人
@@ -379,6 +379,8 @@
 飛彈	Pilum FF	投矛識敵飛彈
 飛彈	Pilum FoF	投矛識敵飛彈
 飛彈	Mine	太空雷
+飛彈	Coneburst	錐形爆裂飛彈
+飛彈	Starburst	星爆飛彈
 任務	Systems enabled. Press a button to accept objectives ...	系統已啟動。按任意鍵接受任務目標……
 導航	Navigation Map	導航圖
 導航	Mission	任務
@@ -576,6 +578,7 @@
 儀表	[ Reconfiguring ]	［重新設定中］
 儀表	[ CAP-MISS DETECTED ]	［偵測到反艦飛彈］
 儀表	Maniac	「狂人」
+計分	Blair	布萊爾
 儀表	Afterburners	後燃器
 儀表	Power Plant	動力裝置
 儀表	Engines	引擎
