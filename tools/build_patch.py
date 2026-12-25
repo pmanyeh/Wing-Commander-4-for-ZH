@@ -96,6 +96,43 @@ def patch_flight(src):
     replace(dx11, "    ResetMovieChoices();\n", "    ResetMovieChoices();\n    ResetFlightText();\n")
 
 
+def patch_input(src):
+    mouse, display, rotation = (src / f"Mod_{name}.cpp" for name in ("Mouse", "Display", "ObjectRotation"))
+    replace(mouse, '#include "configTools.h"\n', '#include "configTools.h"\n#include "RelativeMouse.h"\n')
+    # Relative mode answers with the turn itself. The game's own values stay for throttle and roll.
+    replace(mouse, """LONG* p_x_roll, LONG* p_y_throttle) {
+""", """LONG* p_x_roll, LONG* p_y_throttle) {
+    if (long turn_x, turn_y; wc::mouse::steer(&turn_x, &turn_y)) {
+        LONG* turn = ((LONG**)p_ship_class)[61];
+        *p_x_roll = turn_x;
+        *p_y_throttle = turn_y;
+        turn[4] = -turn_x;
+        turn[3] = -turn_y;
+        return;
+    }
+""")
+    replace(display, '#include "modifications.h"\n', '#include "modifications.h"\n#include "RelativeMouse.h"\n#include "GameIme.h"\n')
+    change = "    if (last_profile_type != current_pro_type) {\n"
+    replace(display, change, change + "        wc::mouse::reset();\n")
+    replace(display, "    case WM_ACTIVATEAPP:\n", "    case WM_ACTIVATEAPP:\n        wc::mouse::reset();\n")
+    replace(display, "static BOOL Window_Setup(HWND hwnd) {\n", """static bool disable_ime = false;
+static BOOL Window_Setup(HWND hwnd) {
+    disable_ime = ConfigReadInt_InGame(L"WC4_ZH", L"DISABLE_IME", 1) == 1;
+    wc::applyGameIme(hwnd, disable_ime);
+""")
+    replace(display, "    case WM_SETFOCUS:\n", """    case WM_INPUTLANGCHANGE:
+        wc::applyGameIme(hwnd, disable_ime);
+        break;
+    case WM_SETFOCUS:
+        wc::applyGameIme(hwnd, disable_ime);
+""")
+    # Small turns add up without changing the player's ini or other ships.
+    replace(rotation, '#include "configTools.h"\n', '#include "configTools.h"\n#include "RelativeMouse.h"\n')
+    replace(rotation, "if (player_matrix_enabled && (void*)(obj_struct[2]) == *pp_wc4_player_obj_struct)",
+            "if ((void*)(obj_struct[2]) == *pp_wc4_player_obj_struct &&\n"
+            "        (player_matrix_enabled || (*p_wc4_controller_mouse && wc::mouse::relative())))")
+
+
 def main():
     for repo, commit in PINS.items():
         if git(repo, "rev-parse", "HEAD").strip() != commit or git(repo, "status", "--porcelain"):
@@ -109,8 +146,9 @@ def main():
     if src.exists():
         shutil.rmtree(src)
     shutil.copytree(REF / "wc4enh/wc4w_en", src)
-    for path in (ROOT / "src/text").iterdir():
-        shutil.copyfile(path, src / path.name)
+    for folder in ("text", "input"):
+        for path in (ROOT / "src" / folder).iterdir():
+            shutil.copyfile(path, src / path.name)
     quote = json.dumps
     font_file = f"{FONT_DIR}/{font.name}".replace("/", "\\")
     # VLC sizes text as a whole fraction of the picture height.
@@ -140,6 +178,7 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
     (src / "FlightTable.h").write_text(flight.header(stage_game.COPY, config, font_file), "ascii")
     patch_choices(src)
     patch_flight(src)
+    patch_input(src)
 
     sdk = REF / "vlc-3.0.21/sdk"
     vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")

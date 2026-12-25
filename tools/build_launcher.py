@@ -59,11 +59,15 @@ def write_manifest(path, patch):
     with (ROOT / "reports/inventory.csv").open(encoding="utf-8-sig") as stream:
         for row in csv.DictReader(stream):
             folder, _, name = row["path"].partition("/")
-            if folder != "wc4_enhanced" or name.startswith("master_fmvs_source/") or name == "wsg_ndx.wsg":
+            if folder != "wc4_enhanced" or name == "wsg_ndx.wsg":
                 continue
             mutable = name in MUTABLE or name.endswith(".joy")
             if not mutable and (row["status"] != "same" or row["gog_sha256"] != row["steam_sha256"]):
                 raise SystemExit(f"兩個平台的檔案不同：{name}")
+            if name.startswith("master_fmvs_source/"):  # same names as the upscaled set, which the staged copy has
+                twin = spelling[name.replace("_source/", "_upscaled/", 1)]
+                rows.append(("source", twin.replace("_Upscaled/", "_Source/", 1), row["gog_sha256"], row["steam_size"]))
+                continue
             rows.append(("game", spelling[name], "-" if mutable else row["gog_sha256"], row["steam_size"]))
     rows += [("patch", name, digest(source), str(source.stat().st_size)) for name, source in patch.items()]
     for row in rows:

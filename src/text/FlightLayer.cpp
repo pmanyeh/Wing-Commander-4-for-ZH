@@ -3,6 +3,7 @@
 #include "Display_DX11.h"
 #include "wc4w.h"
 #include "memwrite.h"
+#include "configTools.h"
 #include <wrl/client.h> // must see the older NTDDI_VERSION
 // wc4enh targets an older Windows. This file uses the Windows 10 font API.
 #undef NTDDI_VERSION
@@ -70,6 +71,12 @@ unsigned inkColor(DWORD font, char* text, BYTE* palette, bool fresh = false) {
     return entry.second;
 }
 
+// Set in the launcher, in percent. Without it the value from typography.json applies.
+float panelOpacity() {
+    static const int percent = ConfigReadInt_InGame(L"WC4_ZH", L"RADIO_OPACITY", -1);
+    return percent >= 0 && percent <= 100 ? percent / 100.f : radioPanelOpacity;
+}
+
 std::vector<BYTE> paint(const std::wstring& text, float size, float stroke, unsigned color, bool radio, UINT limit,
                         UINT& width, UINT& height) {
     static const wc::FontLayer font(flightFont, flightFamily);
@@ -81,7 +88,7 @@ std::vector<BYTE> paint(const std::wstring& text, float size, float stroke, unsi
         const D2D1_RECT_F box = D2D1::RectF(0, 0, float(width), float(height));
         if (radio) {
             wc::ComPtr<ID2D1SolidColorBrush> panel;
-            wc::checked(target->CreateSolidColorBrush(D2D1::ColorF(radioPanel, radioPanelOpacity), &panel));
+            wc::checked(target->CreateSolidColorBrush(D2D1::ColorF(radioPanel, panelOpacity()), &panel));
             target->FillRectangle(box, panel.Get());
         }
         font.draw(target, text, D2D1::RectF(radio ? 0.f : std::ceil(stroke), 0, box.right, box.bottom), size, stroke,

@@ -20,7 +20,8 @@ internal static partial class Installation
     const string SharedIndex = ".wc4-zh-shared-v1", Backups = "WC4-ZH-Backups";
     static readonly Dictionary<string, string> Original = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     static readonly Dictionary<string, string> Patch = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-    internal static long FullSize;
+    static readonly Dictionary<string, string> Source = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    internal static long FullSize, SourceSize;
 
     static Installation()
     {
@@ -30,8 +31,9 @@ internal static partial class Installation
             while ((line = reader.ReadLine()) != null)
             {
                 var row = line.Split('\t');
-                (row[0] == "game" ? Original : Patch).Add(row[1], row[2]);
-                FullSize += Int64.Parse(row[3]);
+                (row[0] == "game" ? Original : row[0] == "source" ? Source : Patch).Add(row[1], row[2]);
+                if (row[0] == "source") SourceSize += Int64.Parse(row[3]);
+                else FullSize += Int64.Parse(row[3]);
             }
         }
     }
@@ -63,6 +65,10 @@ internal static partial class Installation
             using (process) throw new IOException("請先關閉遊戲，再進行這項操作。");
     }
 
+    // The store's launcher passes the same language. -chicken is the original cheat switch:
+    // wc4dvd.exe 0x46FBBA enables Ctrl+W (0x44BBC0) and Ctrl+Alt+W (0x44BB0F) for this run only.
+    internal static string Arguments(bool cheats) { return cheats ? "-L0 -chicken" : "-L0"; }
+
     internal static void CheckOriginal(string game)
     {
         Verify(game, Exe, Original[Exe]);
@@ -84,7 +90,7 @@ internal static partial class Installation
         CheckCopy(game);
         foreach (var item in Patch)
             if (!item.Key.EndsWith(".srt") && !Same(game, item.Key, item.Value))
-                throw new InvalidDataException("中文化檔案與這個啟動器的版本不同，請先按「更新中文化檔案」。");
+                throw new InvalidDataException("中文化檔案與這個啟動器的版本不同，請到「更新與關於」更新。");
         CheckShared(game);
     }
 
@@ -96,19 +102,19 @@ internal static partial class Installation
         return new Regex(@"(?ims)^\[" + section + @"\][^\[]*?^" + Regex.Escape(name) + @"[ \t]*=[ \t]*([^\r\n;]*)");
     }
 
-    static string Get(string text, string section, string name)
+    internal static string Get(string text, string section, string name)
     {
         var match = Key(section, name).Match(text);
         return match.Success ? match.Groups[1].Value.Trim() : null;
     }
 
-    static string Set(string text, string section, string name, string value)
+    internal static string Set(string text, string section, string name, string value)
     {
         var match = Key(section, name).Match(text);
         if (match.Success)
             return text.Remove(match.Groups[1].Index, match.Groups[1].Length).Insert(match.Groups[1].Index, value);
         var head = Regex.Match(text, @"(?im)^\[" + section + @"\][^\r\n]*\r?\n");
-        if (!head.Success) throw new InvalidDataException("設定檔缺少 [" + section + "]。");
+        if (!head.Success) return text.TrimEnd() + "\r\n\r\n[" + section + "]\r\n" + name + "=" + value + "\r\n";
         return text.Insert(head.Index + head.Length, name + "=" + value + "\r\n");
     }
 
@@ -141,12 +147,6 @@ internal static partial class Installation
         return redirected && Directory.Exists(roaming) ? roaming : game;
     }
 
-    internal static bool Windowed(string game) { return Get(ReadIni(game, PlayerIni), "MAIN", "WINDOWED") == "1"; }
-    internal static void SetWindowed(string game, bool on)
-    {
-        if (Windowed(game) != on) WriteIni(game, PlayerIni, Set(ReadIni(game, PlayerIni), "MAIN", "WINDOWED", on ? "1" : "0"));
-    }
-
     static string Newest(string game, string profile, string name)
     {
         string path = Path.Combine(profile, name);
@@ -157,7 +157,7 @@ internal static partial class Installation
     {
         string main = Set(ReadIni(game, MainIni), "MAIN", "UAC_AWARE", "0");
         // Not passed as /movies_path=: with -chicken the game reads that as its own -m option.
-        main = Set(Set(main, "MOVIES", "PATH", @"Master_FMVs_Upscaled\"), "MOVIES", "EXT", "mp4");
+        main = Set(Set(main, "MOVIES", "PATH", UpscaledFolder + "\\"), "MOVIES", "EXT", "mp4");
         WriteIni(destination, MainIni, main);
         Copy(Newest(game, profile, PlayerIni), Path.Combine(destination, PlayerIni));
         Copy(Newest(game, profile, Options), Path.Combine(destination, Options));
@@ -233,11 +233,24 @@ internal static partial class Installation
         {
             int split = line.IndexOf('\t');
             string name = line.Substring(0, split), digest;
-            if (!Original.TryGetValue(name, out digest)) throw new InvalidDataException("共用檔案清單損毀，請備份存檔後另建副本。");
+            if (!Original.TryGetValue(name, out digest) && !Source.TryGetValue(name, out digest)) throw new InvalidDataException("共用檔案清單損毀，請備份存檔後另建副本。");
             string path = Path.Combine(game, name);
             if (File.Exists(path) && Stamp(path) == line.Substring(split + 1) || Same(game, name, digest)) continue;
             throw new IOException("與原版共用的檔案已改變。請先備份存檔，再重新建立中文副本。\r\n" + path);
         }
+    }
+
+    // How much disk space a new folder really takes.
+    internal static string Size(string folder)
+    {
+        string index = Path.Combine(folder, SharedIndex);
+        var linked = new HashSet<string>(File.Exists(index) ? File.ReadLines(index).Select(l => Path.GetFullPath(Path.Combine(folder, l.Split('\t')[0])))
+            : Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+        long shared = 0, added = 0;
+        foreach (var file in new DirectoryInfo(folder).EnumerateFiles("*", SearchOption.AllDirectories))
+            if (linked.Contains(file.FullName)) shared += file.Length; else added += file.Length;
+        return (shared > 0 ? "與原版共用 " + (shared / 1e9).ToString("0.0") + " GB，" : "") + "新增檔案約 " +
+            (added >= 1e9 ? (added / 1e9).ToString("0.0") + " GB" : (added / 1e6).ToString("0") + " MB");
     }
 
     static bool Inside(string path, string parent)
@@ -295,17 +308,27 @@ internal static partial class Installation
         progress(100);
     }
 
+    // Files to bring up to date, with their name in the patch. The subtitles are also next to the source movies.
+    internal static Dictionary<string, string> Changes(string game, string patch)
+    {
+        CheckCopy(game);
+        foreach (var item in Patch) Verify(patch, item.Key, item.Value);
+        var names = Patch.Keys.ToDictionary(n => n);
+        if (Directory.Exists(Path.Combine(game, SourceFolder)))
+            foreach (string name in Patch.Keys.Where(n => n.StartsWith(UpscaledFolder + "/")))
+                names.Add(SourceFolder + name.Substring(UpscaledFolder.Length), name);
+        return names.Where(item => !Same(game, item.Key, Patch[item.Value])).ToDictionary(item => item.Key, item => item.Value);
+    }
+
     internal static int Update(string game, string patch)
     {
         Idle();
-        CheckCopy(game);
-        foreach (var item in Patch) Verify(patch, item.Key, item.Value);
-        var names = Patch.Where(item => !Same(game, item.Key, item.Value)).Select(item => item.Key).ToArray();
+        var changes = Changes(game, patch);
         string old = Path.Combine(game, Backups, "Patch-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
         var moved = new List<string>();
         try
         {
-            foreach (string name in names)
+            foreach (string name in changes.Keys)
             {
                 string target = Path.Combine(game, name), keep = Path.Combine(old, name);
                 if (File.Exists(target))
@@ -314,8 +337,8 @@ internal static partial class Installation
                     File.Move(target, keep);
                 }
                 moved.Add(name);
-                Copy(Path.Combine(patch, name), target);
-                Verify(game, name, Patch[name]);
+                Copy(Path.Combine(patch, changes[name]), target);
+                Verify(game, name, Patch[changes[name]]);
             }
         }
         catch
@@ -328,6 +351,6 @@ internal static partial class Installation
             }
             throw;
         }
-        return names.Length;
+        return changes.Count;
     }
 }

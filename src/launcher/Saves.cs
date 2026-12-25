@@ -78,24 +78,28 @@ internal static partial class Installation
         return name.Length == 0 || name.Any(Char.IsControl) ? "第 " + (number + 1) + " 欄" : name;
     }
 
+    internal static string BackupFolder(string game) { return Path.Combine(game, Backups); }
+
     internal static string Backup(string game, string file = null)
     {
         Idle();
         CheckCopy(game);
-        var saves = SaveFiles(game);
+        if (file == null) file = Path.Combine(BackupFolder(game), DateTime.Now.ToString("'WC4-'yyyyMMdd-HHmmss-fff") + ".zip");
+        return Archive(game, file);
+    }
+
+    static string Archive(string folder, string file)
+    {
+        var saves = SaveFiles(folder);
         if (saves.Length == 0) throw new IOException("目前沒有可備份的存檔。");
-        if (file == null)
-        {
-            Directory.CreateDirectory(Path.Combine(game, Backups));
-            file = Path.Combine(game, Backups, DateTime.Now.ToString("'WC4-'yyyyMMdd-HHmmss-fff") + ".zip");
-        }
+        Directory.CreateDirectory(Path.GetDirectoryName(file));
         string temp = file + "." + Guid.NewGuid().ToString("N");
         try
         {
             using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
             {
                 foreach (var save in saves) zip.CreateEntryFromFile(save.FullName, save.Name);
-                zip.CreateEntryFromFile(Path.Combine(game, Index), Index);
+                zip.CreateEntryFromFile(Path.Combine(folder, Index), Index);
             }
             if (File.Exists(file)) File.Delete(file);
             File.Move(temp, file);
@@ -131,18 +135,26 @@ internal static partial class Installation
         if (!confirm(files.Count - 1)) return false;
         if (SaveFiles(game).Length > 0) Backup(game);
 
-        string old = Path.Combine(game, ".saves-" + Guid.NewGuid().ToString("N"));
+        Swap(game, files);
+        return true;
+    }
+
+    // Replace every manual save and the index, or leave everything as it was.
+    static void Swap(string folder, Dictionary<string, KeyValuePair<byte[], DateTime>> files)
+    {
+        string old = Path.Combine(folder, ".saves-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(old);
-        var names = Directory.GetFiles(game, "*.WSG").Select(Path.GetFileName)
+        var names = Directory.GetFiles(folder, "*.WSG").Select(Path.GetFileName)
             .Where(n => Slot.IsMatch(n) || String.Equals(n, Index, StringComparison.OrdinalIgnoreCase)).ToArray();
         var moved = new List<string>();
         var written = new List<string>();
         try
         {
-            foreach (string name in names) { File.Move(Path.Combine(game, name), Path.Combine(old, name)); moved.Add(name); }
+            // The extra ending keeps these out of a *.WSG search by the store's cloud client.
+            foreach (string name in names) { File.Move(Path.Combine(folder, name), Path.Combine(old, name + ".old")); moved.Add(name); }
             foreach (var item in files)
             {
-                string target = Path.Combine(game, item.Key);
+                string target = Path.Combine(folder, item.Key);
                 written.Add(target);
                 File.WriteAllBytes(target, item.Value.Key);
                 File.SetLastWriteTimeUtc(target, item.Value.Value);
@@ -151,11 +163,10 @@ internal static partial class Installation
         catch
         {
             foreach (string path in written) if (File.Exists(path)) File.Delete(path);
-            foreach (string name in moved) File.Move(Path.Combine(old, name), Path.Combine(game, name));
+            foreach (string name in moved) File.Move(Path.Combine(old, name + ".old"), Path.Combine(folder, name));
             Directory.Delete(old);
             throw;
         }
         Directory.Delete(old, true);
-        return true;
     }
 }

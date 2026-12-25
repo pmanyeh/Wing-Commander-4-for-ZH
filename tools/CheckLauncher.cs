@@ -52,6 +52,160 @@ internal static class CheckLauncher
         return index;
     }
 
+    static string[] Lines(string game, string name) { return File.ReadAllLines(Path.Combine(game, name), Encoding.GetEncoding(28591)); }
+
+    static void CheckSettings(string game)
+    {
+        string options = Path.Combine(game, "SFOSAVED.DAT");
+        var flight = File.ReadAllBytes(options);
+        var player = Lines(game, "wc4w_en_ingame.ini");
+        var main = Lines(game, "wc4w_en.ini");
+        var s = new Settings(game);
+        Is(s.Opacity == 55 && s.Sensitivity == 100 && !s.Relative && s.DisableIme && s.Mouse == 2 && s.Range == 100 && s.Device == 1 && s.Wheel && !s.SourceMovies, "預設值");
+        Func<string, string> wheel = name => Installation.Get(Installation.PlayerSettings(game), "MOUSE_SPACE", name);
+        Action<string, string> bind = (up, down) => {
+            string text = Installation.Set(Installation.PlayerSettings(game), "MOUSE_SPACE", "MOUSE_WHEEL_UP", up);
+            Installation.WritePlayerSettings(game, Installation.Set(text, "MOUSE_SPACE", "MOUSE_WHEEL_DOWN", down));
+        };
+        byte[] shipped = File.ReadAllBytes(Path.Combine(game, "wc4w_en_ingame.ini"));
+        Is(wheel("MOUSE_WHEEL_UP") == null, "原版沒有設定滾輪");
+        Installation.FixWheel(game);
+        Is(wheel("MOUSE_WHEEL_UP") == "18" && wheel("MOUSE_WHEEL_DOWN") == "19", "啟動時補上滾輪");
+        bind("38", "0");
+        Installation.FixWheel(game);
+        s = new Settings(game);
+        s.SaveFlight();
+        Is(!s.Wheel && wheel("MOUSE_WHEEL_UP") == "38" && wheel("MOUSE_WHEEL_DOWN") == "0", "保留玩家自訂的滾輪");
+        s = new Settings(game) { Wheel = true };
+        s.SaveFlight();
+        Is(new Settings(game).Wheel && wheel("MOUSE_WHEEL_UP") == "18" && wheel("MOUSE_WHEEL_DOWN") == "19", "開啟滾輪油門");
+        s = new Settings(game) { Wheel = false };
+        s.SaveFlight();
+        Installation.FixWheel(game);
+        Is(!new Settings(game).Wheel && wheel("MOUSE_WHEEL_UP") == "0" && wheel("MOUSE_WHEEL_DOWN") == "0", "關閉後不會再打開");
+        File.WriteAllBytes(Path.Combine(game, "wc4w_en_ingame.ini"), shipped);
+        s = new Settings(game);
+        s.SaveFlight();
+        s.SaveGame();
+        Is(File.ReadAllBytes(options).SequenceEqual(flight) && Lines(game, "wc4w_en.ini").SequenceEqual(main), "沒改就不變");
+        Is(player.Where(l => l.Length > 0 && !l.StartsWith("DEAD_ZONE") && !l.StartsWith("WINDOWED")).All(l => Lines(game, "wc4w_en_ingame.ini").Contains(l)), "保留玩家的其他設定");
+
+        s.Opacity = 0; s.Sensitivity = 75; s.Relative = true; s.Mouse = 0; s.Range = 40; s.Stick = 7; s.Invert = true; s.Device = 2;
+        s.SaveFlight();
+        s.Windowed = true; s.DisableIme = false; s.SmoothGui = false; s.SmoothHud = false; s.Music = false;
+        s.SaveGame();
+        s = new Settings(game);
+        Is(s.Opacity == 0 && s.Sensitivity == 75 && s.Relative && s.Mouse == 0 && s.Range == 40 && s.Stick == 7 && s.Invert && s.Device == 2, "飛行設定");
+        Is(s.Windowed && !s.DisableIme && !s.SmoothGui && !s.SmoothHud && !s.Music, "遊戲設定");
+        Is(Lines(game, "wc4w_en_ingame.ini").Count(l => l == "[WC4_ZH]") == 1 && Lines(game, "wc4w_en_ingame.ini").Count(l => l.StartsWith("DEAD_ZONE=")) == 2, "ini 沒有重複");
+        var changed = File.ReadAllBytes(options);
+        Is(changed.Skip(20).SequenceEqual(flight.Skip(20)) && changed[4] == 0 && changed[8] == 1, "只改操控裝置，無敵和關閉碰撞不變");
+        Is(Lines(game, "wc4w_en.ini").Length == main.Length && Lines(game, "wc4w_en.ini").Where((l, i) => l != main[i]).Count() == 3, "主設定只改三行");
+
+        File.WriteAllBytes(options, new byte[12]);
+        s = new Settings(game);
+        Is(s.Device == -1, "無法辨識的操控設定");
+        s.SaveFlight();
+        Is(File.ReadAllBytes(options).Length == 12, "無法辨識時不改寫");
+        s.Device = 1;
+        Fails(s.SaveFlight, "改寫無法辨識的操控設定");
+        File.WriteAllBytes(options, flight);
+        s = new Settings(game) { Opacity = 55, Sensitivity = 100, Relative = false, Mouse = 2, Range = 100, Stick = 2, Invert = false,
+            Windowed = false, DisableIme = true, SmoothGui = true, SmoothHud = true, Music = true };
+        s.SaveFlight();
+        s.SaveGame();
+        Is(Lines(game, "wc4w_en.ini").SequenceEqual(main), "還原預設值");
+    }
+
+    static void CheckSource(string game, string original, string patch)
+    {
+        var s = new Settings(game);
+        s.SourceMovies = true;
+        s.SaveGame();
+        Fails(() => Installation.CheckMovies(game), "還沒有原始母帶");
+        Installation.AddSource(game, original, n => { });
+        Installation.CheckInstalled(game);
+        Installation.CheckMovies(game);
+        Fails(() => Installation.AddSource(game, original, n => { }), "重複加入原始母帶");
+        var library = Installation.Library(game);
+        Is(library.Count == 244 && library.All(c => c.Movie.Contains(Installation.SourceFolder) && c.Script.Contains("-->")), "鑑賞室用原始母帶");
+        string srt = library[0].Subtitles;
+        Is(File.ReadAllText(srt) == File.ReadAllText(srt.Replace(Installation.SourceFolder, Installation.UpscaledFolder)), "同一份中文字幕");
+        File.WriteAllText(srt, "old");
+        Is(Installation.Update(game, patch) == 1 && File.ReadAllText(srt) != "old", "原始母帶的字幕一起更新");
+        s.SourceMovies = false;
+        s.SaveGame();
+        library = Installation.Library(game);
+        Is(library.Count == 244 && library.All(c => c.Movie.Contains(Installation.UpscaledFolder)) && Installation.HasSource(game), "切回升頻版，保留原始母帶");
+        Is(library.Count(c => c.Match("狂人")) > 0 && library.Count(c => c.Match("sc_0010a")) == 1, "搜尋台詞與編號");
+        Console.WriteLine("輕量安裝加原始母帶：" + Installation.Size(game));
+    }
+
+    // A stand-in for the store: real program files, its own saves.
+    static void CheckStores(string copy, string temp, string game)
+    {
+        string store = Path.Combine(temp, "平台", "WC4_Enhanced"), profile = Path.Combine(temp, "平台設定");
+        Directory.CreateDirectory(Path.Combine(store, "Master_FMVs_Upscaled"));
+        foreach (string name in new[] { "wc4dvd.exe", "dwrap.dll", "WSG_NDX.WSG", @"Master_FMVs_Upscaled\sc_0010a.mp4" }) File.Copy(Path.Combine(game, name), Path.Combine(store, name));
+        string ini = Path.Combine(store, "wc4w_en.ini"), text = File.ReadAllText(Path.Combine(copy, "wc4w_en.ini"), Encoding.GetEncoding(28591));
+        File.WriteAllText(ini, text, Encoding.GetEncoding(28591));
+        var sources = new GameSources(profile);
+        sources.Add("Steam", store);
+        Func<Installation.Store> open = () => new Installation.Store(copy, "Steam", sources, profile);
+        Fails(() => new Installation.Store(copy, "GOG", sources, profile), "沒有安裝的平台");
+        var link = open();
+        Is(link.Target == store && !Installation.Store.Auto(copy, "Steam"), "平台存檔位置，預設不自動複製");
+        Fails(() => link.Transfer(false, n => true), "從沒有存檔的平台匯入");
+        Is(link.Transfer(true, n => false) == null && Installation.SaveFiles(store).Length == 0, "取消複製");
+        Is(link.Transfer(true, n => true) != null && new Installation.SaveSet(store).Stamp == new Installation.SaveSet(copy).Stamp, "複製到平台");
+        Is(!File.Exists(Path.Combine(store, "00000102.WSG")) && File.Exists(Path.Combine(copy, "00000102.WSG")), "不複製任務暫存檔");
+        Is(!Directory.GetDirectories(store, ".saves-*").Any(), "沒有殘留暫存");
+
+        // Automatic copies only continue from the agreed state.
+        Is(!link.Start(n => false) && !Installation.Store.Auto(copy, "Steam") && link.Start(n => true) && Installation.Store.Auto(copy, "Steam"), "開啟自動複製");
+        var before = new Installation.SaveSet(copy);
+        Is(link.Transfer(true, null, before) == null, "沒有新進度");
+        File.WriteAllBytes(Path.Combine(copy, "00000009.WSG"), Save(4));
+        Is(link.Transfer(true, null, before) != null && File.Exists(Path.Combine(store, "00000009.WSG")), "自動複製新進度");
+        Func<string, string> play = code => {
+            using (var process = Process.Start(new ProcessStartInfo("cmd.exe", "/c exit " + code) { UseShellExecute = false, CreateNoWindow = true }))
+                return Launcher.AfterGame(process, before, new[] { "Steam" }, profile, () => sources);
+        };
+        before = new Installation.SaveSet(copy);
+        Is(play("0") == "", "離開遊戲後沒有新進度");
+        File.WriteAllBytes(Path.Combine(copy, "00000009.WSG"), Save(3));
+        Is(play("1").Contains("沒有正常結束") && new Installation.SaveSet(store).Content == before.Content, "遊戲當掉時不複製");
+        Is(play("0").Contains("已複製") && new Installation.SaveSet(store).Content == new Installation.SaveSet(copy).Content, "離開遊戲後自動複製");
+        before = new Installation.SaveSet(copy);
+        File.WriteAllBytes(Path.Combine(store, "00000010.WSG"), Save(5));
+        File.WriteAllBytes(Path.Combine(copy, "00000009.WSG"), Save(5));
+        Fails(() => open().Transfer(true, null, before), "平台進度變動後自動覆寫");
+        Is(File.Exists(Path.Combine(store, "00000010.WSG")), "平台的新進度還在");
+        int backups = Directory.GetFiles(Installation.BackupFolder(copy), "WC4-*.zip").Length;
+        Is(link.Transfer(false, n => n.Contains("比較新")) != null && File.Exists(Path.Combine(copy, "00000010.WSG")), "從平台匯入");
+        Is(Directory.GetFiles(Installation.BackupFolder(copy), "WC4-*.zip").Length == backups + 1, "匯入前備份");
+        File.WriteAllBytes(Path.Combine(store, "00000011.WSG"), new byte[40]);
+        Fails(() => link.Transfer(true, n => true), "平台有無法辨識的存檔");
+        File.Delete(Path.Combine(store, "00000011.WSG"));
+        // A file in use must leave the whole set as it was.
+        string stamp = new Installation.SaveSet(store).Stamp;
+        File.WriteAllBytes(Path.Combine(copy, "00000009.WSG"), Save(6));
+        using (File.Open(Path.Combine(store, "WSG_NDX.WSG"), FileMode.Open, FileAccess.Read, FileShare.Read))
+            Fails(() => link.Transfer(true, n => true), "平台存檔使用中");
+        Is(new Installation.SaveSet(store).Stamp == stamp && !Directory.GetDirectories(store, ".saves-*").Any(), "失敗時還原");
+        Installation.Store.Stop(copy, "Steam");
+        Is(!Installation.Store.Auto(copy, "Steam"), "關閉自動複製");
+
+        // GOG keeps its saves in AppData, which appears with the first start.
+        File.WriteAllText(ini, text.Replace("UAC_AWARE=0", "UAC_AWARE=2"), Encoding.GetEncoding(28591));
+        Fails(() => open(), "GOG 還沒有啟動過");
+        Directory.CreateDirectory(profile);
+        Is(open().Target == profile, "GOG 存檔位置");
+
+        // Back to the two saves the rest of the test expects.
+        foreach (string name in new[] { "00000009.WSG", "00000010.WSG" }) File.Delete(Path.Combine(copy, name));
+    }
+
     static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
@@ -83,18 +237,9 @@ internal static class CheckLauncher
             var config = File.ReadAllBytes(Path.Combine(light, "WC4.CFG"));
             Is(BitConverter.ToInt32(config, 0x72) == 0 && BitConverter.ToInt32(config, 0x76) == 1, "英文語系與字幕");
 
-            foreach (bool on in new[] { true, false }) { Installation.SetWindowed(light, on); Is(Installation.Windowed(light) == on, "視窗模式"); }
-
-            // Cheats: only the two known values change.
-            string sfo = Path.Combine(light, "SFOSAVED.DAT");
-            var options = File.ReadAllBytes(sfo);
-            Is(!new Installation.FlightOptions(light).Invulnerable, "預設沒有無敵");
-            new Installation.FlightOptions(light) { Invulnerable = true, NoCollisions = true }.Save(light);
-            var changed = File.ReadAllBytes(sfo);
-            Is(changed.Length == options.Length && Enumerable.Range(0, options.Length).Where(i => changed[i] != options[i]).SequenceEqual(new[] { 0x28, 0x2C }), "密技位置");
-            new Installation.FlightOptions(light) { Invulnerable = false, NoCollisions = false }.Save(light);
-            Is(File.ReadAllBytes(sfo).SequenceEqual(options), "取消密技後復原");
             Is(Installation.Arguments(false) == "-L0" && Installation.Arguments(true) == "-L0 -chicken", "啟動參數");
+            CheckSettings(light);
+            CheckSource(light, game, patch);
 
             // Saves
             Fails(() => Installation.Backup(light), "沒有存檔可備份");
@@ -129,6 +274,8 @@ internal static class CheckLauncher
             Is(Installation.Update(light, patch) == 1, "更新程式");
             Installation.CheckInstalled(light);
 
+            CheckStores(light, temp, game);
+
             // GOG style: mode 2 keeps saves and options in AppData.
             string fake = Path.Combine(temp, "store", "WC4_Enhanced");
             Directory.CreateDirectory(fake);
@@ -142,6 +289,9 @@ internal static class CheckLauncher
             Console.WriteLine("完整安裝 {0:0} 秒", clock.Elapsed.TotalSeconds);
             Is(!Installation.Light(full) && Installation.SaveFiles(full).Length == 0, "完整安裝，不匯入存檔");
             Is(File.ReadAllBytes(Path.Combine(full, "WSG_NDX.WSG")).SequenceEqual(Installation.BlankIndex()), "空白存檔索引");
+            Installation.AddSource(full, game, n => { });
+            Is(!File.Exists(Path.Combine(full, ".wc4-zh-shared-v1")) && Directory.GetFiles(Path.Combine(full, Installation.SourceFolder), "*.mp4").Length == 278, "複製原始母帶");
+            Console.WriteLine("完整安裝加原始母帶 {0:0} 秒，{1}", clock.Elapsed.TotalSeconds, Installation.Size(full));
             Is(Snapshot(game) == before, "原版的檔案、時間與屬性都沒有變");
         }
         finally

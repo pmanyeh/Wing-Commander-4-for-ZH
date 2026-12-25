@@ -7,6 +7,8 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using SaveSet = Installation.SaveSet;
+using Store = Installation.Store;
 
 [assembly: AssemblyTitle("銀河飛將 IV 正體中文版啟動器")]
 [assembly: AssemblyProduct("WC4-ZH")]
@@ -14,27 +16,27 @@ using System.Windows.Forms;
 [assembly: AssemblyFileVersion("0.9.0.0")]
 [assembly: AssemblyInformationalVersion(Launcher.Version)]
 
-internal sealed class Launcher : Form
+internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta1";
-    static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
+    internal const string Version = "0.9.0-beta4";
+    internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
     static readonly Color Ink = Color.FromArgb(12, 24, 36), Rail = Color.FromArgb(17, 34, 49), Surface = Color.FromArgb(25, 46, 62);
-    static readonly Color Aqua = Color.FromArgb(111, 235, 215), Muted = Color.FromArgb(178, 199, 212), Amber = Color.FromArgb(255, 200, 110);
+    static readonly Color Aqua = Color.FromArgb(111, 235, 215), Muted = Color.FromArgb(178, 199, 212), Amber = Color.FromArgb(255, 200, 110), Line = Color.FromArgb(54, 86, 102);
 
     readonly string root = AppDomain.CurrentDomain.BaseDirectory;
     readonly string roaming = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "wc4w_en");
     readonly string memory;
-    string game;
-    bool busy, filling;
+    string game, problem;
+    bool busy;
     GameSources found;
 
     readonly Dictionary<Button, Panel> pages = new Dictionary<Button, Panel>();
-    readonly Button navPlay, navCheats, navSaves, navFiles;
-    readonly Label playSaves, playCheats, copyPath, filesNote, target, savesNote;
-    readonly Button start, install, change, update, backup, restore, openFolder;
-    readonly CheckBox windowed, cheatKeys, invulnerable, noCollisions, import;
+    readonly Button navPlay, navSaves, navFiles, navOptions, navFlight, navGallery, navUpdates;
+    readonly Label playSaves, copyPath, installed, filesNote, target;
+    readonly Button start, install, change;
+    readonly CheckBox cheatKeys, import;
     readonly RadioButton light, full;
-    readonly ListBox recent = new ListBox(), sources = new ListBox(), saveList = new ListBox();
+    readonly ListBox recent = new ListBox(), sources = new ListBox();
     string destination;
 
     Label Caption(Control parent, string text, int x, int y, int w, int h, float size, Color color)
@@ -107,21 +109,42 @@ internal sealed class Launcher : Form
         return box;
     }
 
-    Button Page(string name, int y, out Panel page)
+    Button Nav(string name, int y, Action open)
+    {
+        var nav = Command(this, name, 12, y, 166, 36, open);
+        nav.BackColor = Rail;
+        nav.EnabledChanged += delegate { nav.BackColor = Rail; };
+        return nav;
+    }
+
+    Button Page(string name, int y, out Panel page, Action<Panel> build = null)
     {
         var panel = page = new Panel { Visible = false };
         panel.SetBounds(222, 26, 560, 500);
         Controls.Add(panel);
         Caption(panel, name, 0, 0, 360, 44, 28, Color.White);
-        var line = new Panel { BackColor = Color.FromArgb(54, 86, 102) };
+        var line = new Panel { BackColor = Line };
         line.SetBounds(0, 54, 560, 1);
         panel.Controls.Add(line);
         Button nav = null;
-        nav = Command(this, name, 12, y, 166, 36, () => Show(nav));
-        nav.BackColor = Rail;
+        nav = Nav(name, y, () => { if (build == null) Show(nav); else Try("無法開啟「" + name + "」", () => Open(nav, build), null); });
         nav.Paint += (s, e) => { if (panel.Visible) using (var mark = new SolidBrush(Aqua)) e.Graphics.FillRectangle(mark, 0, 0, 3, nav.Height); };
         pages.Add(nav, panel);
         return nav;
+    }
+
+    // Build the page first, so an error leaves the current page on screen.
+    void Open(Button nav, Action<Panel> build)
+    {
+        var panel = pages[nav];
+        panel.SuspendLayout();
+        try
+        {
+            while (panel.Controls.Count > 2) panel.Controls[2].Dispose(); // keeps the title and its line
+            build(panel);
+        }
+        finally { panel.ResumeLayout(); }
+        Show(nav);
     }
 
     void Show(Button nav)
@@ -154,52 +177,40 @@ internal sealed class Launcher : Form
         Caption(this, "銀河飛將 IV", 20, 34, 166, 34, 25, Color.White).BackColor = Rail;
         Caption(this, "正體中文版 " + Version, 22, 70, 166, 22, 13, Muted).BackColor = Rail;
 
-        Panel play, cheats, saves, files, help;
-        navPlay = Page("開始遊戲", 116, out play);
-        navCheats = Page("密技", 162, out cheats);
-        navSaves = Page("存檔管理", 208, out saves);
-        navFiles = Page("遊戲檔案", 254, out files);
-        Page("操作說明", 300, out help);
-        Command(this, "離開啟動器", 12, 498, 166, 36, Close).BackColor = Rail;
+        Panel play, files, other;
+        navPlay = Page("開始遊戲", 106, out play);
+        navSaves = Page("存檔管理", 144, out other, SavePage);
+        navFiles = Page("遊戲檔案", 182, out files);
+        navOptions = Page("遊戲設定", 228, out other, Options);
+        navFlight = Nav("飛行設定", 266, Flight);
+        navFlight.ForeColor = Muted;
+        navGallery = Page("影片鑑賞室", 312, out other, Gallery);
+        Page("操作說明", 350, out other, Manual);
+        Page("疑難排解", 396, out other, Diagnostics);
+        navUpdates = Page("更新與關於", 434, out other, Updates);
+        Nav("離開啟動器", 498, Close).ForeColor = Muted;
 
-        playSaves = Caption(play, "", 0, 70, 560, 28, 17, Aqua);
-        Rows(play, recent, "最近的存檔", 102, 150, 30).SelectionMode = SelectionMode.None;
-        Caption(play, "有存檔時會先開啟「值勤名冊」。讀取進度後，按右下角的返回鍵繼續。", 0, 258, 560, 28, 15, Muted);
-        windowed = Choice<CheckBox>(play, "以視窗模式執行", 2, 296, 550);
-        playCheats = Caption(play, "", 0, 332, 560, 28, 15, Muted);
-        start = Command(play, "開始遊戲", 0, 376, 560, 56, StartGame, true);
-        copyPath = Caption(play, "", 0, 446, 560, 40, 14, Muted);
-
-        cheatKeys = Choice<CheckBox>(cheats, "啟用空戰密技按鍵（只限本次啟動）", 2, 70, 550);
-        Caption(cheats, "Ctrl + W", 24, 104, 130, 28, 16, Aqua);
-        Caption(cheats, "摧毀目前鎖定的目標，友軍也會被摧毀", 156, 104, 404, 28, 16, Color.White);
-        Caption(cheats, "Ctrl + Alt + W", 24, 134, 130, 28, 16, Aqua);
-        Caption(cheats, "摧毀附近所有可攻擊的目標", 156, 134, 404, 28, 16, Color.White);
-        Caption(cheats, "摧毀任務要保護或奪取的目標，會導致任務失敗。", 24, 166, 536, 28, 15, Amber);
-        invulnerable = Choice<CheckBox>(cheats, "無敵", 2, 218, 550);
-        Caption(cheats, "座機不會受損。", 24, 246, 536, 26, 15, Muted);
-        noCollisions = Choice<CheckBox>(cheats, "關閉碰撞", 2, 284, 550);
-        Caption(cheats, "撞上其他船艦或物體時不會受損。", 24, 312, 536, 26, 15, Muted);
-        Caption(cheats, "「無敵」和「關閉碰撞」是遊戲內建選項，會保留到取消為止，\r\n飛行中也能按 Alt + O 切換。", 0, 352, 560, 50, 15, Muted);
-        Command(cheats, "先備份存檔", 0, 422, 180, 44, BackupSaves);
-        Command(cheats, "開始遊戲", 200, 422, 360, 44, StartGame, true);
-        cheatKeys.CheckedChanged += delegate { Summary(); };
-        invulnerable.CheckedChanged += delegate { SaveCheats(); };
-        noCollisions.CheckedChanged += delegate { SaveCheats(); };
-        windowed.CheckedChanged += delegate { if (!filling) Try("無法儲存設定", () => { Installation.Idle(); Installation.SetWindowed(game, windowed.Checked); }, Fill); };
-
-        savesNote = Caption(saves, "", 0, 66, 560, 28, 16, Aqua);
-        Rows(saves, saveList, "存檔", 100, 262, 30);
-        Caption(saves, "還原會以 ZIP 裡的存檔取代目前全部存檔。目前的存檔會先自動備份。", 0, 370, 560, 28, 15, Muted);
-        backup = Command(saves, "備份成 ZIP", 0, 410, 180, 44, BackupSaves);
-        restore = Command(saves, "從 ZIP 還原", 190, 410, 180, 44, RestoreSaves);
-        openFolder = Command(saves, "開啟資料夾", 380, 410, 180, 44, () => Process.Start("explorer.exe", "\"" + game + "\""));
+        Caption(play, "中文副本已就緒", 380, 6, 180, 32, 15, Aqua).TextAlign = ContentAlignment.MiddleRight;
+        playSaves = Caption(play, "", 0, 66, 560, 28, 17, Muted);
+        Rows(play, recent, "最近的存檔", 98, 90, 30).SelectionMode = SelectionMode.None;
+        Caption(play, "有存檔時會先開啟「值勤名冊」。讀取進度後，按右下角的返回鍵繼續。", 0, 192, 560, 28, 15, Muted);
+        cheatKeys = Choice<CheckBox>(play, "啟用空戰密技（僅限本次）", 2, 240, 550);
+        var keys = Caption(play, "Ctrl + W  摧毀鎖定目標       Ctrl + Alt + W  摧毀附近的目標", 0, 270, 560, 26, 15, Muted);
+        var risk = Caption(play, "Ctrl + W 也會摧毀友軍。摧毀任務要保護或奪取的目標，會導致任務失敗。", 0, 294, 560, 26, 14, Muted);
+        cheatKeys.CheckedChanged += delegate {
+            keys.ForeColor = cheatKeys.Checked ? Aqua : Muted;
+            risk.ForeColor = cheatKeys.Checked ? Amber : Muted;
+        };
+        installed = Caption(play, "", 0, 334, 560, 32, 16, Aqua);
+        start = Command(play, "開始遊戲", 0, 380, 560, 52, StartGame, true);
+        copyPath = Caption(play, "", 0, 448, 560, 40, 14, Muted);
 
         filesNote = Caption(files, "", 0, 60, 560, 30, 15, Muted);
         Rows(files, sources, "原版遊戲", 94, 128, 62);
         sources.SelectedIndexChanged += delegate { destination = null; Hint(); };
         Command(files, "手動選擇", 0, 230, 130, 36, () => { string path = Pick("選擇原版遊戲資料夾，或其中的 WC4_Enhanced"); if (path != null) Search(path); });
         Command(files, "重新搜尋", 140, 230, 130, 36, () => Search(null));
+        Command(files, "查看搜尋位置", 280, 230, 150, 36, ShowPaths);
         light = Choice<RadioButton>(files, "輕量安裝（和原版共用大型檔案）", 2, 276, 300);
         full = Choice<RadioButton>(files, "完整安裝（" + (Installation.FullSize / 1e9).ToString("0.0") + " GB）", 310, 276, 250);
         light.Checked = true;
@@ -212,34 +223,20 @@ internal sealed class Launcher : Form
             if (path != null) { destination = Path.Combine(path, Installation.Folder); Hint(); }
         });
         install = Command(files, "建立中文副本", 0, 394, 560, 48, Install, true);
-        update = Command(files, "更新中文化檔案", 0, 454, 275, 40, UpdateCopy);
-        Command(files, "改用其他中文副本", 285, 454, 275, 40, () => {
+        Command(files, "切換中文副本", 0, 454, 275, 40, () => {
             string path = Pick("選擇已建立的中文副本（WC4_Enhanced）");
-            if (path != null) Try("無法使用這個副本", () => { Installation.CheckCopy(path); Use(path); }, null);
+            if (path != null) Try("無法使用這個副本", () => { Installation.CheckInstalled(path); Use(path); }, null);
         });
-
-        string[,] topics = {
-            { "中文版是獨立副本", "請從這個啟動器開始遊戲。從 GOG 或 Steam 啟動的仍是英文原版，兩邊存檔各自獨立。" },
-            { "語言和字幕", "中文取代了英文字幕，所以遊戲內語言請保持 English，字幕保持開啟。語音維持英文。" },
-            { "存檔與讀檔", "在艦上開啟主終端機，進入「值勤名冊」。按 M 可以看艦內地圖。" },
-            { "飛行設定", "飛行中按 Alt + O 可以調整操控、難度、音效和字幕，按 Alt + J 設定搖桿與滑鼠。" },
-            { "移除", "備份存檔後，刪除中文副本資料夾即可。原版不受影響。" },
-        };
-        for (int i = 0; i < topics.GetLength(0); ++i)
-        {
-            Caption(help, topics[i, 0], 0, 68 + i * 84, 560, 26, 17, Aqua);
-            Caption(help, topics[i, 1], 0, 94 + i * 84, 560, 50, 16, Color.White).TextAlign = ContentAlignment.TopLeft;
-        }
+        Command(files, "開啟副本資料夾", 285, 454, 275, 40, () => { if (game != null) Process.Start("explorer.exe", "\"" + game + "\""); });
 
         FormClosing += (s, e) => e.Cancel = busy;
         string known = File.Exists(memory) ? File.ReadAllText(memory).Trim() : null;
         string local = Path.Combine(root, Installation.Folder);
         game = known != null && Directory.Exists(known) ? known : Directory.Exists(local) ? local : null;
-        string problem = null;
         try { Fill(); }
         catch (Exception ex) { problem = ex.Message; Ready(false); }
-        Show(game != null && problem == null ? navPlay : navFiles);
-        if (problem != null) Shown += delegate { Warn("中文副本需要處理", problem); };
+        if (problem != null) Open(navUpdates, Updates);
+        else Show(game != null ? navPlay : navFiles);
     }
 
     void Warn(string title, string text) { MessageBox.Show(this, text, title, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
@@ -271,13 +268,18 @@ internal sealed class Launcher : Form
         Directory.CreateDirectory(Path.GetDirectoryName(memory));
         File.WriteAllText(memory, game);
         Fill();
+        problem = null;
         Show(navPlay);
     }
 
     void Ready(bool ready)
     {
-        navPlay.Enabled = navCheats.Enabled = navSaves.Enabled = ready;
-        update.Enabled = game != null;
+        navPlay.Enabled = navSaves.Enabled = navOptions.Enabled = navFlight.Enabled = navGallery.Enabled = ready;
+    }
+
+    string Describe(FileInfo save)
+    {
+        return String.Format("{0:yyyy/MM/dd  HH:mm}      {1}", save.LastWriteTime, Installation.Title(game, save));
     }
 
     void Fill()
@@ -285,78 +287,62 @@ internal sealed class Launcher : Form
         Ready(false);
         if (game == null) return;
         Installation.CheckInstalled(game);
-        filling = true;
-        try
-        {
-            var saves = Installation.SaveFiles(game);
-            recent.Items.Clear();
-            saveList.Items.Clear();
-            foreach (var save in saves)
-                saveList.Items.Add(String.Format("{0:yyyy/MM/dd  HH:mm}      {1}", save.LastWriteTime, Installation.Title(game, save)));
-            foreach (var item in saveList.Items.Cast<object>().Take(5)) recent.Items.Add(item);
-            if (saves.Length == 0) recent.Items.Add("還沒有存檔，開始後會從新遊戲開場");
-            playSaves.Text = saves.Length > 5 ? "最近的存檔（共 " + saves.Length + " 筆）" : "存檔  " + saves.Length + " 筆";
-            savesNote.Text = "中文副本共有 " + saves.Length + " 筆存檔";
-            backup.Enabled = saves.Length > 0;
-            windowed.Checked = Installation.Windowed(game);
-            var options = new Installation.FlightOptions(game);
-            invulnerable.Checked = options.Invulnerable;
-            noCollisions.Checked = options.NoCollisions;
-            copyPath.Text = (Installation.Light(game) ? "輕量副本  " : "完整副本  ") + game;
-        }
-        finally { filling = false; }
-        Summary();
+        var saves = Installation.SaveFiles(game);
+        recent.Items.Clear();
+        foreach (var save in saves.Take(3)) recent.Items.Add(Describe(save));
+        if (saves.Length == 0) recent.Items.Add("還沒有存檔，開始後會從新遊戲開場");
+        playSaves.Text = "值勤紀錄  /  " + saves.Length + " 筆存檔";
+        installed.Text = "";
+        copyPath.Text = (Installation.Light(game) ? "輕量副本  " : "完整副本  ") + game;
         Ready(true);
     }
 
-    void Summary()
+    async void StartGame()
     {
-        var on = new List<string>();
-        if (cheatKeys.Checked) on.Add("空戰密技按鍵");
-        if (invulnerable.Checked) on.Add("無敵");
-        if (noCollisions.Checked) on.Add("關閉碰撞");
-        playCheats.Text = on.Count == 0 ? "密技：未啟用" : "密技：" + String.Join("、", on);
-        playCheats.ForeColor = on.Count == 0 ? Muted : Amber;
-    }
-
-    void SaveCheats()
-    {
-        if (filling) return;
-        Try("無法儲存密技設定", () => {
-            Installation.Idle();
-            new Installation.FlightOptions(game) { Invulnerable = invulnerable.Checked, NoCollisions = noCollisions.Checked }.Save(game);
-            Summary();
-        }, Fill);
-    }
-
-    void StartGame()
-    {
-        Try("無法啟動遊戲", () => {
+        if (busy) return;
+        try
+        {
             Installation.Idle();
             Installation.CheckInstalled(game);
-            using (Process.Start(new ProcessStartInfo(Path.Combine(game, Installation.Exe), Installation.Arguments(cheatKeys.Checked))
-                { WorkingDirectory = game, UseShellExecute = false })) { }
+            Installation.CheckMovies(game);
+            var names = Store.Names.Where(n => Store.Auto(game, n)).ToArray();
+            SaveSet before = null;
+            if (names.Length > 0)
+                try { before = new SaveSet(game); }
+                catch (Exception ex) { Warn("這次不會自動複製存檔", ex.Message); }
+            Installation.FixWheel(game);
+            using (var process = Process.Start(new ProcessStartInfo(Path.Combine(game, Installation.Exe), Installation.Arguments(cheatKeys.Checked))
+                { WorkingDirectory = game, UseShellExecute = false }))
+            {
+                if (before != null)
+                {
+                    // Stay in the background until the game ends, then copy the new saves.
+                    busy = true;
+                    Hide();
+                    string report;
+                    try { report = await Task.Run(() => AfterGame(process, before, names, roaming, () => GameSources.Scan(roaming, null))); }
+                    catch (Exception ex) { report = "自動複製沒有完成。\r\n" + ex.Message; }
+                    finally { busy = false; }
+                    if (report.Length > 0) MessageBox.Show(report, "存檔管理");
+                }
+            }
             Close();
-        }, null);
+        }
+        catch (Exception ex) { Warn("無法啟動遊戲", ex.Message); }
     }
 
-    void BackupSaves()
+    void ShowPaths()
     {
-        Try("無法備份", () => {
-            using (var dialog = new SaveFileDialog { Filter = "存檔備份 (*.zip)|*.zip", FileName = "WC4-存檔-" + DateTime.Now.ToString("yyyyMMdd-HHmm") + ".zip" })
-                if (dialog.ShowDialog(this) == DialogResult.OK)
-                    MessageBox.Show(this, "存檔已備份到\r\n" + Installation.Backup(game, dialog.FileName), "備份完成");
-        }, null);
-    }
-
-    void RestoreSaves()
-    {
-        Try("無法還原", () => {
-            using (var dialog = new OpenFileDialog { Filter = "存檔備份 (*.zip)|*.zip" })
-                if (dialog.ShowDialog(this) == DialogResult.OK && Installation.Restore(game, dialog.FileName, count =>
-                    MessageBox.Show(this, "要用備份裡的 " + count + " 筆存檔取代目前全部存檔嗎？", "還原存檔",
-                        MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)) Fill();
-        }, null);
+        using (var dialog = new Form { Text = "搜尋位置", Icon = AppIcon, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(630, 340),
+            MinimizeBox = false, BackColor = Ink, Padding = new Padding(18), Font = Font })
+        {
+            var text = new TextBox { Multiline = true, ReadOnly = true, Dock = DockStyle.Fill, ScrollBars = ScrollBars.Vertical, BackColor = Ink,
+                ForeColor = Color.White, BorderStyle = BorderStyle.None };
+            text.Text = (game == null ? "" : "使用中的中文副本\r\n" + game + "\r\n\r\n") + (found == null ? "" : String.Join("\r\n\r\n", found.Log));
+            text.Select(0, 0);
+            dialog.Controls.Add(text);
+            dialog.ShowDialog(this);
+        }
     }
 
     void Hint()
@@ -407,19 +393,11 @@ internal sealed class Launcher : Form
             Progress(shared ? "正在建立連結並驗證檔案" : "正在複製並驗證檔案", report =>
                 Installation.Install(source.Folder, Path.Combine(root, "Patch"), place, roaming, saves, shared, report));
             Use(place);
+            installed.Text = "安裝完成　" + Installation.Size(place);
         }, null);
     }
 
-    void UpdateCopy()
-    {
-        Try("無法更新", () => {
-            int count = Installation.Update(game, Path.Combine(root, "Patch"));
-            Use(game);
-            MessageBox.Show(this, count == 0 ? "中文化檔案已是這個版本。" : "已更新 " + count + " 個檔案，存檔和設定沒有變動。", "更新中文化檔案");
-        }, null);
-    }
-
-    void Progress(string title, Action<Action<int>> work)
+    void Progress(string title, Action<Action<int>> work, string note = "需要讀取約 7 GB 的檔案，可能要幾分鐘。")
     {
         using (var dialog = new Form { Text = Text, FormBorderStyle = FormBorderStyle.FixedDialog, ControlBox = false, ShowInTaskbar = false,
             StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(464, 130), Font = Font, BackColor = Ink })
@@ -430,7 +408,7 @@ internal sealed class Launcher : Form
             var bar = new ProgressBar { Style = ProgressBarStyle.Continuous };
             bar.SetBounds(24, 58, 416, 16);
             dialog.Controls.Add(bar);
-            Caption(dialog, "需要讀取約 7 GB 的檔案，可能要幾分鐘。", 24, 84, 416, 28, 15, Muted);
+            Caption(dialog, note, 24, 84, 416, 28, 15, Muted);
             Task task = null;
             dialog.FormClosing += (s, e) => e.Cancel = !task.IsCompleted;
             dialog.Shown += delegate {

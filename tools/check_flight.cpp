@@ -1,6 +1,7 @@
 // Radio, menu and caption-background rules. Built and run by build_patch.py.
 #include "../src/text/FlightText.h"
 #include "../src/text/GuiLayer.h"
+#include "../src/input/RelativeMouse.h"
 #include <cstdio>
 #include <string>
 
@@ -21,9 +22,35 @@ constexpr Entry entries[] = {
     {Group::Name, "maniac", L"\u72c2\u4eba"},
 };
 
+int checkMouse() {
+    wc::mouse::RelativeMouse mouse;
+    int failed = 0;
+    auto expect = [&](const char* what, bool ok) {
+        if (!ok) std::printf("mouse: %s\n", what), ++failed;
+    };
+    auto move = [&](int x, int y, unsigned time, unsigned ticks = 4, int gain = 100, bool invert = false) {
+        return mouse.sample(1440 + x, 847 + y, 1440, 847, time, ticks, gain, invert);
+    };
+    auto still = [](wc::mouse::Turn t) { return t.x == 0 && t.y == 0; };
+    expect("first position is not a turn", still(move(500, 300, 0)));
+    auto turn = move(1, -1, 16);
+    expect("one pixel", turn.x == 12 && turn.y == -12);
+    expect("stops at once", still(move(0, 0, 32)));
+    turn = move(-1, 1, 48, 4, 100, true);
+    expect("inverted", turn.x == -12 && turn.y == -12);
+    turn = move(1200, -500, 64);
+    expect("the ship's limit", turn.x == 256 && turn.y == -256 && still(move(0, 0, 80)));
+    expect("frame time", move(5, 0, 96, 10).x * 10 == move(5, 0, 112, 4).x * 4);
+    expect("sensitivity", move(1, 0, 128, 4, 25).x == 3 && move(1, 0, 144, 4, 200).x == 24);
+    expect("no time or a stall", still(move(5, 5, 160, 0)) && still(move(100, 100, 400)));
+    mouse.reset();
+    expect("after a menu", still(move(100, 100, 416)));
+    return failed;
+}
+
 int main() {
     const Table table(entries);
-    int failed = 0;
+    int failed = checkMouse();
     auto same = [&](const char* what, const std::wstring& got, const wchar_t* expected) {
         if (got == expected) return;
         std::printf("flight: %s\n", what);
