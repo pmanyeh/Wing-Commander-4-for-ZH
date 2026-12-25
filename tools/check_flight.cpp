@@ -1,5 +1,6 @@
 // Radio, menu and caption-background rules. Built and run by build_patch.py.
 #include "../src/text/FlightText.h"
+#include "../src/text/GuiLayer.h"
 #include <cstdio>
 #include <string>
 
@@ -9,6 +10,14 @@ constexpr Entry entries[] = {
     {Group::Notice, "autopilot not allowed", L"\u7121\u6cd5"},
     {Group::Menu, "return to base", L"\u8fd4\u822a"},
     {Group::Screen, "low", L"\u4f4e"},
+    {Group::Gui, "decoys", L"\u8a98"},
+    {Group::Gui, "yes", L"\u662f"},
+    {Group::Gui, "tachyon", L"\u8d85"},
+    {Group::Gui, "tractor", L"\u5f15"},
+    {Group::Gui, "leech()", L"\u70ae"},
+    {Group::Gui, "leech", L"\u5f48"},
+    {Group::Gui, "kills:", L"\u64ca"},
+    {Group::Gui, "until", L"\u8b93"},
     {Group::Name, "maniac", L"\u72c2\u4eba"},
 };
 
@@ -31,6 +40,89 @@ int main() {
     same("setting", table.screen("Low"), L"\u4f4e");
     same("key name", table.screen("F1"), L"");
     same("empty", table.menu(""), L"");
+
+    same("label and number", table.gui("Decoys: 24"), L"\u8a98\uff1a24");
+    same("label and word", table.gui("Decoys: Yes"), L"\u8a98\uff1a\u662f");
+    same("label with its colon", table.gui("Kills: 12"), L"\u64ca\uff1a12");
+    same("list", table.gui("Tachyon(2), Tractor"), L"\u8d85 \u00d72\u3001\u5f15");
+    same("gun and missile", table.gui("Leech(5), Tractor"), L"\u70ae \u00d75\u3001\u5f15");
+    same("missile", table.gui("Leech"), L"\u5f48");
+    {
+        const auto lines = wrap(L"\u4e00\u4e8c\u4e09\u56db\uff0c\u4e94\u300c\u516d\u4e03 NAV 12", 4.f);
+        auto line = [&](size_t i) { return i < lines.size() ? lines[i] : std::wstring(); };
+        same("no comma first", line(0), L"\u4e00\u4e8c\u4e09");
+        same("no bracket last", line(1), L"\u56db\uff0c\u4e94");
+        same("words stay whole", line(2), L"\u300c\u516d\u4e03 ");
+        same("last line", line(3), L"NAV 12");
+        const auto even = wrap(std::wstring(21, L'\u4e00'), 20.f);
+        if (even.size() != 2 || even.back().size() < 4) { std::puts("wrap: lonely last word"); ++failed; }
+    }
+    same("number after", table.gui("Until 8000"), L"\u8b93 8000");
+    same("coordinates", table.gui("Until 12.-3.4"), L"\u8b93 12.-3.4");
+    same("a full stop is no number", table.gui("Nobody knows."), L"");
+    same("player text", table.gui("my save, 3"), L"");
+    same("trailing space", table.gui("Yes  "), L"\u662f");
+
+    {
+        // Background 1, English ink 5, pointer 9.
+        static wc::gui::Layer layer;
+        static unsigned char game[wc::gui::W * wc::gui::H];
+        std::memset(game, 1, sizeof game);
+        auto at = [](long x, long y) { return size_t(y * wc::gui::W + x); };
+        auto put = [&](long x, long y, int color, const wchar_t* text = L"x") {
+            wc::gui::Item item;
+            item.x = x; item.y = y;
+            item.left = x - 2; item.top = y - 2; item.w = 24; item.h = 14;
+            item.text = text;
+            layer.add(game, item, [&] { for (int i = 0; i < 10; ++i) game[at(x + i, y + 5)] = (unsigned char)color; });
+        };
+        auto check = [&](const char* what, bool good) { if (!good) { std::printf("gui: %s\n", what); ++failed; } };
+        put(100, 100, 5);
+        const unsigned char* shown = layer.present(game, 0, 480);
+        check("English stays in the game's picture", game[at(100, 105)] == 5);
+        check("English is not shown", shown != game && shown[at(100, 105)] == 1);
+        game[at(103, 105)] = game[at(115, 105)] = 9; // on the text, and beside it
+        shown = layer.present(game, 0, 480);
+        check("pointer", shown[at(103, 105)] == 9 && layer.top[at(103, 105)] && layer.top[at(115, 105)] &&
+                             !layer.top[at(104, 105)] && layer.list()[0].shown);
+        game[at(103, 105)] = 5; game[at(115, 105)] = 1;
+        put(100, 100, 6); // highlighted, on the same background
+        shown = layer.present(game, 0, 480);
+        check("redrawn", layer.list().size() == 1 && layer.list()[0].ink == 6 && shown[at(100, 105)] == 1);
+        put(112, 100, 7); // the space of the first text reaches below this one
+        shown = layer.present(game, 0, 480);
+        check("neighbours", shown[at(115, 105)] == 1 && !layer.top[at(115, 105)]);
+        std::memset(game, 1, sizeof game);
+        put(100, 100, 5);
+        std::memset(game, 1, sizeof game);
+        put(102, 100, 5, L"y"); // another text, mostly on the same pixels
+        layer.present(game, 0, 480);
+        check("replaced", !layer.list()[layer.list().size() - 2].shown && layer.list().back().shown);
+        layer.clear();
+        std::memset(game, 1, sizeof game);
+        put(101, 101, 0); // drop shadow
+        put(100, 100, 5);
+        shown = layer.present(game, 0, 480);
+        check("shadow", layer.list().size() == 1 && layer.list()[0].ink == 5 && layer.list()[0].x == 100 &&
+                            shown[at(100, 105)] == 1 && shown[at(110, 106)] == 1);
+        put(101, 101, 0);
+        put(100, 100, 6);
+        shown = layer.present(game, 0, 480);
+        check("shadow redrawn", layer.list().size() == 1 && shown[at(100, 105)] == 1 && shown[at(110, 106)] == 1);
+        std::memset(game, 0, sizeof game); // another screen, as black as the shadow
+        check("shadow on black", layer.present(game, 0, 480) == game && !layer.top[at(110, 106)]);
+        std::memset(game, 1, sizeof game);
+        layer.clear();
+        put(100, 100, 5);
+        std::memset(game, 2, sizeof game);
+        check("painted over", layer.present(game, 0, 480) == game && !layer.list()[0].shown);
+        put(-5, 474, 5);
+        put(636, 474, 5);
+        layer.present(game, 0, 480);
+        check("edges", layer.list().size() == 3);
+        layer.setText(-5, 474, L"longer");
+        check("typed text", layer.list()[1].text == L"longer" && layer.list()[2].text == L"x");
+    }
 
     static unsigned char image[480 * 700];
     std::memset(image, 7, sizeof image);

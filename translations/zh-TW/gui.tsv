@@ -1,0 +1,619 @@
+類別	原文	譯文
+擊墜榜	KILLBOARD	擊墜紀錄榜
+擊墜榜	CALLSIGN	呼號
+擊墜榜	ACES	王牌
+擊墜榜	KILLS	擊墜
+擊墜榜	STAT	狀態
+擊墜榜	NOT LOGGED IN	未登錄
+擊墜榜	AWOL	擅離
+擊墜榜	SICK	傷病
+擊墜榜	DEAD	陣亡
+擊墜榜	OK	正常
+擊墜榜	TOTAL DEAD	總擊殺
+擊墜榜	WICKED KILLS	神級擊墜
+擊墜榜	BURNING WRETCHES	火葬倒楣鬼
+擊墜榜	FIERY PUNKS	烈火小混混
+擊墜榜	MEATBALLS	肉丸子
+擊墜榜	ROASTED TURKEYS	烤火雞
+擊墜榜	CHALK OUTLINES	粉筆人形
+擊墜榜	SPACE DUST COFFINS	星塵棺材
+擊墜榜	CONTRARY DEBRIS	不聽話的殘骸
+擊墜榜	WASTED FLYBOYS	報銷的飛行小子
+擊墜榜	SINGED SUCKERS	燒焦的笨蛋
+擊墜榜	BODY COUNT	屍體總數
+擊墜榜	BOGEYS ACCOUNTED	已清點敵機
+擊墜榜	BLOODY PULPS	血肉模糊
+擊墜榜	BARBECUED CHICKENS	烤全雞
+武裝	Decoys	誘餌
+武裝	Hardpoint	掛載點
+武裝	Loaded	已掛載
+武裝	Locked	已鎖定
+武裝	Class	機種
+武裝	Weapons	機砲
+武裝	Rear Turret	後砲塔
+武裝	Alternate Weapons	備用機砲
+武裝	Dmg/Salvo	齊射傷害
+武裝	Turn Rate	轉向率
+武裝	Shields	護盾
+武裝	Armor	裝甲
+武裝	Penetration	穿甲
+武裝	Lock Time	鎖定時間
+武裝	Tracking	追蹤
+武裝	Yes	是
+武裝	No	否
+武裝	Light Fighter	輕型戰機
+武裝	Medium Fighter	中型戰機
+武裝	Heavy Fighter	重型戰機
+武裝	Bomber	轟炸機
+武裝	Classified	機密
+機砲	None	無
+機砲	Plasma	電漿砲
+機砲	Tachyon	超光子砲
+機砲	L.Tachyon	輕型超光子砲
+機砲	Fission	核分裂砲
+機砲	Ion	離子砲
+機砲	H.Ion	重型離子砲
+機砲	Particle	粒子砲
+機砲	Tractor	牽引光束
+機砲	Laser	雷射砲
+機砲	Scatter	散射砲
+機砲	Leech()	吸能砲
+機砲	H.Photon	重型光子砲
+機砲	MassDriver	質量投射砲
+機砲	H.MassDriver	重型質量投射砲
+機砲	Stormfire	風暴火神砲
+名冊	Name:	姓名
+名冊	Callsign:	呼號
+名冊	Kills:	擊墜
+名冊	Homeworld:	母星
+名冊	Aggressiveness:	積極度
+名冊	Courage:	膽識
+名冊	Flying Skill:	飛行技術
+名冊	Gunnery Skill:	射擊技術
+名冊	Pilot has been detained in the infirmary.	飛行員正在醫務室接受治療。
+名冊	Pilot has deserted the ship, whereabouts unknown.	飛行員已離艦，下落不明。
+名冊	Pilot is deceased.	飛行員已陣亡。
+名冊	Flight Roster	飛行名冊
+名冊	Low	低
+名冊	Med	中
+名冊	Hi	高
+名冊	TCS Lexington	列星頓號
+名冊	BWS Intrepid	無畏號
+名冊	Leader:	長機
+名冊	Wingman:	僚機
+存檔	SAVE GAME	儲存遊戲
+存檔	Duty Roster	值勤名冊
+存檔	ERROR!	存取錯誤！
+存檔	Not enough hard drive space for save files.	磁碟空間不足，無法存檔。
+存檔	bytes minimum required.	位元組為最低需求。
+存檔	Save/Load operations cannot occur until	請先騰出空間（位元組）：
+存檔	bytes are freed.	完成後才能儲存或讀取。
+存檔	GAME SAVED.	已儲存遊戲
+存檔	GAME LOADED.	已讀取遊戲
+存檔	EMPTY.	空白欄位
+存檔	Type a brief description of your game.	請輸入這個存檔的簡短說明
+提示	Go to Flight Deck.	前往飛行甲板
+提示	Go to Officer's Lounge.	前往軍官交誼廳
+提示	Attend Mission Briefing.	參加任務簡報
+提示	Activate Loadout Terminal.	使用武裝配置終端機
+提示	Run Flight Simulator.	啟動飛行模擬器
+提示	Activate Main Terminal.	使用主終端機
+提示	Go to ship.	前往戰機
+提示	Receive Tolwyn Communique.	接收托爾溫的通訊
+提示	Briefing Room is Locked.	簡報室已上鎖
+提示	Go to Flight Control.	前往塔台
+提示	Fly Mission.	出擊
+提示	Go to Eisen's Cabin.	前往艾森的艙房
+提示	Activate News Terminal.	使用新聞終端機
+提示	Look at Kill Board.	查看擊墜紀錄榜
+提示	Eisen's Cabin is Locked.	艾森的艙房已上鎖
+提示	Go to Galley.	前往餐廳
+提示	Go to CIC & Chart Room.	前往作戰情報中心與海圖室
+提示	Receive Communique.	接收通訊
+提示	Go to Launch Deck.	前往發射甲板
+提示	Configure Ship Loadout.	配置戰機武裝
+提示	Go to Control Bay.	前往控制艙
+提示	Look at Killboard.	查看擊墜紀錄榜
+提示	Attend Briefing.	參加簡報
+提示	Conduct Briefing.	主持簡報
+提示	Go to Hangar Bay.	前往機庫
+提示	Leave Killboard.	離開擊墜紀錄榜
+提示	Previous Hardpoint	上一個掛載點
+提示	Previous Ship	上一架戰機
+提示	Previous Weapon	上一種武器
+提示	Next Hardpoint	下一個掛載點
+提示	Next Ship	下一架戰機
+提示	Next Weapon	下一種武器
+提示	Leave Ship Configuration	離開戰機配置
+提示	Load Game	讀取遊戲
+提示	Save Game	儲存遊戲
+提示	Start a New Game	開始新遊戲
+提示	Leave Duty Roster	離開值勤名冊
+提示	ACCESS DENIED	拒絕存取
+提示	Select Pilot	選擇飛行員
+提示	Remove Pilot	移除飛行員
+提示	Leave Wing Configuration	離開編隊配置
+提示	Scroll Briefing Text	捲動簡報內容
+提示	Scroll 2nd Wing Briefing Text	捲動第二小隊簡報
+提示	Scroll Flight Roster	捲動飛行名冊
+提示	Logoff Main Terminal	登出主終端機
+提示	Control Parameters	控制設定
+提示	Wing Configuration	編隊配置
+提示	Ship Configuration	戰機配置
+提示	Calibrate Joystick	校正搖桿
+提示	Look at Killboard	查看擊墜紀錄榜
+提示	Click to Continue.	按一下繼續
+提示	Click when Ready.	準備好後按一下
+提示	Go to Storage Hold.	前往貨艙
+提示	Not Used	未使用
+提示	Eisen's Cabin	艾森的艙房
+提示	Officers' Lounge	軍官交誼廳
+提示	Flight Control	塔台
+提示	Flight Deck	飛行甲板
+提示	C.I.C & Chart Room	作戰情報中心與海圖室
+提示	Control Bay	控制艙
+提示	Launch Deck	發射甲板
+提示	Storage Hold	貨艙
+提示	Galley	餐廳
+提示	Hangar Bay	機庫
+提示	Eisen's Cabin is Locked	艾森的艙房已上鎖
+提示	Officers' Lounge is Closed	軍官交誼廳已關閉
+提示	C.I.C. & Chart Room is Locked	作戰情報中心與海圖室已上鎖
+提示	Storage Hold is Locked	貨艙已上鎖
+提示	Galley is Closed	餐廳已關閉
+提示	Hangar Bay is Deserted	機庫空無一人
+提示	Briefing Room	簡報室
+提示	Briefing Room is Locked	簡報室已上鎖
+提示	Launch Deck is Empty	發射甲板空無一物
+提示	Choose 'shut down tank offensive'	選擇「阻止戰車攻勢」
+提示	Choose 'cover transport boarding'	選擇「掩護運輸艦登艦」
+提示	Choose 'search and destroy'	選擇「搜索殲滅」
+提示	Exit Mission Selection.	離開任務選擇
+提示	View Recorded Briefing.	觀看預錄簡報
+提示	Choose 'steal fighters'	選擇「奪取戰機」
+提示	Choose 'attack manufacturing plant'	選擇「攻擊兵工廠」
+提示	Choose 'attack carrier'	選擇「攻擊航艦」
+提示	Take shuttle to Confed HQ.	搭接駁艇前往聯邦總部
+提示	Talk to Eisen.	和艾森交談
+提示	Talk to Catscratch.	和「貓爪」交談
+提示	Talk to Maniac.	和「狂人」交談
+提示	Talk to Paulsen and Seether.	和鮑爾森、「狂怒」交談
+提示	Talk to Seether.	和「狂怒」交談
+提示	Talk to Vagabond.	和「浪子」交談
+提示	Talk to Vagabond and Maniac.	和「浪子」、「狂人」交談
+提示	Talk to pilots.	和飛行員們交談
+提示	Talk to Paulsen.	和鮑爾森交談
+提示	Talk to Group.	和眾人交談
+提示	Talk to Eisen and Sosa.	和艾森、索薩交談
+提示	Talk to Eisen and Maniac.	和艾森、「狂人」交談
+提示	Talk to Pliers.	和「老虎鉗」交談
+提示	Talk to Dekker.	和德克交談
+提示	Talk to Dekker and Maniac.	和德克、「狂人」交談
+提示	Talk to Hawk.	和「老鷹」交談
+提示	Talk to Crowd.	和人群交談
+提示	Talk to Sosa.	和索薩交談
+提示	Talk to Panther and Hawk.	和「黑豹」、「老鷹」交談
+提示	Talk to Vagabond and Catscratch.	和「浪子」、「貓爪」交談
+提示	Talk to Tolwyn.	和托爾溫交談
+提示	Talk to Panther.	和「黑豹」交談
+提示	Talk to Maniac and Vagabond.	和「狂人」、「浪子」交談
+提示	Talk to Panther and Catscratch.	和「黑豹」、「貓爪」交談
+提示	Talk to Melek.	和梅萊克交談
+提示	Talk to Catscratch and Sosa.	和「貓爪」、索薩交談
+提示	Talk to Catscratch and Maniac.	和「貓爪」、「狂人」交談
+飛行員	Todd Marshall	陶德．馬歇爾
+飛行員	Winston Chang	溫斯頓．張
+飛行員	Troy Carter	特洛伊．卡特
+飛行員	Jacob Manley	雅各布．曼利
+飛行員	Tamara Farnsworth	塔瑪拉．法恩斯沃斯
+飛行員	Mister Clean	清潔先生
+飛行員	Uncle Tom	湯姆叔叔
+飛行員	Jason Yenawine	傑森．耶納懷恩
+飛行員	Chris Douglas	克里斯．道格拉斯
+飛行員	Mark Lewis	馬克．路易斯
+飛行員	David Downing	大衛．唐寧
+飛行員	Dean McCall	迪恩．麥考爾
+飛行員	Weston Giunta	韋斯頓．吉恩塔
+飛行員	Marc Baird	馬克．貝爾德
+飛行員	Dan Orzulak	丹．歐祖拉克
+飛行員	Tony Morone	東尼．莫隆
+飛行員	Martin Galway	馬丁．高威
+飛行員	George Oldziey	喬治．歐齊伊
+飛行員	Seann Hall	尚恩．霍爾
+飛行員	Anthony Sommers	安東尼．薩默斯
+飛行員	Patrick Bradshaw	派崔克．布拉德肖
+飛行員	Frank Roan	法蘭克．羅恩
+飛行員	Jen Ayers	珍．艾爾斯
+飛行員	Madeleine Fox	瑪德琳．福克斯
+飛行員	Rodney Brunet	羅德尼．布魯內特
+飛行員	J. Allen	J．艾倫
+飛行員	Jeff Shelton	傑夫．謝爾頓
+飛行員	Eric Fried	艾瑞克．弗里德
+飛行員	Pauline Saab	寶琳．薩博
+飛行員	Sucky Bastard	討厭鬼
+飛行員	Unknown	不明
+飛行員	Earth	地球
+飛行員	Venus	金星
+飛行員	Perillia VI	佩里利亞六號星
+飛行員	Ella Minora	小艾拉星
+飛行員	Deep Space	深太空
+飛行員	TrailerParkLand	拖車公園
+飛行員	Mars	火星
+飛行員	Alpha Centauri	半人馬座阿爾法
+飛行員	Ella Majora	大艾拉星
+飛行員	Ulsima IX	烏爾西瑪九號星
+飛行員	Fuma Malo	富馬馬洛
+飛行員	Osteopiglia	奧斯提皮利亞
+飛行員	Anario Prima	阿納里奧首星
+飛行員	Veruca III	維魯卡三號星
+飛行員	Petunia V	佩圖尼亞五號星
+飛行員	Maniac	「狂人」
+飛行員	Vagabond	「浪子」
+飛行員	Catscratch	「貓爪」
+飛行員	Hawk	「老鷹」
+飛行員	Panther	「黑豹」
+飛行員	Seether	「狂怒」
+飛行員	Pliers	「老虎鉗」
+飛行員	Dekker	德克
+飛行員	Quality	「優質」
+飛行員	Miner	「礦工」
+飛行員	Hazard	「危險」
+飛行員	Hippie	「嬉皮」
+飛行員	Primate	「靈長類」
+飛行員	Fhish	「飛魚」
+飛行員	Steel	「鋼鐵」
+飛行員	Slash	「斬擊」
+飛行員	Gambler	「賭徒」
+飛行員	Scar	「疤面」
+飛行員	Blade	「刀鋒」
+飛行員	Tex	「德州佬」
+飛行員	Yaeger	「耶格」
+飛行員	Moose	「麋鹿」
+飛行員	Turbo	「渦輪」
+飛行員	Excell	「超越」
+飛行員	Vero	「真實」
+簡報	Fly to the Orlando Depot with Maniac. A shuttle will transport you to Confed Headquarters, where you will be briefed.	和「狂人」飛往奧蘭多補給站。接駁艇會載你們前往聯邦總部聽取簡報。
+簡報	Rendezvous with the supply transport at NAV 1 and escort it to the jump point. Next, patrol the radar array at NAV 3.	在導航點 1 與補給運輸艦會合，護送它到跳躍點。接著到導航點 3 巡邏雷達陣列。
+簡報	With a wingman, fly a Longbow bomber to the pirate frigate at NAV 1 and eliminate it. Two Hellcat fighters will provide you with cover. Remember: Most capital ships can only be destroyed with torpedoes.	帶一名僚機，駕駛長弓式轟炸機前往導航點 1，消滅海盜巡防艦。兩架地獄貓式戰機會負責掩護。記住：多數主力艦只能用魚雷擊毀。
+簡報	Search each NAV point and try to locate the pirates' base of operations. It is probably a small capital ship. When you find it, eliminate it. Two Hellcat fighters will provide you with cover. Remember: Most capital ships can only be destroyed with torpedoes.	搜索每個導航點，設法找出海盜的行動基地。它很可能是一艘小型主力艦，發現後立即消滅。兩架地獄貓式戰機會負責掩護。記住：多數主力艦只能用魚雷擊毀。
+簡報	Fly to each NAV point and get recon photos of each base complex. Use 'H' to switch to laser camera. Take 10 photos at each complex.	飛往每個導航點，拍攝各基地設施的偵察照片。按 H 切換到雷射攝影機。每處設施拍 10 張。
+簡報	With a positive I.D. on the hostage location, escort an extraction transport to the target complex. Defend the transport during the search for the hostage.	人質位置已經確認。護送撤離運輸艦到目標設施，並在搜尋人質期間保護它。
+簡報	Since the last recon mission was a failure, you will need to escort an extraction transport to each base complex and defend it during the search for the hostage.	上次偵察任務失敗，所以你必須護送撤離運輸艦到每處基地設施，並在搜尋人質期間保護它。
+簡報	Destroy the spacelab defenses so the assault transport can dock with the spacelab. Once the assault force has been inserted, defend the transport until the spacelab has been captured.	摧毀太空實驗室的防禦，讓突擊運輸艦能夠對接。突擊部隊進入後，保護運輸艦，直到占領太空實驗室為止。
+簡報	Intercept a Border Worlds convoy at NAV 1. If the convoy does not accept the Confed edict for an escort, then you are to forcefully remove it from this system.	在導航點 1 攔截邊境世界的運輸隊。如果他們拒絕依聯邦命令接受護送，就以武力將他們逐出本星系。
+簡報	Eisen has stolen a Confederation shuttle and has enlisted Maniac's help in defecting to the Border Worlds. You must stop him from leaving this system.	艾森偷走一艘聯邦接駁艇，還找「狂人」協助他投奔邊境世界。你必須阻止他離開本星系。
+簡報	This is an emergency scramble mission. Destroy all incoming fighters.	這是緊急升空任務。摧毀所有來襲戰機。
+簡報	Scout the Silenos nebula for enemy ships. Destroy any hostiles you encounter.	偵察塞勒諾斯星雲，尋找敵艦。摧毀遇到的所有敵軍。
+簡報	Detection by the Confederation is imminent. Escort the Intrepid as it beelines toward the 'back door' jump point. Destroy all enemy forces.	聯邦隨時會發現我們。無畏號將直奔「後門」跳躍點，請全程護航，摧毀所有敵軍。
+簡報	To defend the Border Worlds convoy, you must destroy the Confed frigate and destroyer. Watch for capital ship missiles being fired at the convoy. Target and destroy the missiles before they hit the convoy.	要保護邊境世界的運輸隊，就必須摧毀聯邦的巡防艦和驅逐艦。注意射向運輸隊的主力艦飛彈，在命中前鎖定並擊毀它們。
+簡報	Undertake a covert operation to infiltrate a Confed Comm station orbiting Orestes IX. Upon arriving at the Comm Station, destroy the radar buoy as quickly as possible, in hopes of limiting enemy reinforcements. Fire the MIPs containing Vagabond and Sosa at the Comm Station, then eliminate any resistance to give them time to retrieve the data. Once they've finished, tractor the MIPs back to your ship and return to the Intrepid. Press the rear view key (F4) to use the rear turret. Use 'G' to change to the tractor beam. If you elected to take Pliers' cloaking device, use CTRL-C to activate it.	執行祕密行動，潛入環繞歐瑞斯特斯九號星的聯邦通訊站。抵達後盡快摧毀雷達浮標，減少敵方增援。把載著「浪子」和索薩的突入艙射向通訊站，再清除所有抵抗，讓他們有時間取得資料。完成後，用牽引光束把突入艙收回艦上，返回無畏號。按後視鍵（F4）使用後砲塔，按 G 切換到牽引光束。如果你選了「老虎鉗」的隱形裝置，按 CTRL-C 啟動。
+簡報	Take your wingman and eliminate the hostiles at each of the NAV points.	帶著僚機，清除每個導航點的敵軍。
+簡報	Search the nebula for the Intrepid. Make sure you hit each NAV point and destroy all hostiles.	在星雲中尋找無畏號。務必走遍每個導航點，摧毀所有敵軍。
+簡報	The Intrepid has been detected and is cruising swiftly towards a jump point in our vicinity. The Lexington is moving into a position to block its entry. Destroy the Intrepid and all attached vessels.	已偵測到無畏號，它正高速駛向附近的跳躍點。列星頓號正就位封鎖入口。摧毀無畏號和所有隨行艦艇。
+簡報	An unidentified convoy has sent a distress signal. Fly to the convoy's last known coordinates, locate the convoy, and defend it.	一支身分不明的運輸隊發出求救訊號。飛往他們最後的已知座標，找到運輸隊並保護它。
+簡報	A Kilrathi planet is under attack by fighters with Border Worlds insignia. Proceed to each NAV point and destroy the enemy forces. Prevent the bombers from reaching the planet at all costs.	一顆基拉西行星遭到帶有邊境世界標誌的戰機攻擊。前往每個導航點摧毀敵軍，不惜一切代價阻止轟炸機抵達行星。
+簡報	Drop Melek and Dekker at Nav 1, then proceed to Melek's base. Give Dekker the signal to proceed to the base when the area is free of all hostiles.	在導航點 1 放下梅萊克和德克，再前往梅萊克的基地。清除該區所有敵軍後，發訊號讓德克前往基地。
+簡報	Navigate your fighter through the 'Dead Zone' in an attempt to find the cause of interference with your ships' command-and-control systems. Your radar and shields will be inoperative and your communications will be flaky at best.	駕駛戰機穿越「死亡地帶」，設法找出干擾我艦指揮管制系統的原因。你的雷達和護盾會失效，通訊頂多時斷時續。
+簡報	The jamming capital ship's navigation routes have been entered into the flight system and all probable decloaking points must be searched. If you locate the capital ship, eliminate it.	干擾用主力艦的航線已輸入飛行系統，必須搜索所有可能解除隱形的地點。一旦發現那艘主力艦，立即消滅。
+簡報	A jamming cap ship is causing interference within the 'Dead Zone.' Search all of the NAV points. Hopefully, the ship will turn up. Once it is identified, you must destroy it quickly.	一艘干擾用主力艦正在干擾「死亡地帶」。搜索所有導航點，希望能找到它。確認身分後，必須迅速摧毀。
+簡報	Stop the mercenary ground assault on the climate control center. You must insure its safety by destroying all enemy tanks in the area.	阻止傭兵對氣候控制中心的地面攻勢。你必須摧毀該區所有敵方戰車，確保中心安全。
+簡報	Refugee shuttles from Circe VII need to be escorted to Border Worlds frigates. Rendezvous with each group of shuttles at the area above the planet and guard them as you proceed to the frigates.	瑟西七號星的難民接駁艇需要護送到邊境世界的巡防艦。在行星上空與每批接駁艇會合，護送他們前往巡防艦。
+簡報	Enemy activity has been detected near a jump point. Seek out and destroy all enemy fighters within your navigation route.	在某個跳躍點附近偵測到敵軍活動。沿著導航路線搜索，摧毀所有敵方戰機。
+簡報	Confed's main supply route has been detected. Take a wingman and destroy every transport in their convoy.	已找到聯邦的主要補給線。帶一名僚機，摧毀運輸隊的每一艘運輸艦。
+簡報	Since it was bypassed in the last mission, the Confed supply line is still operational. Fly to the NAV point and destroy all enemy ships.	上次任務略過了聯邦補給線，所以它仍在運作。飛往導航點，摧毀所有敵艦。
+簡報	The Confed command and control center is the primary target. With the Marines in MIPs, launch them towards the underground base so they can plant their explosives. Provide cover for them during their mission, then tractor them back onto your ship after they have destroyed the command center. Use the rear view (F4) key to get to the rear turret. Use the 'G' key to switch to the tractor beam.	主要目標是聯邦的指揮管制中心。用突入艙把陸戰隊射向地下基地，讓他們安裝炸藥。任務期間掩護他們，等指揮中心摧毀後，再用牽引光束把他們收回艦上。按後視鍵（F4）進入後砲塔，按 G 切換到牽引光束。
+簡報	Lead the attack to acquire Confed prototype fighters from a nearby testing site. To prevent enemy reinforcements, quickly destroy the radar array at Nav 1. Continue to the testing site at Nav 2 and use leech cannons and missiles to disable as many prototype fighters as possible. Then await the arrival of a Border Worlds collection ship. Use the 'H' key to access special weapons and 'G' to select leech cannons.	率隊出擊，從附近的測試場奪取聯邦原型戰機。為了阻止敵方增援，先盡快摧毀導航點 1 的雷達陣列。接著前往導航點 2 的測試場，用吸能砲和吸能飛彈癱瘓原型戰機，越多越好。然後等待邊境世界的回收艦抵達。按 H 選擇特殊武器，按 G 選擇吸能砲。
+簡報	The orbital weapons facility contains munitions that are desperately needed by the Border Worlds. Upon reaching the weapons facility, destroy all fighter cover. Then defend the marine shuttle as it docks and steals supplies. After completion, return to the Intrepid.	這座軌道兵工廠存有邊境世界急需的彈藥。抵達後，摧毀所有掩護戰機，並在陸戰隊接駁艇對接、奪取物資時保護它。完成後返回無畏號。
+簡報	A lightly-defended carrier loaded with munitions is the target. Destroy all of its turrets and fighter cover and then disable the carrier by destroying its engines. After this is completed, a Border Worlds capital ship will be sent in to finish the takeover.	目標是一艘滿載彈藥、防禦薄弱的航艦。摧毀所有砲塔和掩護戰機，再擊毀引擎癱瘓航艦。完成後，邊境世界會派主力艦來接管。
+簡報	Lead the assault on a Confed Convoy. After leeching the convoy's flagship, insert Dekker and his marines into it using the MIP's. Tractor the MIPs back onto your ship when the marines have completed their mission. Use the rear view (F4) key to get to the rear turret. Use the 'G' key to switch to the tractor beam.	率隊攻擊聯邦運輸隊。先用吸能武器癱瘓運輸隊旗艦，再用突入艙送德克和陸戰隊進去。陸戰隊完成任務後，用牽引光束把突入艙收回艦上。按後視鍵（F4）進入後砲塔，按 G 切換到牽引光束。
+簡報	Since the last assault on the Confed Convoy was a scrub, we're going to try it again. After leeching the flagship, insert Dekker and his marines into the flagship, destroy any resistance until given the pickup signal. Use the rear view (F4) key to get to the rear turret. Use the 'G' key to switch to the tractor beam.	上次對聯邦運輸隊的攻擊取消了，所以我們再試一次。先用吸能武器癱瘓旗艦，送德克和陸戰隊進去，再清除所有抵抗，直到收到回收訊號。按後視鍵（F4）進入後砲塔，按 G 切換到牽引光束。
+簡報	A Confed shipyard has several pilots who wish to defect. A separate attack is being led to clear a path for their escape. Rendezvous with them and assist their efforts to reach the Intrepid.	聯邦造船廠有幾名飛行員想投誠。另一支攻擊部隊正在為他們開路。與他們會合，協助他們抵達無畏號。
+簡報	Planet FT957 has sent out a distress signal. With the tactical situation still unknown, we are going to land and find out what has happened. Engage the enemy only when necessary.	FT957 行星發出求救訊號。由於戰術情勢仍然不明，我們會登陸查明真相。非必要不要與敵軍交戰。
+簡報	Planet FT957 has sent out a distress signal. With the tactical situation still unknown, we are going to land and find out what has happened. Engage the enemy only when neccesary.	FT957 行星發出求救訊號。由於戰術情勢仍然不明，我們會登陸查明真相。非必要不要與敵軍交戰。
+簡報	Flying a captured Dragon fighter, enter the Axius system and gather all available information.	駕駛擄獲的龍式戰機進入艾克修斯星系，蒐集所有可用的情報。
+簡報	Return to the Intrepid with the information you have uncovered.	帶著你查到的情報返回無畏號。
+簡報	Defend the Intrepid as it makes its way through the Ella system and past the Confed superbase.	保護無畏號穿越艾拉星系，通過聯邦的超級基地。
+簡報	Using the Flash-pak, launch a preemptive strike against the Ella superbase. Destroy it before it releases enough fighters to respond to the presence of the Intrepid.	使用閃焰彈，對艾拉超級基地先發制人。在它放出足夠戰機對付無畏號之前，把它摧毀。
+簡報	This is an emergency scramble. The Confederation supercarrier Vesuvius has attacked. Launch all fighters and defend the Intrepid at all costs.	這是緊急升空任務。聯邦超級航艦維蘇威號已發動攻擊。所有戰機升空，不惜一切代價保護無畏號。
+簡報	With help from the St. Helens, destroy all fighters from the Vesuvius. When this is complete, concentrate your attacks on the Vesuvius.	在聖海倫號的協助下，摧毀維蘇威號的所有戰機。完成後，集中火力攻擊維蘇威號。
+簡報	The St. Helens is severely damaged. Destruction of the Vesuvius is the only option. Launch and destroy it by concentrating heavy attacks on the hangar bay.	聖海倫號嚴重受損。摧毀維蘇威號是唯一的選擇。升空後，集中重火力攻擊機庫，把它摧毀。
+簡報	Tolwyn is on his way to the assembly. With no means of stopping him, you must go there, address the assembly yourself, and expose his treachery.	托爾溫正前往大議會。我們已無法攔住他，你必須親自到場向大議會發言，揭穿他的背叛。
+簡報	Intercept a large patrolling wing of Confed fighters and prevent them from interfering with the primary operation. Should this patrol reach the testing site before the collection ship, critical resources will be lost.	攔截一大隊巡邏中的聯邦戰機，防止他們干擾主要行動。如果巡邏隊比回收艦更早抵達測試場，就會失去關鍵資源。
+簡報	Take out a strategically placed lookout squad of Confed fighters before they have time to react to the primary assault. If this squad reaches the weapons facility before extraction is complete, failure is certain.	一支聯邦警戒中隊部署在戰略位置，趁他們還來不及應付主攻時將其消滅。如果他們在撤離完成前抵達兵工廠，行動必定失敗。
+簡報	Scout ships have been detected a short distance ahead of the carrier. Catch them before they have time to return and defend against the attack. Dwindling Border Worlds resources mandates that this mission is successful.	航艦前方不遠處偵測到偵察機。在他們回防之前加以攔截。邊境世界的資源日漸減少，這次任務只許成功。
+任務	Active Duty	執勤
+任務	Escort and Patrol	護航與巡邏
+任務	Destroy Pirate Base	摧毀海盜基地
+任務	Search and Destroy	搜索殲滅
+任務	Recon	偵察
+任務	Escort	護航
+任務	Attack and Cover	攻擊與掩護
+任務	Intercept	攔截
+任務	Scramble	緊急升空
+任務	Scout	偵搜
+任務	Rescue	救援
+任務	Covert Op	祕密行動
+任務	Attack	攻擊
+任務	Sweep and Escort	掃蕩與護航
+任務	Ground Offensive	地面攻勢
+任務	Covert Operation	祕密行動
+任務	Escort and Defend	護航與防衛
+任務	Assault	突擊
+任務	Intercept and Defend	攔截與防衛
+任務	Escape	脫逃
+任務	Diplomatic	外交任務
+廣播	Loudspeaker: Report to Briefing for Communique	廣播：請到簡報室接收通訊
+廣播	Loudspeaker: Report to Briefing for Emergency	廣播：緊急狀況，請到簡報室報到
+廣播	Loudspeaker: Report to CIC for Emergency	廣播：緊急狀況，請到作戰情報中心報到
+廣播	Loudspeaker: Attention!  This is a scramble.	廣播：注意！緊急升空！
+廣播	EXIT THE GAME? [Y/N]	離開遊戲？　Y／N
+星系	Jumping to...	正在跳躍前往……
+星系	The Hellespont System	赫勒斯滂星系
+星系	The Tyr System	提爾星系
+星系	The Masa System	馬薩星系
+星系	The Orestes System	歐瑞斯特斯星系
+星系	The Selenos System	塞勒諾斯星系
+星系	The Pasqual System	帕斯夸爾星系
+星系	The Pelius System	珀琉斯星系
+星系	The Circe System	瑟西星系
+星系	The Speradon System	史佩拉頓星系
+星系	The Telamon System	泰拉蒙星系
+星系	The Ella System	艾拉星系
+星系	The Sol System	太陽系
+星系	The Callimachus System	卡利馬科斯星系
+戰機	Vindicator	捍衛者式
+戰機	Avenger	復仇者式
+戰機	Banshee	女妖式
+戰機	Bearcat	熊貓式
+戰機	Longbow	長弓式
+戰機	Hellcat	地獄貓式
+戰機	Dragon	龍式
+飛彈	MIP	突入艙
+飛彈	Flashpack	閃焰彈
+飛彈	Mace	釘錘飛彈
+飛彈	Dumbfire	無導引飛彈
+飛彈	Torpedo	反物質魚雷
+飛彈	Javelin HS	標槍熱追飛彈
+飛彈	Leech	吸能飛彈
+飛彈	Spiculum IR	短矛影像飛彈
+飛彈	Pilum FF	投矛識敵飛彈
+飛彈	Pilum FoF	投矛識敵飛彈
+飛彈	Mine	太空雷
+任務	Systems enabled. Press a button to accept objectives ...	系統已啟動。按任意鍵接受任務目標……
+導航	Navigation Map	導航圖
+導航	Mission	任務
+導航	Objective	目標
+導航	Notes	備註
+導航	Range	距離
+導航	Position	位置
+導航	Nav Area	導航區
+導航	Unknown	不明
+導航	Take Off	起飛
+導航	Landing	降落
+導航	Fly to Precise Way	飛往精確航點
+導航	Fly to Way Point	飛往航點
+導航	Fly to Way Area	飛往航區
+導航	Destroy Target	摧毀目標
+導航	Defend Ally	保護友軍
+導航	Defend Point	防守據點
+導航	Follow Leader	跟隨長機
+地點	Simulator	模擬器
+地點	Sim 1	模擬一
+地點	Enemy	敵軍
+地點	Friendly	友軍
+地點	Start	起點
+地點	Sweep 1	掃蕩區一
+地點	Circe	瑟西
+地點	Circe V	瑟西五號星
+地點	Nephele	奈菲勒
+地點	Hellespont	赫勒斯滂
+地點	Tyr	提爾
+地點	Tyr VII	提爾七號星
+地點	Masa	馬薩
+地點	Pasqual	帕斯夸爾
+地點	Silenos	塞勒諾斯
+地點	Demo	示範任務
+地點	Orestes	歐瑞斯特斯
+地點	FT-957	FT-957
+地點	FT957	FT957
+地點	Peleus	珀琉斯
+地點	Speradon	史佩拉頓
+地點	Telamon	泰拉蒙
+地點	Axius	艾克修斯
+地點	Callimachus	卡利馬科斯
+地點	Ella	艾拉
+地點	Sol	太陽系
+地點	Earth	地球
+地點	Intrepid	無畏號
+地點	Lexington	列星頓號
+地點	Vesuvius	維蘇威號
+地點	Victory	勝利號
+地點	Catscratch	「貓爪」
+地點	Landing point	降落點
+地點	Underground base	地下基地
+地點	Underground complex	地下設施
+地點	Planetary exit	大氣層出口
+地點	Entry point	進入點
+地點	Starport	太空港
+地點	Orlando depot	奧蘭多補給站
+地點	Blue point depot	藍點補給站
+地點	Nav point 1	導航點一
+地點	Nav point 2	導航點二
+地點	Nav point 3	導航點三
+地點	Nav 1	導航點一
+地點	Nav 2	導航點二
+地點	Nav 3	導航點三
+地點	Nav 4	導航點四
+地點	Intercept	攔截
+地點	Intercept 1	攔截點一
+地點	Intercept 2	攔截點二
+地點	Intercept 3	攔截點三
+地點	Intercept point	攔截點
+地點	Intercept transport	攔截運輸艦
+地點	Frigate base	巡防艦基地
+地點	Frigate location	巡防艦位置
+地點	Frigates	巡防艦隊
+地點	Civilian transport	民用運輸艦
+地點	Base complex	基地設施
+地點	Military spacelab	軍用太空實驗室
+地點	Border Convoy	邊境世界運輸隊
+地點	Climatic Control Center	氣候控制中心
+地點	Dock Test	對接測試
+地點	Nanobot city	奈米機器人城市
+地點	planet	行星
+地點	Meleks Base	梅萊克的基地
+地點	Incoming hostiles	敵機來襲
+地點	Search	搜索
+地點	Convoy	運輸隊
+地點	Evac zone	撤離區
+地點	Shuttle Rendezvous	接駁艇會合點
+地點	Jump Point	跳躍點
+地點	Rescue Catscratch	救援「貓爪」
+地點	Confed supply convoy	聯邦補給運輸隊
+地點	Confed carrier	聯邦航艦
+地點	Ship Yard	造船廠
+地點	Shipyard	造船廠
+地點	Radar Buoy	雷達浮標
+地點	Orbiting weapons factory	軌道武器工廠
+地點	Starbase	太空基地
+訊息	Cleared to Launch	獲准升空
+訊息	Cleared for takeoff	獲准起飛
+訊息	Cleared for take off	獲准起飛
+訊息	You're cleared to launch	你已獲准升空
+訊息	You're cleared for takeoff	你已獲准起飛
+訊息	You're cleared to land	你已獲准降落
+訊息	You're cleared to land.	你已獲准降落。
+訊息	Blow me	去你的
+訊息	Land on Circe V	降落瑟西五號星
+訊息	Landing point	降落點
+訊息	Underground base	地下基地
+訊息	Deliver Dekker and his men to the underground base	將德克與他的部下送到地下基地
+訊息	Exit the planetary atmosphere and rendezvous with Intrepid	離開大氣層，與無畏號會合
+訊息	Exit the planetary atmosphere and rendezvous with Lexington	離開大氣層，與列星頓號會合
+訊息	Exit the planet and rendezvous with Intrepid	離開行星，與無畏號會合
+訊息	Exit the planet surface	離開行星地表
+訊息	Exit the planetary atmosphere	離開大氣層
+訊息	Exit planetary atmosphere	離開大氣層
+訊息	Enter planetary atmosphere	進入大氣層
+訊息	Disable the Capital ship	癱瘓主力艦
+訊息	Disable the Confed ship	癱瘓聯邦軍艦
+訊息	Disable the Confed ship.	癱瘓聯邦軍艦。
+訊息	Land on the Intrepid	降落無畏號
+訊息	Landing at the Intrepid	降落無畏號
+訊息	Landing at Intrepid	降落無畏號
+訊息	Return to the Intrepid	返回無畏號
+訊息	Defend the Intrepid	保衛無畏號
+訊息	Takeoff from the Intrepid	從無畏號起飛
+訊息	Take off from the Intrepid	從無畏號起飛
+訊息	Rendezvous with the Intrepid	與無畏號會合
+訊息	Rendezvous with Intrepid at jump point	在跳躍點與無畏號會合
+訊息	Escort the Intrepid to the jump point	護送無畏號到跳躍點
+訊息	Escort the Intrepid to the jump point.	護送無畏號到跳躍點。
+訊息	Landing at Orlando depot	降落奧蘭多補給站
+訊息	Landing at Blue Point depot	降落藍點補給站
+訊息	Launch from Lexington	從列星頓號升空
+訊息	Land at Lexington	降落列星頓號
+訊息	Landing at the Lexington	降落列星頓號
+訊息	Return to the Lexington	返回列星頓號
+訊息	Rendezvous with transport	與運輸艦會合
+訊息	Escort transport to jump point	護送運輸艦到跳躍點
+訊息	Relieve patrol around radar array	接替雷達陣列周圍的巡邏隊
+訊息	Tail fighters to their base	尾隨戰機找出基地
+訊息	Destroy Pirate Frigate base	摧毀海盜巡防艦基地
+訊息	Destroy Pirate base	摧毀海盜基地
+訊息	Investigate SOS signal from transport	調查運輸艦的求救訊號
+訊息	Investigate distress call	調查求救訊號
+訊息	Take recon photos of the planet's surface	拍攝行星地表的偵察照片
+訊息	Extract hostage from ground complex	從地面設施救出人質
+訊息	Escort shuttle to the hostage Complex	護送接駁艇到人質所在設施
+訊息	Clear area and wait for shuttle	肅清區域，等候接駁艇
+訊息	Take out the convoy if they resist	運輸隊若抵抗，就將其摧毀
+訊息	Intercept Eisen's shuttle and prevent his defection	攔截艾森的接駁艇，阻止他叛逃
+訊息	Defend Climatic Control Center	保衛氣候控制中心
+訊息	Fly to Circe V and defend Climatic Control Center	飛往瑟西五號星，保衛氣候控制中心
+訊息	Patrol nav 1	巡邏導航點一
+訊息	Patrol nav 2	巡邏導航點二
+訊息	Patrol nav 3	巡邏導航點三
+訊息	Proceed to next nav point	前往下一個導航點
+訊息	Destroy as many enemies as possible	盡可能摧毀敵機
+訊息	Defend the convoy	保衛運輸隊
+訊息	Take out the convoy	摧毀運輸隊
+訊息	Destroy the enemy convoy	摧毀敵方運輸隊
+訊息	Deliver Vagabond and Sosa to the Comm Station	將「浪子」與索薩送到通訊站
+訊息	Intercept bombers heading for Pasqual X	攔截飛往帕斯夸爾十號星的轟炸機
+訊息	Intercept fighters at new nav point	在新導航點攔截戰機
+訊息	Deliver Melek to his base	將梅萊克送回他的基地
+訊息	Sweep area	掃蕩區域
+訊息	Rescue Catscratch	救援「貓爪」
+訊息	Tractor in ejected Catscratch	以牽引光束救回彈射的「貓爪」
+訊息	Insert Dekker into the convoy	送德克潛入運輸隊
+訊息	Protect shuttles while they dock with frigates	掩護接駁艇與巡防艦對接
+訊息	Escort shuttles from Circe V to frigates	護送接駁艇從瑟西五號星到巡防艦
+訊息	Lead Confed defectors home	帶領聯邦投誠者返航
+訊息	Disable newly built fighters at the shipyard	癱瘓造船廠新造的戰機
+訊息	Destroy radar buoy to stop incoming fighters	摧毀雷達浮標，阻止敵機來援
+訊息	Clear factory area of hostiles	肅清工廠區的敵機
+訊息	Destroy carrier's turrets and clear area of hostiles	摧毀航艦砲塔，並肅清該區敵機
+訊息	Sweep way points and escort shuttle to FT957	掃蕩各航點，護送接駁艇到 FT957
+訊息	Land at city on planet FT957	降落 FT957 行星上的城市
+訊息	Land on the starbase	降落太空基地
+訊息	Land on the starbase.	降落太空基地。
+訊息	Jump to the Axius system	跳躍到艾克修斯星系
+訊息	Escape through the jump point.	從跳躍點脫身。
+訊息	Destroy the Ella Superbase	摧毀艾拉超級基地
+訊息	Destroy the Vesuvius	摧毀維蘇威號
+訊息	Fly to the Assembly on Earth	飛往地球的大議會
+訊息	Tractor MIP	以牽引光束回收突入艙
+儀表	No Damage	沒有損害
+儀表	No Receivers	無通訊對象
+儀表	COMMUNICATION	通訊
+儀表	DAMAGE REPORT	損害報告
+儀表	POWER DISTRIBUTION	動力分配
+儀表	Full Guns	全部機砲
+儀表	No Missile	沒有飛彈
+儀表	Virtual Combat Mode	虛擬戰鬥模式
+儀表	[ EJECTING ]	［彈射中］
+儀表	[ Reconfiguring ]	［重新設定中］
+儀表	[ CAP-MISS DETECTED ]	［偵測到反艦飛彈］
+儀表	Maniac	「狂人」
+儀表	Afterburners	後燃器
+儀表	Power Plant	動力裝置
+儀表	Engines	引擎
+儀表	Target System	瞄準系統
+儀表	Guns	機砲
+儀表	Damage Repair	損害修復
+儀表	Shields	護盾
+座艙武器	BRSTLSR	爆發雷射砲
+座艙武器	CAMLSR	偵察相機
+座艙武器	FISSION	核分裂砲
+座艙武器	Ion Gun	離子砲
+座艙武器	Keel Gun	龍骨砲
+座艙武器	KeelGun	龍骨砲
+座艙武器	Laser	雷射砲
+座艙武器	Leech Gun	吸能砲
+座艙武器	Mass Driver	質量投射砲
+座艙武器	Meson Gun	介子砲
+座艙武器	Neutron Gun	中子砲
+座艙武器	Particle Gun	粒子砲
+座艙武器	Photon Gun	光子砲
+座艙武器	Plasma Gun	電漿砲
+座艙武器	Reaper Gun	死神砲
+座艙武器	Scatter Gun	散射砲
+座艙武器	Stormfire	風暴火神砲
+座艙武器	Tachyon Gun	超光子砲
+座艙武器	Turret Guns	砲塔機砲
+座艙武器	BIG FUCKING MIS	超級大飛彈
+座艙武器	CONE BURST MSL	錐形爆裂飛彈
+座艙武器	DUMB FIRE	無導引飛彈
+座艙武器	Flash Pack	閃焰彈
+座艙武器	HS MISSILE	熱追飛彈
+座艙武器	IFF MISSILE	識敵飛彈
+座艙武器	IMREC MISSILE	影像飛彈
+座艙武器	LEECH MISSILE	吸能飛彈
+座艙武器	MACE	釘錘飛彈
+座艙武器	MINE	太空雷
+座艙武器	MIP	突入艙
+座艙武器	SKIP MISSILE	跳躍者飛彈
+座艙武器	STAR BURST MSL	星爆飛彈
+座艙武器	T-BOMB	震波彈
+座艙武器	TORPEDO	反物質魚雷

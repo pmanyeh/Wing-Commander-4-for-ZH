@@ -9,7 +9,7 @@
     "choice": {"size": 32, "outline": 2},
     "radio": {"size": 14, "outline": 0.85, "color": "FFFFFF"},
     "comm_menu": {"size": 11, "outline": 0.4, "color": "80FF99"},
-    "screen": {"max": 20, "outline": 0.4}
+    "screen": {"min": 11, "max": 20, "outline": 0.4}
   },
   "radioPanel": {"color": "071321", "opacity": 0.55},
   "choiceColors": {"available": "D0D5DC", "selected": "90F3EA", "unavailable": "555555"}

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 import choices
 import flight
@@ -32,7 +33,12 @@ def replace(path, old, new):
     old, new = (s.replace("\n", "\r\n").encode("ascii") for s in (old, new))
     if data.count(old) != 1:
         raise SystemExit(f"{path.name}: 上游原始碼與預期不符：{old!r}")
-    path.write_bytes(data.replace(old, new))
+    for wait in range(20):  # virus scanners hold on to files that were just written
+        try:
+            return path.write_bytes(data.replace(old, new))
+        except PermissionError:
+            time.sleep(0.25)
+    raise SystemExit(f"無法寫入 {path}")
 
 
 def patch_choices(src):
@@ -75,6 +81,14 @@ def patch_flight(src):
     replace(display, clear, clear + "    BeginFlightText();\n")
     loop = "    wc4_mio_screen_loop(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);\n"
     replace(display, loop, "    BeginScreenText();\n" + loop + "    EndScreenText();\n")
+    # The game's picture is copied to the screen here. Our copy has no English in it.
+    begin = '        //Debug_Info("DXBlt - buffer provided");\n'
+    replace(display, begin, begin + "    fBuff = (BYTE*)FilterGuiText(fBuff, fWidth, subY, subHeight);\n")
+    for name in ("BYTE* LockSurface", "void Clear_GUI_Surface"):
+        replace(display, f"static {name}() {{\n", f"static {name}() {{\n    HideGuiText();\n")
+    vlc = src / "libvlc_Movies.cpp"
+    replace(vlc, '#include "VlcFont.h"\n', '#include "VlcFont.h"\n#include "FlightLayer.h"\n')
+    replace(vlc, "setMarqueeString(libvlc_marquee_Text, text)", "setMarqueeString(libvlc_marquee_Text, TranslateCaption(text))")
     replace(dx11, '#include "ChoiceText.h"\n', '#include "ChoiceText.h"\n#include "FlightLayer.h"\n')
     replace(dx11, "        PresentMovieChoices();\n",
             "        PresentMovieChoices();\n    if (present_type == PRESENT_TYPE::space)\n        PresentFlightText();\n"

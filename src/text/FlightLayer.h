@@ -14,3 +14,11 @@ void DrawCommMenuRow(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, cha
 void BeginScreenText();
 void PresentScreenText();
 void EndScreenText();
+
+// Every other screen between the missions. FilterGuiText takes the English out
+// of a picture on its way to the screen; PresentScreenText adds the Chinese.
+const BYTE* FilterGuiText(const BYTE* picture, LONG width, DWORD first, DWORD rows);
+void HideGuiText();       // something else is on the screen now
+
+// The caption over a jump movie, in UTF-8 for VLC.
+const char* TranslateCaption(const char* text);
