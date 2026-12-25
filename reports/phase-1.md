@@ -32,7 +32,7 @@ python tools/movie_test.py "<安裝目錄>\WC4_Enhanced" sc_0010a
 
 - **中文字幕可直接顯示**：開場前段看到六則，單行與雙行都正常，沒有亂碼或缺字。
 - **字型為粉圓 2.1**：以下節的補丁載入，字形與大小同測試影片，行距略窄。未套用補丁時，播放器使用系統後備黑體。
-- 尚未測到酒吧段落、對話選項與後續遊戲流程。
+- 從開場經酒吧（幫老兵、插手鬥毆）到戰機升空，字幕與影片銜接正常。
 
 ```powershell
 python tools/stage_game.py "<安裝目錄>\WC4_Enhanced"   # 首次建立副本
@@ -57,3 +57,17 @@ libVLC 透過 DirectWrite 依名稱查詢系統字型，看不到未安裝的檔
 ```powershell
 python tools/build_patch.py
 ```
+
+## 對話選項
+
+全遊戲有 35 組、70 句選項，已譯酒吧的 2 組 4 句，見 [choices.tsv](../translations/zh-TW/choices.tsv)。
+
+[ChoiceText.cpp](../src/text/ChoiceText.cpp) 以遊戲傳來的英文查表，用粉圓繪製在影片上。輸入、上下位置與分支仍由遊戲控制；沒有譯文或繪製失敗時顯示原文。字級與顏色在 [typography.json](../config/typography.json) 的 `choice` 與 `choiceColors`，數值同三代。
+
+遊戲內實測：
+
+- 兩組選項都以中文出現。「幫他一把吧。」在下方，即上下順序不固定，由遊戲決定。
+- 第一組以方向鍵上下切換，反白正確跟隨。兩組選定後選項消失，並接到對應的影片。
+- 之後進入與「狂人」的模擬空戰，沒有當機。
+
+未實測：滑鼠操作、「好好訓他一頓。」與「不關我的事。」兩條分支，以及重看對話時已鎖定的選項（只通過 [check_choice.cpp](../tools/check_choice.cpp) 的狀態檢查）。

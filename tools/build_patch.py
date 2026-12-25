@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
+import choices
 import stage_game
 
 ROOT = stage_game.ROOT
@@ -33,6 +34,33 @@ def replace(path, old, new):
     path.write_bytes(data.replace(old, new))
 
 
+def patch_choices(src):
+    """Hand translated choices to ChoiceText.cpp; the rest keep upstream's drawing."""
+    movies, display = src / "Mod_Movies.cpp", src / "Display_DX11_Functions.cpp"
+    replace(movies, '#include "libvlc_Movies.h"\n', '#include "libvlc_Movies.h"\n#include "ChoiceText.h"\n')
+    tail = "DWORD unk1, char* text_buff, BYTE* p_pal_offsets) {\n\n"
+    base = "static void Movie_Draw_Choice_Text(DRAW_BUFFER_MAIN* p_toBuff, LONG x, LONG y, "
+    replace(movies, base + tail, base + tail.replace(")", ", bool highlight = false)"))
+    head = "static void Movie_Draw_Choice_Text_Highlight(DRAW_BUFFER_MAIN* p_toBuff, DWORD x, DWORD y, "
+    call = "    Movie_Draw_Choice_Text(p_toBuff, x, y, unk1, text_buff, p_pal_offsets"
+    replace(movies, head + tail + call + ");", head + tail + call + ", true);")
+    replace(movies, "    LONG text_y = 0;\n    LONG text_height = 18;\n", """    if (DrawMovieChoice(text_buff, is_top, highlight, p_pal_offsets, movie_height))
+        return;
+
+    LONG text_y = 0;
+    LONG text_height = 18;
+""")
+    # Our layer goes wherever the game erases its own choice text.
+    data = movies.read_bytes()
+    if data.count(b"surface_gui->Clear_Texture(") != 5:
+        raise SystemExit("Mod_Movies.cpp：清除選項的位置與預期不符")
+    movies.write_bytes(data.replace(b"surface_gui->Clear_Texture(", b"ClearMovieChoices(), surface_gui->Clear_Texture("))
+    replace(display, '#include "Display_DX11.h"\n', '#include "Display_DX11.h"\n#include "ChoiceText.h"\n')
+    present = "    HRESULT hr = g_d3dSwapChain->Present(1, 0);\n"
+    replace(display, present, "    if (present_type == PRESENT_TYPE::movie)\n        PresentMovieChoices();\n\n" + present)
+    replace(display, "static void Surfaces_Destroy() {\n", "static void Surfaces_Destroy() {\n    ResetMovieChoices();\n")
+
+
 def main():
     for repo, commit in PINS.items():
         if git(repo, "rev-parse", "HEAD").strip() != commit or git(repo, "status", "--porcelain"):
@@ -46,8 +74,8 @@ def main():
     if src.exists():
         shutil.rmtree(src)
     shutil.copytree(REF / "wc4enh/wc4w_en", src)
-    for name in ("VlcFont.h", "VlcFont.cpp"):
-        shutil.copyfile(ROOT / "src/text" / name, src / name)
+    for path in (ROOT / "src/text").iterdir():
+        shutil.copyfile(path, src / path.name)
     quote = json.dumps
     font_file = f"{FONT_DIR}/{font.name}".replace("/", "\\")
     # VLC sizes text as a whole fraction of the picture height.
@@ -73,6 +101,9 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
     Set_Movie_Settings();
 """)
 
+    (src / "ChoiceTable.h").write_text(choices.header(stage_game.COPY, config, font_file), "ascii")
+    patch_choices(src)
+
     sdk = REF / "vlc-3.0.21/sdk"
     vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
     vs = subprocess.run([vswhere, "-latest", "-products", "*", "-property", "installationPath"],
@@ -82,6 +113,8 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
     # members that upstream leaves uninitialised, and without it the game crashes.
     (OUT / "build.cmd").write_text(f"""@echo off
 call "{vs}\\VC\\Auxiliary\\Build\\vcvars32.bat" -vcvars_ver=14.44 >nul || exit /b 1
+cl /nologo /std:c++17 /EHsc /MT /Fo"{OUT}\\check_choice.obj" /Fe"{OUT}\\check_choice.exe" "{ROOT}\\tools\\check_choice.cpp" || exit /b 1
+"{OUT}\\check_choice.exe" || exit /b 1
 cd /d "{src}" || exit /b 1
 rc /nologo /c1252 joystick_config.rc || exit /b 1
 rc /nologo /c1252 version.rc || exit /b 1

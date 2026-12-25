@@ -5,6 +5,8 @@
   "sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
   "reference_height": 1080,
   "roles": {
-    "subtitle": {"size": 48, "outline": 3, "color": "FFFFFF", "bottom": 60}
-  }
+    "subtitle": {"size": 48, "outline": 3, "color": "FFFFFF", "bottom": 60},
+    "choice": {"size": 32, "outline": 2}
+  },
+  "choiceColors": {"available": "D0D5DC", "selected": "90F3EA", "unavailable": "555555"}
 }

@@ -16,3 +16,9 @@
 - 原檔的空白字幕只用來清除畫面，中文檔不保留。
 
 `python tools/movie_test.py "<WC4_Enhanced>" <影片名> --check-only` 會檢查以上規則、時間重疊與字型缺字。
+
+## 對話選項
+
+[choices.tsv](choices.tsv) 依編號與分支收錄。選項是布萊爾的內心想法，譯文要短，並與選擇後說出口的台詞相符。遊戲以英文原文查表，相同的原文只能有一種譯文；未收錄的選項維持英文。
+
+`python tools/choices.py "<WC4_Enhanced>"` 會核對原文、檢查缺字並列出未譯項目。
