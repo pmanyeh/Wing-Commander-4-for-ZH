@@ -12,6 +12,7 @@ import subprocess
 import time
 
 import choices
+import controller_ui
 import flight
 import stage_game
 
@@ -179,6 +180,7 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
     patch_choices(src)
     patch_flight(src)
     patch_input(src)
+    controller_ui.localize(src)
 
     sdk = REF / "vlc-3.0.21/sdk"
     vswhere = Path("C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
@@ -198,6 +200,7 @@ rc /nologo /c1252 version.rc || exit /b 1
 cl /nologo /MP /std:c++17 /source-charset:windows-1252 /EHsc /sdl /O2 /Oi /Gy /GL /MD /LD /permissive- /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /DVERSION_WC4_DVD /DWIN32 /DNDEBUG /DWC4WEN_EXPORTS /D_WINDOWS /D_USRDLL /DUNICODE /D_UNICODE /I"{sdk}\\include" /I"{REF}\\libvlcpp" *.cpp joystick_config.res version.res /link /LIBPATH:"{sdk}\\lib" /DEF:exports.def /OUT:dwrap.dll /SUBSYSTEM:WINDOWS /SAFESEH:NO /LTCG /OPT:REF /OPT:ICF {libs} || exit /b 1
 """, "ascii")
     subprocess.run(["cmd", "/c", OUT / "build.cmd"], check=True)
+    controller_ui.verify(src / "dwrap.dll")
 
     if not stage_game.COPY.exists():
         raise SystemExit("建置完成；請先執行 stage_game.py 建立遊戲副本")

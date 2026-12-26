@@ -340,7 +340,7 @@ class Card(Sheet):
             self.text(x - self.width(label, 7.5, "B") / 2, y + 75, label, 7.5, "B", WINE)
         # Callouts
         c.setLineWidth(.7)
-        for v, x, key, what in ((15, cx - 90, "LT", "發射飛彈"), (31, cx - 96, "LB", "按住切換配置"), (66, cx - 95, "LS", "轉向與俯仰"), (97, cx - 53, "十字鍵", "操作顯示幕")):
+        for v, x, key, what in ((15, cx - 90, "LT", "發射飛彈"), (31, cx - 96, "LB", "按住切換副配置"), (66, cx - 95, "LS", "轉向與俯仰"), (97, cx - 53, "十字鍵", "操作顯示幕")):
             self.text(34, y + v + 3.5, key, 10, "B", BRICK)
             self.text(72, y + v + 3.5, what, 10)
             c.setStrokeColor(HexColor(BRONZE))
@@ -410,7 +410,7 @@ class Card(Sheet):
         y = self.head(y, "遊戲與畫面", "GAME INTERFACE")
         y = self.table(y, [
             ("離開遊戲", "{Alt}+{X}"), ("確認／取消離開", "{Y}／{N}"), ("全螢幕／視窗", "{Alt}+{Enter}"),
-            ("控制器設定（英文視窗）", "{Alt}+{J}"), ("飛行選項", "{Alt}+{O}")], [
+            ("控制器設定", "{Alt}+{J}"), ("飛行選項", "{Alt}+{O}")], [
             ("改用搖桿／滑鼠／鍵盤", "{Ctrl}+{J}／{M}／{K}"), ("音樂開關", "{Alt}+{M}"), ("音效開關", "{Alt}+{S}"),
             ("調整亮度", "{Ctrl}+{←}／{→}"), ("摧毀鎖定目標（需啟用密技）", "{Ctrl}+{W}")])
         self.text(34, y + 5, "牽引光束", 10, "B", BRICK)
@@ -452,7 +452,7 @@ class Card(Sheet):
         y = self.head(84, "飛行搖桿    ／    開始前的設定", "FLIGHT STICK") + 10
         for i, (title, text) in enumerate((
                 ("選擇裝置", "先接好搖桿再開啟動器。飛行設定 → 操控裝置 → 搖桿／手把 → 套用設定。"),
-                ("確認軸向", "遊戲中按 Alt + J，勾選 Enabled，推動搖桿看 Testing 的十字有沒有跟著動。"),
+                ("確認軸向", "遊戲中按 Alt + J，勾選「啟用」，推動搖桿看「測試」的十字有沒有跟著動。"),
                 ("確認飛行模式", "十字會動、飛行卻不能轉向時，按 Alt + O，在「操控」選「搖桿」並儲存。"))):
             self.c.setFillColor(HexColor(BRICK))
             self.c.circle(43, H - y - 8, 8.5, fill=1, stroke=0)
@@ -480,13 +480,13 @@ class Card(Sheet):
         for title, text in (
                 ("視角帽", "上、下、左、右依序是前方、後方、左側、右側視角。VelocityOne 用按鍵 10、12、13、11。"),
                 ("在艦上", "扳機選取，飛彈鍵跳到下一個互動點，表中第三、第四個按鍵是上一個與略過影片。"),
-                ("校正", "在 Alt + J 選控制軸，按 Calibrate，推到兩端後按 DONE。放回中央再按 Center。"),
-                ("搖桿飄移", "把 Deadzone 調到 9% 以上。離開設定後若畫面全黑，按 Esc 回到遊戲。")):
+                ("校正", "在 Alt + J 選控制軸，按「校正」，推到兩端後按「完成」。放回中央再按「歸中」。"),
+                ("搖桿飄移", "把「死區」調到 9% 以上。離開設定後若畫面全黑，按 Esc 回到遊戲。")):
             y += 18
             self.text(34, y, title, 10, "B", BRICK)
             self.text(92, y, text, 10, right=561)
         y = self.head(y + 14, "傳統雙鍵搖桿    ／    按住第二鍵", "CLASSIC JOYSTICK")
-        self.text(34, y + 16, "第二鍵設為「B2 Modifier」時適用。已設成發射飛彈時，請直接按該鍵。", 9.6, color=BRONZE)
+        self.text(34, y + 16, "第二鍵設為「B2 組合鍵」時適用。已設成發射飛彈時，請直接按該鍵。", 9.6, color=BRONZE)
         y = self.table(y + 22, [
             ("控制飛行", "移動搖桿"), ("機砲開火", "扳機"), ("發射飛彈", "扳機+{B2}")], [
             ("加速／減速", "按住 {B2} 前推／後拉"), ("向左／向右翻滾", "按住 {B2} 左推／右推"), ("後燃器", "連按 {B2} 兩下，第二下按住")])
