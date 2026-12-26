@@ -18,7 +18,7 @@ using Store = Installation.Store;
 
 internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta4";
+    internal const string Version = "0.9.0-beta9";
     internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
     static readonly Color Ink = Color.FromArgb(12, 24, 36), Rail = Color.FromArgb(17, 34, 49), Surface = Color.FromArgb(25, 46, 62);
     static readonly Color Aqua = Color.FromArgb(111, 235, 215), Muted = Color.FromArgb(178, 199, 212), Amber = Color.FromArgb(255, 200, 110), Line = Color.FromArgb(54, 86, 102);

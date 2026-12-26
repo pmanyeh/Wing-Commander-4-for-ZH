@@ -33,6 +33,16 @@ def main():
         for problem in problems:
             print(name, problem)
         done, bad, lines = done + 1, bad + len(problems), lines + len(cues)
+    # Movies with speech for which the release has no subtitle file at all.
+    for target in sorted((ROOT / "translations/zh-TW/subtitles").glob("*.zh-TW.srt")):
+        name = target.name.removesuffix(".zh-TW.srt")
+        if (args.game / f"Master_FMVs_Upscaled/subtitles/{name}.en.srt").is_file():
+            continue
+        cues = srt.parse(target.read_bytes())
+        problems = check(cues, cues, font)
+        for problem in problems:
+            print(name, problem)
+        total, done, bad, lines = total + 1, done + 1, bad + len(problems), lines + len(cues)
     print(f"{done}/{total} 段影片，{lines} 則字幕，{bad} 個問題")
     raise SystemExit(bool(bad) or done < total)
 

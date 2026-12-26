@@ -441,6 +441,7 @@ void drawOrders(DRAW_BUFFER_MAIN* buffer, LONG x, LONG y, DWORD font, char* text
     item.size = size;
     item.shift = float(left - x);
     item.drop = float(firstY - y + LONG(letters.size()) * pitch);
+    item.letter = true;
     item.left = item.x - 1;
     item.top = item.y - 1;
     item.w = item.width + 2;
@@ -615,6 +616,8 @@ void DrawCommMenuRow(DRAW_BUFFER_MAIN* buffer, DWORD x, DWORD y, DWORD font, cha
 
 void BeginFlightText() {
     frame.clear();
+    // Another thread types the orders. The game waits for this flag before it flies.
+    if (!(*reinterpret_cast<volatile const BYTE*>(0x4BC724) & 1)) gui().layer.dropLetters();
     underlay.source = nullptr;
     ++generation;
     for (auto it = cache.begin(); it != cache.end();)

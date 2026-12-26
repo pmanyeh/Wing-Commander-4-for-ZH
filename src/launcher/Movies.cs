@@ -46,21 +46,19 @@ internal static partial class Installation
             foreach (var item in Source)
             {
                 string inside = item.Key.Substring(SourceFolder.Length + 1), target = Path.Combine(work, inside);
-                string translated = UpscaledFolder + "/" + inside, digest = item.Value;
-                if (Patch.ContainsKey(translated))
-                {
-                    digest = Patch[translated];
-                    Copy(Path.Combine(game, translated), target);
-                }
-                else if (light && Shareable(inside))
+                if (Patch.ContainsKey(UpscaledFolder + "/" + inside)) { ++done; continue; }
+                if (light && Shareable(inside))
                 {
                     Link(Path.Combine(original, item.Key), target);
                     links.Add(item.Key + "\t" + Stamp(target));
                 }
                 else Copy(Path.Combine(original, item.Key), target);
-                Verify(work, inside, digest);
+                Verify(work, inside, item.Value);
                 progress(++done * 99 / Source.Count);
             }
+            // Subtitles come from the copy, so both sets match even before an update.
+            foreach (string name in Patch.Keys.Where(n => n.StartsWith(UpscaledFolder + "/") && File.Exists(Path.Combine(game, n))))
+                Copy(Path.Combine(game, name), Path.Combine(work, name.Substring(UpscaledFolder.Length + 1)));
             Directory.Move(work, destination);
             if (light)
                 try { WriteIni(game, SharedIndex, ReadIni(game, SharedIndex).TrimEnd() + "\r\n" + String.Join("\r\n", links) + "\r\n"); }

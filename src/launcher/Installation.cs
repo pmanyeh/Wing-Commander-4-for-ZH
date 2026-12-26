@@ -59,9 +59,11 @@ internal static partial class Installation
         catch (FileNotFoundException) { return false; }
     }
 
+    internal static string GameProcess = "wc4dvd";  // the check uses another name, so it can run while someone plays
+
     internal static void Idle()
     {
-        foreach (var process in Process.GetProcessesByName("wc4dvd"))
+        foreach (var process in Process.GetProcessesByName(GameProcess))
             using (process) throw new IOException("請先關閉遊戲，再進行這項操作。");
     }
 

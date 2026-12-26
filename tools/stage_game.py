@@ -43,7 +43,8 @@ def main():
         name = source.name.replace(".zh-TW.srt", ".en.srt")
         for folder in ("Master_FMVs_Upscaled", "vob"):
             target = COPY / folder / "subtitles" / name
-            if target.is_file():
+            # The release has no subtitle file for some movies with speech.
+            if target.is_file() or (COPY / folder / f"{name.split('.')[0]}.mp4").is_file():
                 shutil.copyfile(source, target)
                 count += 1
     print(f"{COPY}\n已同步 {count} 個字幕檔")

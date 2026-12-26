@@ -147,8 +147,33 @@ int main() {
         put(636, 474, 5);
         layer.present(game, 0, 480);
         check("edges", layer.list().size() == 3);
+        layer.clear();
+        std::memset(game, 1, sizeof game);
+        put(100, 100, 5);
+        layer.present(game, 0, 480);
+        std::memset(game, 5, sizeof game); // another screen, with a wall in the colour of the text
+        for (int i = 0; i < 24; i += 3) game[at(98 + i, 104)] = game[at(98 + i, 105)] = 8;
+        check("wall", layer.present(game, 0, 480) == game && !layer.list()[0].shown);
+        layer.clear();
+        std::memset(game, 1, sizeof game);
+        {
+            wc::gui::Item item;
+            item.x = item.left = 50; item.y = item.top = 32; item.w = 8; item.h = 12;
+            item.text = L"a whole line";
+            item.letter = true;
+            layer.add(game, item, [&] { for (int i = 0; i < 6; ++i) game[at(51 + i, 38)] = 5; });
+        }
+        put(100, 100, 5);
+        layer.present(game, 0, 480);
+        check("letter", layer.list().size() == 2 && layer.list()[0].shown);
+        layer.dropLetters();
+        check("letters dropped", layer.list().size() == 1 && layer.list()[0].x == 100 && layer.present(game, 0, 480) != game);
+        layer.clear();
+        put(-5, 474, 5);
+        put(636, 474, 5);
+        put(300, 474, 5);
         layer.setText(-5, 474, L"longer");
-        check("typed text", layer.list()[1].text == L"longer" && layer.list()[2].text == L"x");
+        check("typed text", layer.list()[0].text == L"longer" && layer.list()[1].text == L"x");
     }
 
     static unsigned char image[480 * 700];

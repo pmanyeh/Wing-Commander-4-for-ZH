@@ -5,7 +5,7 @@
 | 內容 | 已譯 | 檔案 |
 |---|---:|---|
 | 通訊台詞（不重複） | 1,528／1,528 句 | [radio.tsv](../translations/zh-TW/radio.tsv) |
-| 指令選單 | 12／12 | [flight_ui.tsv](../translations/zh-TW/flight_ui.tsv) |
+| 指令選單 | 14／14 | [flight_ui.tsv](../translations/zh-TW/flight_ui.tsv) |
 | 飛行提示 | 29／29 | 同上 |
 | 說話者 | 45 個，常見者 | [radio_names.tsv](../translations/zh-TW/radio_names.tsv) |
 
@@ -16,6 +16,7 @@
 [FlightLayer.cpp](../src/text/FlightLayer.cpp) 攔截遊戲的繪字呼叫，以英文查表，再用粉圓以螢幕解析度繪製。時間、位置與選單操作仍由遊戲控制；查不到譯文或繪製失敗時顯示原文。
 
 - 通訊字幕改用深藍底白字，並還原原本綠色面板下的畫面。
+- 艾克修斯的太空基地要求識別時，選單會出現 `F[n,m]+G[n,m]` 與 `f[X,Y]+g[X,Y]`。這是原版內容，譯成「識別碼」並保留公式；任務腳本對兩個答案的處理相同，都准許降落。
 - 選單沿用座艙的原色與反白色，由遊戲當下的調色盤取得。
 - 飛行提示以 `Wc4misc.tre` 為準，它會取代 `Language.tre` 的舊版。
 - 通訊的字級、描邊與顏色在 [typography.json](../config/typography.json) 的 `radio`、`comm_menu` 與 `radioPanel`。

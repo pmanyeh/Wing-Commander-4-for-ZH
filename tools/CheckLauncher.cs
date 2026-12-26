@@ -123,12 +123,16 @@ internal static class CheckLauncher
         s.SourceMovies = true;
         s.SaveGame();
         Fails(() => Installation.CheckMovies(game), "還沒有原始母帶");
+        // Added to a copy from before a subtitle existed, then updated.
+        string added = @"\subtitles\sc_1200d.en.srt";
+        File.Delete(Path.Combine(game, Installation.UpscaledFolder + added));
         Installation.AddSource(game, original, n => { });
+        Is(Installation.Update(game, patch) == 2 && File.Exists(Path.Combine(game, Installation.SourceFolder + added)), "舊副本加入原始母帶後再更新");
         Installation.CheckInstalled(game);
         Installation.CheckMovies(game);
         Fails(() => Installation.AddSource(game, original, n => { }), "重複加入原始母帶");
         var library = Installation.Library(game);
-        Is(library.Count == 244 && library.All(c => c.Movie.Contains(Installation.SourceFolder) && c.Script.Contains("-->")), "鑑賞室用原始母帶");
+        Is(library.Count == 245 && library.All(c => c.Movie.Contains(Installation.SourceFolder) && c.Script.Contains("-->")), "鑑賞室用原始母帶");
         string srt = library[0].Subtitles;
         Is(File.ReadAllText(srt) == File.ReadAllText(srt.Replace(Installation.SourceFolder, Installation.UpscaledFolder)), "同一份中文字幕");
         File.WriteAllText(srt, "old");
@@ -136,7 +140,7 @@ internal static class CheckLauncher
         s.SourceMovies = false;
         s.SaveGame();
         library = Installation.Library(game);
-        Is(library.Count == 244 && library.All(c => c.Movie.Contains(Installation.UpscaledFolder)) && Installation.HasSource(game), "切回升頻版，保留原始母帶");
+        Is(library.Count == 245 && library.All(c => c.Movie.Contains(Installation.UpscaledFolder)) && Installation.HasSource(game), "切回升頻版，保留原始母帶");
         Is(library.Count(c => c.Match("狂人")) > 0 && library.Count(c => c.Match("sc_0010a")) == 1, "搜尋台詞與編號");
         Console.WriteLine("輕量安裝加原始母帶：" + Installation.Size(game));
     }
@@ -211,6 +215,7 @@ internal static class CheckLauncher
         Console.OutputEncoding = Encoding.UTF8;
         string game = args[0], patch = args[1];
         // A Chinese name with spaces is what players will have.
+        Installation.GameProcess = "WC4-ZH 測試";
         string temp = Path.Combine(Path.GetPathRoot(game), "WC4-ZH 啟動器測試 " + Process.GetCurrentProcess().Id);
         string light = Path.Combine(temp, "輕量", "WC4_Enhanced"), full = Path.Combine(temp, "完整", "WC4_Enhanced");
         string before = Snapshot(game);
@@ -269,6 +274,8 @@ internal static class CheckLauncher
             File.WriteAllText(srt, "old");
             Is(Installation.Update(light, patch) == 1 && File.ReadAllText(srt) != "old", "更新");
             Is(Installation.Update(light, patch) == 0 && Installation.SaveFiles(light).Length == 2, "已是最新");
+            File.Delete(Path.Combine(light, @"vob\subtitles\sc_1200d.en.srt"));
+            Is(Installation.Update(light, patch) == 1 && File.Exists(Path.Combine(light, @"vob\subtitles\sc_1200d.en.srt")), "更新時補上新增的字幕檔");
             File.WriteAllText(Path.Combine(light, "dwrap.dll"), "old build");
             Fails(() => Installation.CheckInstalled(light), "舊版程式");
             Is(Installation.Update(light, patch) == 1, "更新程式");

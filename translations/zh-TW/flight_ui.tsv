@@ -11,6 +11,8 @@
 選單	Affirmative	同意
 選單	Negatory	拒絕
 選單	Taunt Enemy	挑釁敵人
+選單	F[n,m]+G[n,m]	識別碼 F[n,m]+G[n,m]
+選單	f[X,Y]+g[X,Y]	識別碼 f[X,Y]+g[X,Y]
 提示	Game Paused	遊戲暫停
 提示	High Resolution Mode	高解析度模式
 提示	Low Resolution Mode	低解析度模式

@@ -31,7 +31,9 @@ GUI = {"簡報": [(L, 1744), (L, 1745)], "任務": [(L, 1744)], "星系": [(L, 1
        "武裝": [(L, 1752)], "名冊": [(L, 1753)], "飛行員": [(L, 1753)], "存檔": [(L, 1754)],
        "提示": [(L, 1755)], "廣播": [(M, 1)]}
 # In flight: nav map, places, mission notes, instruments and the weapons in the cockpit.
-FLIGHT = "導航", "地點", "訊息", "儀表", "座艙武器"
+FLIGHT = "導航", "地點", "訊息", "儀表", "座艙武器", "目標"
+# What a target or a speaker is called: ships, stations, pilots. The missions are in these archives.
+OBJECTS = [f"SPECIAL{n}.TRE" for n in range(1, 7)]
 # Names in the program itself, from the loadout screen and the score of the virtual fight with Maniac.
 PROGRAM = re.compile(rb"LOADOUT\.CPP\0(.*?)loadout1\0", re.S), {"BEK", "Captel", "Ungelenkt", "Torpille", "Sangsue"}  # German, French
 CODE = re.compile(r"mis[sk]\w+|sc_\d+")  # movies and missions that follow, among the notes
@@ -67,8 +69,8 @@ def originals(game):
             if tag != "ENGL":
                 continue
             if entry.index in MENUS:  # a command letter, then the text
-                # 1742 also holds two formulas, "F[n,m]+G[n,m]". They are placeholders.
-                menu |= {s[1:].decode("cp437") for s in body.split(b"\0") if len(s) > 2 and b"[" not in s}
+                # The two formulas, "F[n,m]+G[n,m]", are the answers to the starbase at Axius. Either one will do.
+                menu |= {s[1:].decode("cp437") for s in body.split(b"\0") if len(s) > 2}
             elif path == ("LANG",) and (entry.index in RADIO or entry.index in TIPS):
                 try:
                     lines = [text.strip() for _, text in cues(body) if text.strip()]
@@ -124,7 +126,7 @@ def in_flight(game):
 
     def add(name, raw):
         text = re.sub(r"[ :]*%.*", "", raw.split(b"\0")[0].decode("cp437")).strip()
-        if re.search(r"[A-Za-z]{2}", text) and not CODE.fullmatch(text):
+        if re.search(r"[A-Za-z]{2}|[A-Z]\.[A-Z]", text) and not CODE.fullmatch(text):
             result[name].add(text)
 
     def leaves(archive, entry):
@@ -164,6 +166,12 @@ def in_flight(game):
         for path, tag, _, body in leaves(archive, entry):
             if path in (("REAL", "OBJT", "GUNS"), ("REAL", "OBJT", "MISL")) and tag == "DATA":
                 add("座艙武器", body)
+    for name in OBJECTS:
+        archive = Archive(game / name)
+        for entry in archive.entries:
+            for path, tag, _, body in leaves(archive, entry):
+                if path[-2:] == ("PROF", "RADI") and tag == "INFO":  # a working title and the name shown, 15 bytes each
+                    add("目標", body[15:])
     return result
 
 
@@ -208,6 +216,7 @@ def entries(game, config):
         raise SystemExit(f"screens.tsv 缺少：{wanted}")
     known, flight = gui(game), in_flight(game)
     left = {(name, normalize(text)) for name, texts in flight.items() for text in texts}
+    targets = {normalize(row["原文"]) for row in table("gui.tsv") if row["類別"] == "目標"}
     pattern, foreign = PROGRAM
     code = (game / "wc4dvd.exe").read_bytes()
     program = {t.decode("cp850") for t in re.findall(rb"[ -~]{3,}", pattern.search(code)[1])} - foreign | {"Blair"}
@@ -223,17 +232,23 @@ def entries(game, config):
                 raise SystemExit(f"gui.tsv {row['原文']!r}：遊戲中沒有或重複")
             left.remove((row["類別"], normalize(row["原文"])))
         add("Gui", row["原文"], row["譯文"])
+    # Most pilots and some ships are listed elsewhere.
+    left = {(name, text) for name, text in left if name != "目標" or ("Gui", text) not in result}
     if left:
         raise SystemExit(f"gui.tsv 缺少：{sorted(left)}")
     if program:
         raise SystemExit(f"gui.tsv 缺少程式裡的名稱：{sorted(program)}")
-    everything = tuple(key for group, key in result if group == "Gui")
+    everything = tuple(key for group, key in result if group == "Gui" and key not in targets)
     for key, texts in known.items():
         left = {t for t in texts if not t.endswith(everything)}
         if left:
             raise SystemExit(f"gui.tsv 缺少 {key}：{left}")
     for row in table("radio_names.tsv"):
         add("Name", row["原文"], row["譯文"])
+    for text in flight["目標"]:  # a speaker without an own translation
+        zh = result.setdefault(("Name", normalize(text)), result["Gui", normalize(text)])
+        for group in "Gui", "Name":  # the best enemy pilots; the game cuts the name to 10 letters first
+            result.setdefault((group, normalize(text[:10] + " ACE")), zh + "王牌")
     return result, radio
 
 

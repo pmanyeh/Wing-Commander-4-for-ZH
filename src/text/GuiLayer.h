@@ -21,6 +21,7 @@ struct Item {
     float anchor = 0;                    // 0, .5 or 1: keep the left, middle or right of the English text
     float shift = 0, drop = 0;           // then move it to the right, and down
     long shadowX = -1, shadowY = -1;     // origin of its drop shadow, if it has one
+    bool letter = false;                 // one letter of the orders that carries a whole line
     bool shown = false;
 };
 
@@ -90,6 +91,10 @@ public:
         for (Item& i : items) if (i.x == x && i.y == y) i.text = text;
     }
     void clear() { items.clear(); visible = false; }
+    // The orders are over. A dozen pixels are too few to look for on later screens.
+    void dropLetters() {
+        items.erase(std::remove_if(items.begin(), items.end(), [](const Item& i) { return i.letter; }), items.end());
+    }
 
     // draw() puts the English into image.
     template<class Draw> bool add(uint8_t* image, Item item, Draw draw) {
@@ -163,10 +168,15 @@ public:
         bool any = false;
         for (size_t k = items.size(); k-- > 0;) {
             Item& i = items[k];
-            size_t ink = 0, left = 0;
+            size_t ink = 0, left = 0, around = 0, same = 0;
             if (i.image == image)
-                each(i, [&](size_t p, size_t n) { if (inked(i, n) && i.after[n] == i.ink) { ++ink; left += output[p] == i.ink; } });
-            const bool there = ink && left * 2 >= ink; // the pointer may hide a part
+                each(i, [&](size_t p, size_t n) {
+                    if (i.after[n] != i.ink) { ++around; same += output[p] == i.ink; }
+                    else if (inked(i, n)) { ++ink; left += output[p] == i.ink; }
+                });
+            // The pointer may hide a part. But where all is in that colour, it is a wall and not text.
+            const bool there = ink && left * 2 >= ink &&
+                               (!around || double(left) / ink - double(same) / around >= .25);
             if (touched(i)) i.shown = there; // the rest of the screen stays as it is
             if (!there) continue;
             any = true;

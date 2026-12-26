@@ -2,7 +2,7 @@
 
 **Wing Commander IV: The Price of Freedom** · 30 週年紀念版（GOG、Steam）· 開發中
 
-[三代正體中文化](https://github.com/pmanyeh/Wing-Commander-3-for-ZH)的續作。影片字幕、對話選項、空戰通訊、任務簡報、導航圖與各種選單都已譯成中文，正待實際遊玩校對。Windows 啟動器與安裝包已可在本機建置，尚未公開發行。
+[三代正體中文化](https://github.com/pmanyeh/Wing-Commander-3-for-ZH)的續作。影片字幕、對話選項、空戰通訊、任務簡報、導航圖與各種選單都已譯成中文，並已完整通關一次；其他劇情分支仍待校對。Windows 啟動器與安裝包已可在本機建置，尚未公開發行。
 
 - [P0 資源盤點](reports/phase-0.md)
 - [P1 開場字幕與對話選項](reports/phase-1.md)
