@@ -108,7 +108,7 @@ internal sealed class Cinema : Form
         StartPosition=FormStartPosition.CenterParent;
         MinimumSize=new Size(630,430);
         ClientSize=new Size(960,675);
-        BackColor=Color.FromArgb(12,24,36);
+        BackColor=Launcher.Ink;
         ForeColor=Color.White;
         Font=new Font("Microsoft JhengHei UI",16,GraphicsUnit.Pixel);
         var bar=new Panel {Dock=DockStyle.Bottom,Height=42};

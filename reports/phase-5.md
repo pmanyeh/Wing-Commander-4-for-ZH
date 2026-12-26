@@ -1,6 +1,6 @@
 # 《銀河飛將 IV》P5｜Windows 啟動器與安裝包
 
-第一個測試版 `0.9.0-beta9` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
+第一個測試版 `0.9.0-beta11` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器，配色改用和圖示相同的酒紅與金色，方便和三代的藍綠色區分。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
 
 ```powershell
 python tools/build_launcher.py --package                       # 產生 build/p5/WC4-ZH-<版本>-Windows.zip
@@ -49,6 +49,23 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 
 原版 GOG 與 Steam 的滑鼠滾輪都沒有作用：隨附的 `wc4w_en_ingame.ini` 把加減速（動作 18、19）寫在 `[MOUSE]`，增強補丁 0.11.3 讀的卻是 `[MOUSE_SPACE]`。啟動器會在開始遊戲前補上正確的區段；玩家已用 Alt+J 或「飛行設定」改過時不覆寫。實測每格約 34 KPS。
 
+## 隨附文件
+
+比照三代，安裝包附四份給玩家看的文件：
+
+| 檔案 | 來源 |
+|---|---|
+| `README.txt` | [windows-readme.txt](windows-readme.txt) |
+| `新增功能.txt` | [windows-features.txt](windows-features.txt) |
+| `01_使用說明與新增功能.pdf`、`02_操作速查卡.pdf` | [build_docs.py](../tools/build_docs.py)，打包時自動重畫，版本號取自啟動器 |
+
+鍵盤依遊戲內的按鍵說明與官方參考卡。手把與搖桿依遊戲內建的配置檔，用 [controllers.py](../tools/controllers.py) 列出。官方的手把與搖桿 PDF 有幾處與配置檔不同，以配置檔為準：
+
+- Xbox 手把沒有設定 LB + LT（特殊武器），導航圖裡的 A 也不會切換目標。離開遊戲的取消鍵是 X，不是 B。
+- T.Flight Stick X 與 Hotas X 的切換目標、鎖定目標與其他搖桿相反。
+
+手把與搖桿都沒有實機測試。
+
 ## 密技
 
 四代的開關是 `-chicken`。三代的 `-mitchell` 在四代只會回一句「Mitchell don't work here no more.」。
@@ -81,7 +98,7 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 尚未驗證：
 
 - 只在這台 Windows 11 測試過，未試 Windows 10 與其他電腦
-- 真正的原版存檔（本機兩份原版都沒有存檔，只用測試存檔檢查匯入與複製）
+- GOG 版的真實存檔匯入（Steam 版已用 31 筆通關存檔驗證，GOG 只用測試存檔）
 - 以實體滑鼠長時間空戰的手感、切換中文輸入法後的按鍵
 - 全螢幕啟動、手把與飛行搖桿
 - 這次通關沒有走到的劇情分支

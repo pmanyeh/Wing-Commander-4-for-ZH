@@ -36,7 +36,7 @@ internal sealed partial class Launcher
     void SavePage(Panel page)
     {
         var saves = Installation.SaveFiles(game);
-        Caption(page, "中文副本共有 " + saves.Length + " 筆存檔", 0, 66, 340, 30, 18, Aqua);
+        Caption(page, "中文副本共有 " + saves.Length + " 筆存檔", 0, 66, 340, 30, 18, Gold);
         Command(page, "平台存檔同步", 380, 64, 180, 38, () => Open(navSaves, StorePage), true);
         var list = Rows(page, new ListBox(), "存檔", 112, 150, 30);
         foreach (var save in saves) list.Items.Add(Describe(save));
@@ -51,7 +51,7 @@ internal sealed partial class Launcher
             Directory.CreateDirectory(Installation.BackupFolder(game));
             Process.Start("explorer.exe", "\"" + Installation.BackupFolder(game) + "\"");
         }, null));
-        Caption(page, "還原與匯入", 0, 360, 560, 30, 18, Aqua);
+        Caption(page, "還原與匯入", 0, 360, 560, 30, 18, Gold);
         Caption(page, "會取代目前全部手動存檔，目前的存檔會先自動備份。設定和原版存檔不變。", 0, 390, 560, 28, 15, Muted);
         Command(page, "還原本機備份", 0, 426, 215, 42, () => RestoreSaves(true));
         Command(page, "匯入存檔 ZIP", 227, 426, 215, 42, () => RestoreSaves(false));
@@ -79,7 +79,7 @@ internal sealed partial class Launcher
         string status;
         try { local = new SaveSet(game); status = local.Summary; }
         catch (Exception ex) { status = ex.Message; }
-        Caption(page, "中文副本　" + status, 0, 64, 410, 34, 17, Aqua);
+        Caption(page, "中文副本　" + status, 0, 64, 410, 34, 17, Gold);
         Command(page, "返回", 420, 64, 140, 38, () => Open(navSaves, SavePage));
         Caption(page, game, 0, 100, 560, 26, 14, Muted);
         int y = 140;
@@ -96,7 +96,7 @@ internal sealed partial class Launcher
         var line = new Panel { BackColor = Line };
         line.SetBounds(0, y, 560, 1);
         page.Controls.Add(line);
-        var title = Caption(page, name, 0, y + 8, 560, 30, 18, Aqua);
+        var title = Caption(page, name, 0, y + 8, 560, 30, 18, Gold);
         var path = Caption(page, "", 0, y + 40, 560, 26, 14, Muted);
         bool on = Store.Auto(game, name);
         var auto = Choice<CheckBox>(page, "離開遊戲後自動複製", 340, y + 80, 220);
@@ -111,7 +111,7 @@ internal sealed partial class Launcher
             path.Text = store.Target;
             bool paused = on && (local == null || !store.Agreed(local, remote));
             title.Text += "　" + remote.Summary + (paused ? "　自動複製暫停中" : local != null && local.Count > 0 && local.Content == remote.Content ? "　進度相同" : "");
-            if (paused) title.ForeColor = Amber;
+            if (paused) title.ForeColor = Coral;
             auto.Enabled = on || local != null;
             Command(page, "複製到 " + name, 0, y + 76, 156, 40, () => CopySaves(store, true)).Enabled = local != null && local.Count > 0;
             Command(page, "從 " + name + " 匯入", 168, y + 76, 156, 40, () => CopySaves(store, false)).Enabled = local != null && remote.Count > 0;
@@ -159,7 +159,7 @@ internal sealed partial class Launcher
     void Options(Panel page)
     {
         var state = new Settings(game);
-        Caption(page, "影片版本", 0, 68, 140, 32, 18, Aqua);
+        Caption(page, "影片版本", 0, 68, 140, 32, 18, Gold);
         var films = Picker(page, "影片版本", 148, 69, 410, new[] { "母帶升頻版（Upscaled，預設）", "原始母帶版（Source）" }, state.SourceMovies ? 1 : 0);
         var hint = Caption(page, "", 0, 108, 560, 52, 15, Muted);
         Action explain = delegate {
@@ -169,7 +169,7 @@ internal sealed partial class Launcher
         };
         films.SelectedIndexChanged += delegate { explain(); };
         explain();
-        Caption(page, "啟動、顯示與聲音", 0, 172, 560, 32, 18, Aqua);
+        Caption(page, "啟動、顯示與聲音", 0, 172, 560, 32, 18, Gold);
         Func<string, int, bool, CheckBox> toggle = (text, y, on) => { var box = Choice<CheckBox>(page, text, 2, y, 550); box.Checked = on; return box; };
         var full = toggle("啟動時使用全螢幕（遊戲中按 Alt＋Enter 切換）", 212, !state.Windowed);
         var ime = toggle("只在遊戲視窗停用輸入法，避免攔截按鍵", 250, state.DisableIme);
@@ -256,7 +256,7 @@ internal sealed partial class Launcher
 
     void Diagnostics(Panel page)
     {
-        Caption(page, "診斷報告", 0, 64, 560, 30, 18, Aqua);
+        Caption(page, "診斷報告", 0, 64, 560, 30, 18, Gold);
         Caption(page, "內容有版本、設定值和遊戲日誌末段，不含存檔，也不會上傳。\r\n分享前請再確認沒有個人資訊。", 0, 96, 560, 50, 15, Muted);
         var text = new TextBox { ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical, BackColor = Rail, ForeColor = Muted,
             BorderStyle = BorderStyle.FixedSingle, Text = Report(), AccessibleName = "診斷報告" };
@@ -274,7 +274,7 @@ internal sealed partial class Launcher
     void Updates(Panel page)
     {
         string patch = Path.Combine(root, "Patch");
-        Caption(page, "更新中文化檔案", 0, 64, 560, 30, 18, Aqua);
+        Caption(page, "更新中文化檔案", 0, 64, 560, 30, 18, Gold);
         Caption(page, "有新版時，請解壓縮到另一個資料夾，執行新的 WC4-ZH.exe，再到這裡更新。\r\n不會連線。更新前會保留舊檔，存檔和設定不變。", 0, 96, 560, 50, 15, Muted);
         var status = Caption(page, problem ?? (game == null ? "還沒有選擇中文副本。" : "目前副本\r\n" + game), 0, 156, 560, 72, 15, Color.White);
         Button apply = null;
@@ -301,7 +301,7 @@ internal sealed partial class Launcher
         apply.Enabled = false;
         // An older copy brought the player here, so have the update ready.
         if (problem != null) try { check(game); } catch (Exception ex) { status.Text = ex.Message; }
-        Caption(page, "關於《銀河飛將 IV》正體中文化", 0, 312, 560, 30, 18, Aqua);
+        Caption(page, "關於《銀河飛將 IV》正體中文化", 0, 312, 560, 30, 18, Gold);
         Caption(page, "玩家社群中文化計畫  ·  Wing Commander IV: The Price of Freedom\r\n支援 GOG 與 Steam 的 30 週年版，不含遊戲本體。\r\n使用 mattwells77 的增強補丁與 jf open 粉圓。", 0, 344, 560, 76, 15, Muted);
         Command(page, "字型授權", 0, 444, 168, 42, () => Process.Start("explorer.exe", "\"" + Path.Combine(patch, @"zh-TW\fonts") + "\""));
         Command(page, "增強補丁授權", 180, 444, 182, 42, () => Process.Start("notepad.exe", "\"" + Path.Combine(patch, @"License_Files\wc4enh-MIT.txt") + "\""));

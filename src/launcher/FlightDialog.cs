@@ -5,8 +5,8 @@ using System.Windows.Forms;
 // Same layout and wording as the WC3 launcher.
 internal sealed class FlightDialog : Form
 {
-    readonly Color accent = Color.FromArgb(111, 235, 215);
-    readonly Color muted = Color.FromArgb(178, 199, 212);
+    readonly Color accent = Launcher.Gold;
+    readonly Color muted = Launcher.Muted;
     readonly Panel preview = new Panel();
     readonly TrackBar opacity, mouseZone, stickZone, range, sensitivity;
     readonly CheckBox invert, wheel;
@@ -31,7 +31,7 @@ internal sealed class FlightDialog : Form
         slider.SetBounds(185, y + 5, 294, 28);
         slider.ValueChanged += delegate { number.Text = slider.Value + unit; };
         slider.EnabledChanged += delegate {
-            var dim = Color.FromArgb(114,137,153);
+            var dim = Launcher.Dim;
             label.ForeColor = slider.Enabled ? Color.White : dim;
             number.ForeColor = slider.Enabled ? accent : dim;
         };
@@ -51,7 +51,7 @@ internal sealed class FlightDialog : Form
     {
         var button = new Button { Text = title, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand,
             ForeColor = primary ? BackColor : Color.White,
-            BackColor = primary ? accent : Color.FromArgb(25,46,62) };
+            BackColor = primary ? accent : Launcher.Surface };
         button.FlatAppearance.BorderSize = 0;
         button.SetBounds(x, 529, 156, 44);
         Controls.Add(button);
@@ -64,7 +64,7 @@ internal sealed class FlightDialog : Form
         Text = "銀河飛將 IV  ｜  飛行設定";
         ClientSize = new Size(566, 600);
         Font = new Font("Microsoft JhengHei UI", 16, GraphicsUnit.Pixel);
-        BackColor = Color.FromArgb(12,24,36);
+        BackColor = Launcher.Ink;
         ForeColor = Color.White;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = false;

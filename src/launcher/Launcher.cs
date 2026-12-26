@@ -18,10 +18,11 @@ using Store = Installation.Store;
 
 internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta9";
+    internal const string Version = "0.9.0-beta11";
     internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
-    static readonly Color Ink = Color.FromArgb(12, 24, 36), Rail = Color.FromArgb(17, 34, 49), Surface = Color.FromArgb(25, 46, 62);
-    static readonly Color Aqua = Color.FromArgb(111, 235, 215), Muted = Color.FromArgb(178, 199, 212), Amber = Color.FromArgb(255, 200, 110), Line = Color.FromArgb(54, 86, 102);
+    // Wine red and gold, as in the icon. The WC3 launcher is blue and aqua.
+    internal static readonly Color Ink = Color.FromArgb(32, 12, 17), Rail = Color.FromArgb(48, 18, 24), Surface = Color.FromArgb(72, 30, 36);
+    internal static readonly Color Gold = Color.FromArgb(255, 202, 92), Muted = Color.FromArgb(222, 196, 188), Coral = Color.FromArgb(255, 150, 120), Line = Color.FromArgb(118, 62, 54), Dim = Color.FromArgb(158, 122, 118);
 
     readonly string root = AppDomain.CurrentDomain.BaseDirectory;
     readonly string roaming = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "wc4w_en");
@@ -51,15 +52,15 @@ internal sealed partial class Launcher : Form
     Button Command(Control parent, string text, int x, int y, int w, int h, Action action, bool accent = false)
     {
         var button = new Button { Text = text, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand, UseMnemonic = false,
-            BackColor = accent ? Aqua : Surface, ForeColor = accent ? Ink : Color.White,
+            BackColor = accent ? Gold : Surface, ForeColor = accent ? Ink : Color.White,
             Font = new Font(Font.FontFamily, accent ? 18 : 16, accent ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel) };
         button.FlatAppearance.BorderSize = 0;
-        button.EnabledChanged += delegate { button.BackColor = !button.Enabled ? Rail : accent ? Aqua : Surface; };
+        button.EnabledChanged += delegate { button.BackColor = !button.Enabled ? Rail : accent ? Gold : Surface; };
         // Windows draws disabled text almost black on this background.
         button.Paint += (s, e) => {
             if (button.Enabled) return;
             e.Graphics.Clear(Rail);
-            TextRenderer.DrawText(e.Graphics, text, button.Font, button.ClientRectangle, Color.FromArgb(115, 143, 159),
+            TextRenderer.DrawText(e.Graphics, text, button.Font, button.ClientRectangle, Dim,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
         };
         button.SetBounds(x, y, w, h);
@@ -90,7 +91,7 @@ internal sealed partial class Launcher : Form
             if (e.Index < 0) return;
             bool on = box != recent && (e.State & DrawItemState.Selected) != 0;
             using (var fill = new SolidBrush(on ? Surface : Rail)) e.Graphics.FillRectangle(fill, e.Bounds);
-            if (on) using (var mark = new SolidBrush(Aqua)) e.Graphics.FillRectangle(mark, e.Bounds.X, e.Bounds.Y, 3, e.Bounds.Height);
+            if (on) using (var mark = new SolidBrush(Gold)) e.Graphics.FillRectangle(mark, e.Bounds.X, e.Bounds.Y, 3, e.Bounds.Height);
             const TextFormatFlags flags = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.PathEllipsis;
             var area = Rectangle.Inflate(e.Bounds, -12, 0);
             var source = box.Items[e.Index] as GameSource;
@@ -100,7 +101,7 @@ internal sealed partial class Launcher : Form
                 return;
             }
             area.Height /= 2;
-            TextRenderer.DrawText(e.Graphics, source.Store, Font, area, on ? Aqua : Color.White, flags);
+            TextRenderer.DrawText(e.Graphics, source.Store, Font, area, on ? Gold : Color.White, flags);
             TextRenderer.DrawText(e.Graphics, source.Summary, Font, area, Muted, flags | TextFormatFlags.Right);
             area.Y += area.Height;
             TextRenderer.DrawText(e.Graphics, source.Folder, Font, area, Muted, flags);
@@ -128,7 +129,7 @@ internal sealed partial class Launcher : Form
         panel.Controls.Add(line);
         Button nav = null;
         nav = Nav(name, y, () => { if (build == null) Show(nav); else Try("無法開啟「" + name + "」", () => Open(nav, build), null); });
-        nav.Paint += (s, e) => { if (panel.Visible) using (var mark = new SolidBrush(Aqua)) e.Graphics.FillRectangle(mark, 0, 0, 3, nav.Height); };
+        nav.Paint += (s, e) => { if (panel.Visible) using (var mark = new SolidBrush(Gold)) e.Graphics.FillRectangle(mark, 0, 0, 3, nav.Height); };
         pages.Add(nav, panel);
         return nav;
     }
@@ -152,7 +153,7 @@ internal sealed partial class Launcher : Form
         foreach (var item in pages)
         {
             item.Value.Visible = item.Key == nav;
-            item.Key.ForeColor = item.Key == nav ? Aqua : Muted;
+            item.Key.ForeColor = item.Key == nav ? Gold : Muted;
             item.Key.BackColor = item.Key == nav ? Surface : Rail;
         }
         AcceptButton = nav == navPlay ? start : null;
@@ -173,7 +174,7 @@ internal sealed partial class Launcher : Form
         ClientSize = new Size(814, 548);
         DoubleBuffered = true;
         Paint += (s, e) => { using (var brush = new SolidBrush(Rail)) e.Graphics.FillRectangle(brush, 0, 0, 190, ClientSize.Height); };
-        Caption(this, "WING COMMANDER", 22, 12, 150, 20, 13, Aqua).BackColor = Rail;
+        Caption(this, "WING COMMANDER", 22, 12, 150, 20, 13, Gold).BackColor = Rail;
         Caption(this, "銀河飛將 IV", 20, 34, 166, 34, 25, Color.White).BackColor = Rail;
         Caption(this, "正體中文版 " + Version, 22, 70, 166, 22, 13, Muted).BackColor = Rail;
 
@@ -190,7 +191,7 @@ internal sealed partial class Launcher : Form
         navUpdates = Page("更新與關於", 434, out other, Updates);
         Nav("離開啟動器", 498, Close).ForeColor = Muted;
 
-        Caption(play, "中文副本已就緒", 380, 6, 180, 32, 15, Aqua).TextAlign = ContentAlignment.MiddleRight;
+        Caption(play, "中文副本已就緒", 380, 6, 180, 32, 15, Gold).TextAlign = ContentAlignment.MiddleRight;
         playSaves = Caption(play, "", 0, 66, 560, 28, 17, Muted);
         Rows(play, recent, "最近的存檔", 98, 90, 30).SelectionMode = SelectionMode.None;
         Caption(play, "有存檔時會先開啟「值勤名冊」。讀取進度後，按右下角的返回鍵繼續。", 0, 192, 560, 28, 15, Muted);
@@ -198,10 +199,10 @@ internal sealed partial class Launcher : Form
         var keys = Caption(play, "Ctrl + W  摧毀鎖定目標       Ctrl + Alt + W  摧毀附近的目標", 0, 270, 560, 26, 15, Muted);
         var risk = Caption(play, "Ctrl + W 也會摧毀友軍。摧毀任務要保護或奪取的目標，會導致任務失敗。", 0, 294, 560, 26, 14, Muted);
         cheatKeys.CheckedChanged += delegate {
-            keys.ForeColor = cheatKeys.Checked ? Aqua : Muted;
-            risk.ForeColor = cheatKeys.Checked ? Amber : Muted;
+            keys.ForeColor = cheatKeys.Checked ? Gold : Muted;
+            risk.ForeColor = cheatKeys.Checked ? Coral : Muted;
         };
-        installed = Caption(play, "", 0, 334, 560, 32, 16, Aqua);
+        installed = Caption(play, "", 0, 334, 560, 32, 16, Gold);
         start = Command(play, "開始遊戲", 0, 380, 560, 52, StartGame, true);
         copyPath = Caption(play, "", 0, 448, 560, 40, 14, Muted);
 
@@ -403,7 +404,7 @@ internal sealed partial class Launcher : Form
             StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(464, 130), Font = Font, BackColor = Ink })
         {
             Caption(dialog, title, 24, 14, 330, 36, 20, Color.White);
-            var percent = Caption(dialog, "0%", 354, 14, 86, 36, 20, Aqua);
+            var percent = Caption(dialog, "0%", 354, 14, 86, 36, 20, Gold);
             percent.TextAlign = ContentAlignment.MiddleRight;
             var bar = new ProgressBar { Style = ProgressBarStyle.Continuous };
             bar.SetBounds(24, 58, 416, 16);

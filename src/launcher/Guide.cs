@@ -8,7 +8,7 @@ internal sealed partial class Launcher
 {
     // From the game's reference card, checked against the key table of the enhancement patch.
     static readonly string[] Commands = {
-        "航行|A|自動駕駛","航行|N|導航圖","航行|J|跳躍（僅天龍）",
+        "航行|A|自動駕駛","航行|N|導航圖","航行|J|跳躍（支援的機型）",
         "航行|= / −|加速／減速","航行|滑鼠滾輪|加速／減速（可在「飛行設定」關閉）","航行|Backspace|油門歸零","航行|\\|油門全開",
         "航行|Tab|按住後燃，放開解除","航行|~|持續後燃，再按解除（不用 Shift）",
         "航行|Caps Lock|按住側滑，放開解除","航行|/|自動側滑，再按解除",
@@ -28,7 +28,7 @@ internal sealed partial class Launcher
         "導航圖|N / P|下一個／上一個導航點","導航圖|[ / ]|拉近／拉遠","導航圖|C|回到中央","導航圖|T|切換目標","導航圖|S / G / B|星空／格線／背景開關","導航圖|Esc|離開導航圖",
         "艦上|Tab / Shift + Tab|切換可互動的位置","艦上|Enter|執行目前的動作","艦上|Esc|略過影片","艦上|M|艦內地圖",
         "其他|Alt + O|飛行選項（操控、難度、聲音、字幕、無敵、關閉碰撞）","其他|Alt + J|搖桿與滑鼠設定","其他|Alt + P|暫停",
-        "其他|Alt + M|音樂開關","其他|Alt + Enter|切換全螢幕與視窗","其他|Alt + X|離開遊戲",
+        "其他|Alt + M|音樂開關","其他|Alt + S|音效開關","其他|Ctrl + J / M / K|改用搖桿／滑鼠／鍵盤","其他|Ctrl + ← / →|調整亮度","其他|Alt + Enter|切換全螢幕與視窗","其他|Alt + X|離開遊戲",
         "其他|Ctrl + W|摧毀目標（需啟用密技）","其他|Ctrl + Alt + W|摧毀附近的目標（需啟用密技）"
     };
 
@@ -78,7 +78,7 @@ internal sealed partial class Launcher
                         f[1].Split(new[] { " / ", " + " }, StringSplitOptions.None).Contains(label, StringComparer.OrdinalIgnoreCase)))
                         table.Items.Add(new ListViewItem(new[] { fields[1], fields[0] + "　" + fields[2] }));
                     table.EndUpdate();
-                }).ForeColor = Aqua;
+                }).ForeColor = Gold;
                 x += w + 5;
             }
             y += 41;
@@ -94,7 +94,7 @@ internal sealed partial class Launcher
     void Gallery(Panel page)
     {
         var movies = Installation.Library(game);
-        Caption(page, "劇情影片  /  " + movies.Count + " 段  ·  " + (Installation.SourceMovies(game) ? "原始母帶版" : "母帶升頻版"), 0, 64, 560, 30, 18, Aqua);
+        Caption(page, "劇情影片  /  " + movies.Count + " 段  ·  " + (Installation.SourceMovies(game) ? "原始母帶版" : "母帶升頻版"), 0, 64, 560, 30, 18, Gold);
         Caption(page, "依影片編號或中文台詞搜尋。清單包含還沒玩到的分支與結局，小心劇透。", 0, 96, 560, 28, 15, Muted);
         var search = new TextBox { AccessibleName = "搜尋影片編號或中文台詞" };
         search.SetBounds(0, 132, 557, 30);

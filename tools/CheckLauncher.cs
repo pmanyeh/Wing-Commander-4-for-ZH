@@ -246,7 +246,13 @@ internal static class CheckLauncher
             CheckSettings(light);
             CheckSource(light, game, patch);
 
-            // Saves
+            // Saves. The original may hold real ones, which the install has brought along.
+            var brought = Installation.SaveFiles(light);
+            var origin = Installation.OriginalSaves(game, roaming);
+            Is(brought.Length == origin.Length && brought.All(f => origin.Any(o => o.Name == f.Name && File.ReadAllBytes(o.FullName).SequenceEqual(File.ReadAllBytes(f.FullName)))), "匯入原版存檔");
+            Is(brought.All(f => Installation.Title(light, f).Trim().Length > 0), "匯入的存檔有名稱");
+            Console.WriteLine("匯入原版存檔 {0} 筆", brought.Length);
+            foreach (var save in brought) File.Delete(save.FullName);
             Fails(() => Installation.Backup(light), "沒有存檔可備份");
             File.WriteAllBytes(Path.Combine(light, "00000000.WSG"), Save(1));
             File.WriteAllBytes(Path.Combine(light, "00000001.WSG"), Save(6));

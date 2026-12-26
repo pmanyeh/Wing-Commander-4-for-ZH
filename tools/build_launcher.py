@@ -4,7 +4,7 @@ python tools/build_launcher.py                          compile only
 python tools/build_launcher.py --check <WC4_Enhanced>   also try installs from this original
 python tools/build_launcher.py --package                also write the ZIP for players
 
-Run build_patch.py and stage_game.py first. The package holds translation files
+Run build_patch.py and stage_game.py first. --package also draws the PDFs. The package holds translation files
 only, picked from a fixed list. The game copy is never walked for contents.
 """
 import argparse
@@ -17,6 +17,7 @@ import re
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import build_docs
 import stage_game
 
 ROOT = stage_game.ROOT
@@ -87,12 +88,15 @@ def compile_exe(target, sources, *options):
 
 def package(patch):
     version = re.search(r'Version = "([^"]+)"', (SRC / "Launcher.cs").read_text("utf8")).group(1)
-    readme = (ROOT / "reports/windows-readme.txt").read_text("utf8")
-    if version not in readme.splitlines()[0]:
-        raise SystemExit("windows-readme.txt 的版本號和啟動器不同")
-    # Old Notepad needs the BOM and CRLF.
-    files = {"WC4-ZH.exe": (OUT / "WC4-ZH.exe").read_bytes(),
-             "使用說明.txt": readme.replace("\n", "\r\n").encode("utf-8-sig")}
+    files = {"WC4-ZH.exe": (OUT / "WC4-ZH.exe").read_bytes()}
+    for name, source in (("README.txt", "windows-readme.txt"), ("新增功能.txt", "windows-features.txt")):
+        text = (ROOT / "reports" / source).read_text("utf8")
+        if version not in re.split(r"[\s（]+", text.splitlines()[0]):
+            raise SystemExit(f"{source} 的版本號和啟動器不同")
+        # Old Notepad needs the BOM and CRLF.
+        files[name] = text.replace("\n", "\r\n").encode("utf-8-sig")
+    for path in build_docs.build():
+        files[path.name] = path.read_bytes()
     files.update({f"Patch/{name}": source.read_bytes() for name, source in patch.items()})
     path = OUT / f"WC4-ZH-{version}-Windows.zip"
     with ZipFile(path, "w", ZIP_DEFLATED, compresslevel=9) as archive:
