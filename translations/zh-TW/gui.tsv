@@ -586,6 +586,10 @@
 儀表	Guns	機砲
 儀表	Damage Repair	損害修復
 儀表	Shields	護盾
+動力	E	引
+動力	W	武
+動力	S	盾
+動力	D	修
 座艙武器	BRSTLSR	爆發雷射砲
 座艙武器	CAMLSR	偵察相機
 座艙武器	FISSION	核分裂砲

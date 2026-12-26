@@ -128,6 +128,45 @@ class Archive:
         return blob
 
 
+def shapes(data):
+    """{number: VFX shape} of a cockpit's SHAP chunk."""
+    result, at = {}, 0
+    while at < len(data):
+        number, size = struct.unpack_from("<2I", data, at)
+        result[number] = data[at + 8:at + 8 + size]
+        at += 8 + size
+    return result
+
+
+def frames(shape):
+    """The pictures of a VFX shape, each as {(x, y): palette index}."""
+    return [_frame(shape, i) for i in range(struct.unpack_from("<I", shape, 4)[0])]
+
+
+def _frame(shape, index):
+    """0 ends a row, 1 skips, odd numbers copy and even ones repeat a pixel."""
+    offset, = struct.unpack_from("<I", shape, 8 + 8 * index)
+    left, top, right, bottom = struct.unpack_from("<4i", shape, offset + 8)
+    at, pixels = offset + 24, {}
+    if right < left or bottom < top:
+        return pixels
+    for y in range(top, bottom + 1):
+        x = left
+        while code := shape[at]:
+            at += 1
+            if code == 1:
+                x += shape[at]
+                at += 1
+                continue
+            count = code >> 1
+            row = shape[at:at + count] if code & 1 else shape[at:at + 1] * count
+            at += len(row) if code & 1 else 1
+            pixels.update(((x + i, y), value) for i, value in enumerate(row))
+            x += count
+        at += 1
+    return pixels
+
+
 def _chunk_at(data, at, end):
     """True when a tag with a fitting size starts here. Short tags are NUL-padded."""
     return (at + 8 <= end and re.fullmatch(rb"[ -~]{1,4}\0*", data[at:at + 4]) is not None

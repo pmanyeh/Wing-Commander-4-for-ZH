@@ -9,6 +9,7 @@
     "choice": {"size": 32, "outline": 2},
     "radio": {"size": 14, "outline": 0.85, "color": "FFFFFF"},
     "comm_menu": {"size": 11, "outline": 0.4, "color": "80FF99"},
+    "power": {"size": 9},
     "screen": {"min": 11, "max": 20, "outline": 0.4}
   },
   "radioPanel": {"color": "071321", "opacity": 0.55},

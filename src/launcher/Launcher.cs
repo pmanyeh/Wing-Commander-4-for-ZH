@@ -18,7 +18,7 @@ using Store = Installation.Store;
 
 internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta12";
+    internal const string Version = "0.9.0-beta13";
     internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
     // Wine red and gold, as in the icon. The WC3 launcher is blue and aqua.
     internal static readonly Color Ink = Color.FromArgb(32, 12, 17), Rail = Color.FromArgb(48, 18, 24), Surface = Color.FromArgb(72, 30, 36);

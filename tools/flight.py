@@ -4,13 +4,15 @@ python tools/flight.py "<WC4_Enhanced>"            check, and show progress
 python tools/flight.py "<WC4_Enhanced>" --left     list untranslated radio lines
 """
 import argparse
+from collections import Counter
 import csv
 import json
 from pathlib import Path
 import re
+import struct
 import sys
 
-from wc4res import Archive, chunks, cues
+from wc4res import Archive, chunks, cues, frames, shapes
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(1, str(ROOT / "references/pylib"))
@@ -175,6 +177,44 @@ def in_flight(game):
     return result
 
 
+def power(game):
+    """Where the letters E, W, S and D stand in the pictures of the power display.
+
+    {(width, height): (background, ink, [(x, y, width, height)])}. Frame 0 is the
+    panel. Each system then has two frames: selected, and locked with a box around
+    the letter. The letter stays in its place, so the inside of the box is ours.
+    """
+    result = {}
+    archive = Archive(game / "Missions.tre")
+    for entry in archive.entries[1:8]:  # the seven cockpits
+        parts = {(path, tag): body for path, tag, _, body in chunks(archive.read(entry))}
+        records = parts[("COCK", "SVGA", "HUD"), "INST"]
+        number = next(struct.unpack_from("<i", records, i + 38)[0] for i in range(0, len(records), 42)
+                      if records[i] == 10)
+        images = frames(shapes(parts[("COCK",), "SHAP"])[number])
+        panel, boxes = images[0], []
+        for system in range(4):
+            locked = images[2 * system + 2]
+            back = Counter(locked.values()).most_common(1)[0][0]
+            top = min(y for _, y in locked)
+            ink = Counter(v for (x, y), v in locked.items() if v != back and y < top + 13).most_common(1)[0][0]
+            box = [p for p, v in locked.items() if v == ink]
+            (left, right), (up, down) = ((min(a), max(a)) for a in zip(*box))
+            inside = [(x, y) for x in range(left + 1, right) for y in range(up + 1, down)]
+            edge = [(x, y) for x in range(left, right + 1) for y in range(up, down + 1) if (x, y) not in inside]
+            if (len(images) != 9 or right - left not in (9, 10) or down - up != 10
+                    or any(locked[p] != ink for p in edge) or any(panel[p] != back for p in edge)
+                    or not {p for p in inside if locked[p] != back}
+                    == {p for p in inside if panel[p] != back}
+                    == {p for p in inside if images[2 * system + 1].get(p, back) != back}):
+                raise SystemExit(f"座艙 {entry.index}：動力顯示幕的字母位置與預期不符")
+            boxes.append((left + 1, up + 1, right - left - 1, down - up - 1))
+        size = tuple(max(a) - min(a) + 1 for a in zip(*panel))
+        if result.setdefault(size, (back, ink, boxes)) != (back, ink, boxes):
+            raise SystemExit(f"座艙 {entry.index}：同尺寸的動力顯示幕有兩種圖")
+    return result
+
+
 def entries(game, config):
     radio, tips, menu, notice = originals(game)
     cmap = TTFont(config["font"]).getBestCmap()
@@ -221,6 +261,8 @@ def entries(game, config):
     code = (game / "wc4dvd.exe").read_bytes()
     program = {t.decode("cp850") for t in re.findall(rb"[ -~]{3,}", pattern.search(code)[1])} - foreign | {"Blair"}
     for row in table("gui.tsv"):
+        if row["類別"] == "動力":  # drawn into a picture; see power()
+            continue
         if row["類別"] in ("戰機", "飛彈", "計分") and row["原文"].encode() + b"\0" not in code:
             raise SystemExit(f"gui.tsv {row['原文']!r}：程式中沒有")
         program.discard(row["原文"])
@@ -257,12 +299,19 @@ def header(game, config, font_file):
     radio, menu, panel = config["roles"]["radio"], config["roles"]["comm_menu"], config["radioPanel"]
     rows = "".join(f"    {{wc::flight::Group::{group}, {quote(en)}, L{quote(zh)}}},\n"
                    for (group, en), zh in sorted(entries(game, config)[0].items()))
+    words = {row["原文"]: row["譯文"] for row in table("gui.tsv") if row["類別"] == "動力"}
+    cmap = TTFont(config["font"]).getBestCmap()
+    if list(words) != list("EWSD") or any(len(zh) != 1 or ord(zh) not in cmap for zh in words.values()):
+        raise SystemExit("gui.tsv：「動力」要有 E、W、S、D 四項，各譯成一個字")
+    art = "".join(f"    {{{w}, {h}, {back}, {ink}, {{{', '.join('{%d, %d, %d, %d}' % b for b in boxes)}}}}},\n"
+                  for (w, h), (back, ink, boxes) in sorted(power(game).items()))
     return f"""#pragma once
 #include "FlightText.h"
 constexpr wchar_t flightFont[] = L{quote(font_file)};
 constexpr wchar_t flightFamily[] = L{quote(config["family"])};
 // Sizes are in units of the game's 640x480 cockpit.
 constexpr float radioSize = {float(radio["size"])}f, radioOutline = {float(radio["outline"])}f;
+constexpr float powerSize = {float(config["roles"]["power"]["size"])}f; // fits the box around a locked system
 constexpr float menuSize = {float(menu["size"])}f, menuOutline = {float(menu["outline"])}f;
 // Settings screens follow the height of the game's own font, up to screenMax.
 constexpr float screenMax = {float(config["roles"]["screen"]["max"])}f, screenOutline = {float(config["roles"]["screen"]["outline"])}f;
@@ -270,6 +319,9 @@ constexpr float guiMin = {float(config["roles"]["screen"]["min"])}f; // Chinese 
 constexpr unsigned radioColor = 0x{radio["color"]}, menuFallback = 0x{menu["color"]};
 constexpr unsigned radioPanel = 0x{panel["color"]};
 constexpr float radioPanelOpacity = {float(panel["opacity"])}f;
+constexpr wchar_t powerWords[] = L{quote("".join(words.values()))};
+constexpr PowerArt powerArt[] = {{
+{art}}};
 constexpr wc::flight::Entry flightEntries[] = {{
 {rows}}};
 """
