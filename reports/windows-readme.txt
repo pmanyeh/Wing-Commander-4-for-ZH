@@ -1,4 +1,4 @@
-《銀河飛將 IV》正體中文版  0.9.0-beta13（測試版）
+《銀河飛將 IV》正體中文版  0.9.0-beta14（測試版）
 Wing Commander IV: The Price of Freedom  /  Windows 30 週年版
 
 這是玩家製作的正體中文化套件，不含遊戲本體。

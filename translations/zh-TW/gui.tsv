@@ -373,11 +373,11 @@
 飛彈	Mace	釘錘飛彈
 飛彈	Dumbfire	無導引飛彈
 飛彈	Torpedo	反物質魚雷
-飛彈	Javelin HS	標槍熱追飛彈
+飛彈	Javelin HS	熱追蹤飛彈
 飛彈	Leech	吸能飛彈
-飛彈	Spiculum IR	短矛影像飛彈
-飛彈	Pilum FF	投矛識敵飛彈
-飛彈	Pilum FoF	投矛識敵飛彈
+飛彈	Spiculum IR	影像辨識飛彈
+飛彈	Pilum FF	敵我識別飛彈
+飛彈	Pilum FoF	敵我識別飛彈
 飛彈	Mine	太空雷
 飛彈	Coneburst	錐形爆裂飛彈
 飛彈	Starburst	星爆飛彈
@@ -613,9 +613,9 @@
 座艙武器	CONE BURST MSL	錐形爆裂飛彈
 座艙武器	DUMB FIRE	無導引飛彈
 座艙武器	Flash Pack	閃焰彈
-座艙武器	HS MISSILE	熱追飛彈
-座艙武器	IFF MISSILE	識敵飛彈
-座艙武器	IMREC MISSILE	影像飛彈
+座艙武器	HS MISSILE	熱追蹤飛彈
+座艙武器	IFF MISSILE	敵我識別飛彈
+座艙武器	IMREC MISSILE	影像辨識飛彈
 座艙武器	LEECH MISSILE	吸能飛彈
 座艙武器	MACE	釘錘飛彈
 座艙武器	MINE	太空雷
