@@ -1,9 +1,11 @@
 using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 
 // Installs light and full copies from a real original into a temporary folder on
@@ -214,9 +216,179 @@ internal static class CheckLauncher
         foreach (string name in new[] { "00000009.WSG", "00000010.WSG" }) File.Delete(Path.Combine(copy, name));
     }
 
+    static string Digest(byte[] data)
+    {
+        using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(data)).Replace("-", "").ToLowerInvariant();
+    }
+
+    // What GitHub answers for a release that holds this ZIP.
+    static OnlineRelease Answer(byte[] zip, string tag = "v9.8.7", string more = "", string name = "WC4-ZH-9.8.7-Windows.zip")
+    {
+        string asset = "{\"name\":\"" + name + "\",\"size\":" + zip.Length + ",\"digest\":\"sha256:" + Digest(zip) + "\"}";
+        string text = "{\"tag_name\":\"" + tag + "\",\"draft\":false,\"prerelease\":" + (more == "preview" ? "true" : "false") +
+            ",\"assets\":[" + (more == "twice" ? asset + "," : "") + asset + "]}";
+        return OnlineRelease.Parse(new MemoryStream(Encoding.UTF8.GetBytes(text)));
+    }
+
+    static byte[] Kit(byte[] exe, params string[] names)
+    {
+        var data = new MemoryStream();
+        using (var zip = new ZipArchive(data, ZipArchiveMode.Create, true))
+            foreach (string name in names)
+                using (var output = zip.CreateEntry(name).Open()) output.Write(exe, 0, exe.Length);
+        return data.ToArray();
+    }
+
+    static void CheckOnline(string temp)
+    {
+        string[] order = { "0.9.0-beta9", "0.9.0-beta16", "0.9.0", "1.0.0-beta1", "1.0.0", "1.0.1", "1.1.0", "10.0.0" };
+        Is(order.Select(OnlineRelease.Number).SequenceEqual(order.Select(OnlineRelease.Number).OrderBy(v => v)) && order.Select(OnlineRelease.Number).Distinct().Count() == order.Length, "版本先後");
+        Is(new[] { null, "", "1.0", "v1.0.0", "1.0.0 ", "1.0.0\n", "1.0.0-rc1" }.All(v => OnlineRelease.Number(v) == null) && OnlineRelease.Number(Launcher.Version) != null, "看不懂的版本號");
+
+        string folder = Path.Combine(temp, "線上 更新"), file = Path.Combine(temp, "kit.exe");
+        Directory.CreateDirectory(folder);
+        var options = new CompilerParameters { GenerateExecutable = true, OutputAssembly = file };
+        var built = new Microsoft.CSharp.CSharpCodeProvider().CompileAssemblyFromSource(options,
+            "[assembly: System.Reflection.AssemblyInformationalVersion(\"9.8.7\")] class A { static void Main() { } }");
+        Is(!built.Errors.HasErrors, "測試用啟動器");
+        byte[] exe = File.ReadAllBytes(file);
+        string[] names = { "WC4-ZH.exe", "README.txt", "01_使用說明與新增功能.pdf", "Patch/dwrap.dll", "Patch/zh-TW/fonts/a.ttf" };
+        byte[] good = Kit(exe, names);
+        var release = Answer(good);
+        Is(release.Version == "9.8.7" && release.Newer && !Answer(good, "v0.0.1", "", "WC4-ZH-0.0.1-Windows.zip").Newer, "新版與舊版");
+        Fails(() => Answer(good, "v9.8.7", "preview"), "測試版發行");
+        Fails(() => Answer(good, "v9.8.7", "twice"), "重複的安裝包");
+        Fails(() => Answer(good, "v9.8.7-beta1"), "標籤格式不符");
+        Fails(() => Answer(good, "v9.8.7", "", "WC4-ZH-9.8.7-Mac-AppleSilicon.zip"), "沒有 Windows 安裝包");
+        Fails(() => Answer(new byte[0]), "空的安裝包");
+        Fails(() => OnlineRelease.Parse(new MemoryStream(Encoding.UTF8.GetBytes("<html>"))), "不是 JSON");
+
+        string made = release.Extract(new MemoryStream(good), folder);
+        Is(made == Path.Combine(folder, @"WC4-ZH-9.8.7-Windows\WC4-ZH.exe") && names.All(n => File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(made), n)).SequenceEqual(exe)), "解壓縮新版");
+        Fails(() => release.Extract(new MemoryStream(good), folder), "覆蓋已有的新版資料夾");
+        Fails(() => release.Download(folder, n => { }), "下載到已有的新版資料夾");
+        Directory.Delete(Path.GetDirectoryName(made), true);
+        byte[] broken = (byte[])good.Clone();
+        broken[good.Length / 2] ^= 1;
+        Fails(() => release.Extract(new MemoryStream(broken), folder), "SHA-256 不符");
+        Fails(() => release.Extract(new MemoryStream(good, 0, good.Length - 1), folder), "下載不完整");
+        foreach (string bad in new[] { "../WC4-ZH.txt", "Patch/../../a.txt", "Patch\\..\\..\\a.txt", "C:/a.txt", "/a.txt", "Patch//a", "Patch/a.", "Patch/a:b", "other.exe", "sub/a.txt", "README.txt" })
+        {
+            byte[] zip = Kit(exe, names.Concat(new[] { bad }).ToArray());
+            Fails(() => Answer(zip).Extract(new MemoryStream(zip), folder), "安裝包裡的 " + bad);
+        }
+        foreach (string missing in new[] { "WC4-ZH.exe", "Patch/dwrap.dll" })
+        {
+            byte[] zip = Kit(exe, names.Where(n => n != missing).ToArray());
+            Fails(() => Answer(zip).Extract(new MemoryStream(zip), folder), "安裝包缺少 " + missing);
+        }
+        Fails(() => Answer(good, "v9.8.6", "", "WC4-ZH-9.8.6-Windows.zip").Extract(new MemoryStream(good), folder), "啟動器版本和發行不同");
+        Is(!Directory.EnumerateFileSystemEntries(folder).Any() && !File.Exists(Path.Combine(temp, "a.txt")), "拒絕後沒有殘留檔案");
+    }
+
+    static Dictionary<string, string> Contents(string copy)
+    {
+        string backups = Installation.BackupFolder(copy);
+        return new DirectoryInfo(copy).EnumerateFiles("*", SearchOption.AllDirectories)
+            .Where(f => !f.FullName.StartsWith(backups) && f.Extension != ".mp4" && f.Extension.ToLowerInvariant() != ".tre")
+            .ToDictionary(f => f.FullName, f => Digest(File.ReadAllBytes(f.FullName)));
+    }
+
+    static bool Same(Dictionary<string, string> a, Dictionary<string, string> b) { return a.Count == b.Count && a.All(p => b.ContainsKey(p.Key) && b[p.Key] == p.Value); }
+
+    // A copy from before this feature: no version file, an old program, old and missing subtitles.
+    static void CheckHistory(string copy, string patch)
+    {
+        string stamp = Path.Combine(copy, "WC4-ZH.version"), dll = Path.Combine(copy, "dwrap.dll");
+        string srt = Path.Combine(copy, @"vob\subtitles\sc_0010a.en.srt"), gone = Path.Combine(copy, @"Master_FMVs_Source\subtitles\sc_1200d.en.srt");
+        string font = Directory.GetFiles(Path.Combine(copy, @"zh-TW\fonts"), "*.ttf").Single();
+        Is(Installation.CopyVersion(copy) == Launcher.Version, "副本記下版本");
+        var current = Contents(copy);
+        Func<bool> complete = () => Same(Contents(copy), current.ToDictionary(p => p.Key, p => p.Key == stamp ? Digest(File.ReadAllBytes(stamp)) : p.Value));  // the version file also names the backup
+        File.Delete(stamp);
+        Is(Installation.CopyVersion(copy) == null && Installation.LastUpdate(copy) == null, "沒有版本紀錄");
+        Fails(() => Installation.UndoUpdate(copy), "沒有可以還原的更新");
+        Is(Installation.Update(copy, patch) == 0 && complete(), "檔案相同時只補上版本");
+        File.Delete(stamp);
+        File.WriteAllText(dll, "old build");
+        File.WriteAllText(srt, "old");
+        File.Delete(gone);
+        File.Delete(font);
+        var old = Contents(copy);
+
+        using (File.Open(srt, FileMode.Open, FileAccess.Read, FileShare.Read)) Fails(() => Installation.Update(copy, patch), "更新時檔案使用中");
+        Is(Same(Contents(copy), old), "更新失敗時還原");
+        Is(Installation.Update(copy, patch) == 4 && complete(), "更新並補回缺檔");
+        Installation.CheckInstalled(copy);
+        string backup = Installation.LastUpdate(copy), list = Path.Combine(backup, "restore.tsv");
+        var updated = Contents(copy);
+        Action<string> refuse = what => { var now = Contents(copy); Fails(() => Installation.UndoUpdate(copy), what); Is(Same(Contents(copy), now), what + "，檔案不變"); };
+        byte[] record = File.ReadAllBytes(list), kept = File.ReadAllBytes(Path.Combine(backup, "dwrap.dll")), fresh = File.ReadAllBytes(dll);
+        File.AppendAllText(list, "wc4dvd.exe\t-\t-\r\n");
+        refuse("還原清單被更動");
+        File.WriteAllBytes(list, record);
+        File.WriteAllText(Path.Combine(backup, "dwrap.dll"), "changed");
+        refuse("備份被更動");
+        File.WriteAllBytes(Path.Combine(backup, "dwrap.dll"), kept);
+        File.WriteAllText(dll, "changed");
+        refuse("更新後又有變動");
+        File.WriteAllBytes(dll, fresh);
+        using (File.Open(srt, FileMode.Open, FileAccess.Read, FileShare.Read)) refuse("還原時檔案使用中");
+        Is(Same(Contents(copy), updated), "拒絕還原後維持新版");
+        Installation.UndoUpdate(copy);
+        Is(Same(Contents(copy), old) && !File.Exists(font) && !File.Exists(gone) && Installation.LastUpdate(copy) == null, "還原到更新前");
+        Is(!Directory.GetDirectories(Installation.BackupFolder(copy), "*.undo*").Any() && !Directory.GetDirectories(Installation.BackupFolder(copy), "*.new").Any(), "沒有殘留暫存");
+
+        // Even without the program and the fonts, the version file still marks it as our copy.
+        Installation.Update(copy, patch);
+        File.Delete(dll);
+        Directory.Delete(Path.GetDirectoryName(font), true);
+        Fails(() => Installation.CheckInstalled(copy), "中文化檔案缺少");
+        Is(Installation.Update(copy, patch) > 2, "補回程式和字型");
+        Installation.CheckInstalled(copy);
+        // Undo goes back one update at a time.
+        Installation.UndoUpdate(copy);
+        Is(!File.Exists(dll) && Installation.LastUpdate(copy) != null, "還原後回到上一次更新的紀錄");
+        Installation.Update(copy, patch);
+
+        string[] lines = File.ReadAllLines(stamp);
+        File.WriteAllLines(stamp, new[] { "99.0.0", lines[1], lines[2] });
+        Fails(() => Installation.CheckInstalled(copy), "用舊啟動器開新副本");
+        Fails(() => Installation.Update(copy, patch), "把新副本降版");
+        Fails(() => Installation.UndoUpdate(copy), "用舊啟動器還原新副本");
+        File.WriteAllText(stamp, "???");
+        Fails(() => Installation.Update(copy, patch), "版本紀錄損毀");
+        File.WriteAllLines(stamp, new[] { "0.9.0-beta1", lines[1], lines[2] });
+        Is(Installation.Update(copy, patch) == 0 && File.ReadAllLines(stamp).SequenceEqual(lines), "只更新版本，保留還原紀錄");
+        Is(complete(), "存檔、設定和遊戲檔案不變");
+    }
+
+    // Real requests. Until WC4 has a release, the WC3 one goes through everything up to the final look inside the ZIP.
+    static int Online()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "WC4-ZH-online-" + Process.GetCurrentProcess().Id);
+        Directory.CreateDirectory(folder);
+        try
+        {
+            try { Console.WriteLine("四代：最新正式版 " + OnlineRelease.Check().Version); }
+            catch (IOException ex) { Console.WriteLine("四代：" + ex.Message); }
+            OnlineRelease.Repo = "pmanyeh/Wing-Commander-3-for-ZH";
+            OnlineRelease.Kit = "WC3-ZH";
+            var release = OnlineRelease.Check();
+            int last = 0;
+            try { release.Download(folder, n => last = n); throw new Exception("應該要拒絕三代的安裝包"); }
+            catch (InvalidDataException ex) { Is(ex.Message.Contains("版本或內容不符") && last == 90, "下載三代安裝包：" + ex.Message); }
+            Is(!Directory.EnumerateFileSystemEntries(folder).Any(), "沒有殘留檔案");
+            Console.WriteLine("三代 " + release.Version + "：下載、SHA-256 與解壓縮正常，並認出不是四代的安裝包");
+            return 0;
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+
     static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
+        if (args[0] == "online") return Online();
         string game = args[0], patch = args[1];
         // A Chinese name with spaces is what players will have.
         Installation.GameProcess = "WC4-ZH 測試";
@@ -226,6 +398,7 @@ internal static class CheckLauncher
         Directory.CreateDirectory(temp);
         try
         {
+            CheckOnline(temp);
             string roaming = Path.Combine(temp, "roaming");
             Directory.CreateDirectory(roaming);
             var clock = Stopwatch.StartNew();
@@ -291,6 +464,8 @@ internal static class CheckLauncher
             Is(Installation.Update(light, patch) == 1, "更新程式");
             Installation.CheckInstalled(light);
 
+            CheckHistory(light, patch);
+
             CheckStores(light, temp, game);
 
             // GOG style: mode 2 keeps saves and options in AppData.
@@ -310,6 +485,11 @@ internal static class CheckLauncher
             Is(!File.Exists(Path.Combine(full, ".wc4-zh-shared-v1")) && Directory.GetFiles(Path.Combine(full, Installation.SourceFolder), "*.mp4").Length == 278, "複製原始母帶");
             Console.WriteLine("完整安裝加原始母帶 {0:0} 秒，{1}", clock.Elapsed.TotalSeconds, Installation.Size(full));
             Is(Snapshot(game) == before, "原版的檔案、時間與屬性都沒有變");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message + "\n" + ex.StackTrace);
+            return 1;
         }
         finally
         {

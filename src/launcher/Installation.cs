@@ -83,16 +83,18 @@ internal static partial class Installation
     internal static void CheckCopy(string game)
     {
         Verify(game, Exe, Original[Exe]);
-        if (ReadMode(game) != 0 || !Directory.Exists(Path.Combine(game, @"zh-TW\fonts")) || Same(game, Dll, Original[Dll]))
+        bool ours = Directory.Exists(Path.Combine(game, @"zh-TW\fonts")) || File.Exists(Path.Combine(game, VersionFile));
+        if (ReadMode(game) != 0 || !ours || Same(game, Dll, Original[Dll]))
             throw new InvalidDataException("這不是獨立的中文副本：" + game);
     }
 
     internal static void CheckInstalled(string game)
     {
         CheckCopy(game);
+        CheckNotNewer(game);
         foreach (var item in Patch)
             if (!item.Key.EndsWith(".srt") && !Same(game, item.Key, item.Value))
-                throw new InvalidDataException("中文化檔案與這個啟動器的版本不同，請到「更新與關於」更新。");
+                throw new InvalidDataException("中文化檔案有缺少，或與這個啟動器的版本不同。請到「更新與關於」更新。");
         CheckShared(game);
     }
 
@@ -299,6 +301,7 @@ internal static partial class Installation
             }
             if (light) File.WriteAllLines(Path.Combine(work, SharedIndex), links);
             Preferences(game, profile, work, importSaves);
+            WriteStamp(work, "", "");
             CheckInstalled(work);
             Directory.Move(work, destination);
         }
@@ -309,51 +312,5 @@ internal static partial class Installation
             throw;
         }
         progress(100);
-    }
-
-    // Files to bring up to date, with their name in the patch. The subtitles are also next to the source movies.
-    internal static Dictionary<string, string> Changes(string game, string patch)
-    {
-        CheckCopy(game);
-        foreach (var item in Patch) Verify(patch, item.Key, item.Value);
-        var names = Patch.Keys.ToDictionary(n => n);
-        if (Directory.Exists(Path.Combine(game, SourceFolder)))
-            foreach (string name in Patch.Keys.Where(n => n.StartsWith(UpscaledFolder + "/")))
-                names.Add(SourceFolder + name.Substring(UpscaledFolder.Length), name);
-        return names.Where(item => !Same(game, item.Key, Patch[item.Value])).ToDictionary(item => item.Key, item => item.Value);
-    }
-
-    internal static int Update(string game, string patch)
-    {
-        Idle();
-        var changes = Changes(game, patch);
-        string old = Path.Combine(game, Backups, "Patch-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
-        var moved = new List<string>();
-        try
-        {
-            foreach (string name in changes.Keys)
-            {
-                string target = Path.Combine(game, name), keep = Path.Combine(old, name);
-                if (File.Exists(target))
-                {
-                    Directory.CreateDirectory(Path.GetDirectoryName(keep));
-                    File.Move(target, keep);
-                }
-                moved.Add(name);
-                Copy(Path.Combine(patch, changes[name]), target);
-                Verify(game, name, Patch[changes[name]]);
-            }
-        }
-        catch
-        {
-            foreach (string name in moved)
-            {
-                string target = Path.Combine(game, name), keep = Path.Combine(old, name);
-                if (File.Exists(target)) File.Delete(target);
-                if (File.Exists(keep)) File.Move(keep, target);
-            }
-            throw;
-        }
-        return changes.Count;
     }
 }

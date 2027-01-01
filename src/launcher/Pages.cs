@@ -274,36 +274,88 @@ internal sealed partial class Launcher
     void Updates(Panel page)
     {
         string patch = Path.Combine(root, "Patch");
-        Caption(page, "更新中文化檔案", 0, 64, 560, 30, 18, Gold);
-        Caption(page, "有新版時，請解壓縮到另一個資料夾，執行新的 WC4-ZH.exe，再到這裡更新。\r\n不會連線。更新前會保留舊檔，存檔和設定不變。", 0, 96, 560, 50, 15, Muted);
-        var status = Caption(page, problem ?? (game == null ? "還沒有選擇中文副本。" : "目前副本\r\n" + game), 0, 156, 560, 72, 15, Color.White);
-        Button apply = null;
-        string checkedGame = null;
-        Action<string> check = target => {
-            int count = Installation.Changes(target, patch).Count;
-            checkedGame = target;
-            status.Text = target + "\r\n" + (count == 0 ? "已經是這個版本（" + Version + "）。" : "有 " + count + " 個中文化檔案需要更新到 " + Version + "。");
-            apply.Text = count > 0 ? "更新並使用" : "使用這個副本";
-            apply.Enabled = count > 0 || target != game || problem != null;
-        };
-        Command(page, "檢查目前副本", 0, 240, 177, 44, () => Try("無法檢查", () => check(game), null)).Enabled = game != null;
-        Command(page, "選擇其他副本", 189, 240, 165, 44, () => {
-            string path = Pick("選擇已建立的中文副本（WC4_Enhanced）");
-            if (path != null) Try("無法使用這個副本", () => check(Path.GetFullPath(path).TrimEnd('\\')), null);
+        Caption(page, "線上更新", 0, 62, 560, 28, 18, Gold);
+        var online = Caption(page, "按「檢查更新」才會連線到 GitHub。新版會放在另一個資料夾，\r\n目前的啟動器不會變動。", 0, 90, 560, 46, 15, Muted);
+        OnlineRelease latest = null;
+        Button download = null;
+        Command(page, "檢查更新", 0, 142, 177, 42, async () => {
+            if (busy) return;
+            busy = true;
+            download.Enabled = false;
+            online.Text = "正在查詢 GitHub…";
+            try
+            {
+                latest = await Task.Run(() => OnlineRelease.Check());
+                download.Enabled = latest.Newer;
+                online.Text = "最新正式版 " + latest.Version + "，目前使用 " + Version + "。\r\n" + (latest.Newer ? "按「下載新版」選擇存放位置。" : "不需要更新。");
+            }
+            catch (Exception ex) { online.Text = ex.Message; }
+            finally { busy = false; }
         });
-        apply = Command(page, "更新並使用", 366, 240, 194, 44, () => Try("無法更新", () => {
-            int count = Installation.Changes(checkedGame, patch).Count;
-            if (count > 0 && !Confirm("把這個副本更新到 " + Version + "？\r\n" + checkedGame + "\r\n\r\n請先確認這是比較新的啟動器，以免換回舊版。")) return;
-            if (count > 0) Installation.Update(checkedGame, patch);
-            Use(checkedGame);
-            if (count > 0) Info("已更新 " + count + " 個檔案，存檔和設定沒有變動。", "更新完成");
+        download = Command(page, "下載新版", 189, 142, 165, 42, () => Try("無法下載新版", () => {
+            string parent, exe = null;
+            using (var dialog = new FolderBrowserDialog { Description = "選擇新版的存放位置，會在其中建立 " + latest.Version + " 的資料夾。" })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                parent = dialog.SelectedPath;
+            }
+            Progress("正在下載 " + latest.Version, report => exe = latest.Download(parent, report), "下載後會核對 SHA-256，再解壓縮。");
+            download.Enabled = false;
+            online.Text = "新版已經下載並通過驗證：\r\n" + exe;
+            if (!Confirm("新版已經下載並通過驗證。要關閉目前的啟動器，改開新版嗎？\r\n\r\n" + exe + "\r\n\r\n開啟後，新版會帶您更新中文副本。")) return;
+            if (game != null) Remember();
+            Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = Path.GetDirectoryName(exe), UseShellExecute = false });
+            Close();
         }, null), true);
-        apply.Enabled = false;
-        // An older copy brought the player here, so have the update ready.
-        if (problem != null) try { check(game); } catch (Exception ex) { status.Text = ex.Message; }
-        Caption(page, "關於《銀河飛將 IV》正體中文化", 0, 312, 560, 30, 18, Gold);
-        Caption(page, "玩家社群中文化計畫  ·  Wing Commander IV: The Price of Freedom\r\n支援 GOG 與 Steam 的 30 週年版，不含遊戲本體。\r\n使用 mattwells77 的增強補丁與 jf open 粉圓。", 0, 344, 560, 76, 15, Muted);
-        Command(page, "字型授權", 0, 444, 168, 42, () => Process.Start("explorer.exe", "\"" + Path.Combine(patch, @"zh-TW\fonts") + "\""));
-        Command(page, "增強補丁授權", 180, 444, 182, 42, () => Process.Start("notepad.exe", "\"" + Path.Combine(patch, @"License_Files\wc4enh-MIT.txt") + "\""));
+        download.Enabled = false;
+        Command(page, "發行頁 ↗", 366, 142, 194, 42, () => Try("無法開啟瀏覽器", () => Process.Start(OnlineRelease.Page), null));
+
+        Caption(page, "更新或修復中文副本", 0, 200, 560, 28, 18, Gold);
+        var status = Caption(page, problem ?? "還沒有選擇中文副本。", 0, 230, 560, 66, 15, Color.White);
+        Button apply = null, undo = null;
+        string target = game;
+        Action check = () => {
+            apply.Enabled = undo.Enabled = false;
+            if (target == null) return;
+            try
+            {
+                undo.Enabled = Installation.LastUpdate(target) != null;
+                string version = Installation.CopyVersion(target);
+                int count = Installation.Changes(target, patch).Count;
+                status.Text = target + "\r\n" + (version == null ? "沒有版本紀錄的副本" : "副本版本 " + version) +
+                    (count == 0 ? "，中文化檔案完整。" : "，有 " + count + " 個中文化檔案需要更新或補回。") +
+                    (count == 0 && problem != null ? "\r\n" + problem : "");
+                apply.Text = count > 0 ? "更新並使用" : "使用這個副本";
+                apply.Enabled = count > 0 || target != game || version != Version || problem != null;
+            }
+            catch (Exception ex) { status.Text = ex.Message; }
+        };
+        Command(page, "檢查目前副本", 0, 302, 177, 42, () => Try("無法檢查", () => { target = game; check(); }, null)).Enabled = game != null;
+        Command(page, "選擇其他副本", 189, 302, 165, 42, () => {
+            string path = Pick("選擇已建立的中文副本（WC4_Enhanced）");
+            if (path != null) { target = Path.GetFullPath(path).TrimEnd('\\'); check(); }
+        });
+        apply = Command(page, "更新並使用", 366, 302, 194, 42, () => Try("無法更新", () => {
+            int count = Installation.Changes(target, patch).Count;
+            if (count > 0 && !Confirm("把這個副本更新到 " + Version + "，並補回缺少的檔案？\r\n" + target + "\r\n\r\n存檔和設定不會變動，舊檔會保留。" +
+                (Installation.CopyVersion(target) == null ? "\r\n\r\n這個副本沒有版本紀錄，請先確認這是比較新的啟動器，以免換回舊版。" : ""))) return;
+            Installation.Update(target, patch);
+            Use(target);
+            if (count > 0) Info("已更新 " + count + " 個檔案，存檔和設定沒有變動。", "更新完成");
+        }, check), true);
+        Caption(page, "更新後有問題，可以換回更新前的檔案。", 0, 352, 354, 40, 15, Muted);
+        undo = Command(page, "還原上次更新", 366, 352, 194, 40, () => Try("無法還原", () => {
+            if (!Confirm("把中文化檔案換回上次更新前的狀態？\r\n" + target + "\r\n\r\n存檔和設定不會變動。完成後會關閉啟動器，請改用先前版本的 WC4-ZH.exe。")) return;
+            Installation.UndoUpdate(target);
+            string version = Installation.CopyVersion(target);
+            Info("已還原。請用" + (version == null ? "先前版本" : " " + version + " ") + "的 WC4-ZH.exe 開啟這個副本。", "還原完成");
+            Close();
+        }, null));
+        check();
+
+        Caption(page, "關於", 0, 404, 60, 28, 18, Gold);
+        Caption(page, "玩家社群製作，不含遊戲本體。使用 mattwells77 的增強補丁。", 60, 404, 500, 28, 15, Muted);
+        Command(page, "字型授權", 0, 444, 177, 42, () => Process.Start("explorer.exe", "\"" + Path.Combine(patch, @"zh-TW\fonts") + "\""));
+        Command(page, "增強補丁授權", 189, 444, 165, 42, () => Process.Start("notepad.exe", "\"" + Path.Combine(patch, @"License_Files\wc4enh-MIT.txt") + "\""));
     }
 }

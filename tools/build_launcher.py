@@ -2,6 +2,7 @@
 
 python tools/build_launcher.py                          compile only
 python tools/build_launcher.py --check <WC4_Enhanced>   also try installs from this original
+python tools/build_launcher.py --check-online           also query and download from GitHub
 python tools/build_launcher.py --package                also write the ZIP for players
 
 Run build_patch.py and stage_game.py first. --package also draws the PDFs. The package holds translation files
@@ -112,6 +113,7 @@ def package(patch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", type=Path, action="append", default=[])
+    parser.add_argument("--check-online", action="store_true")
     parser.add_argument("--package", action="store_true")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -119,7 +121,7 @@ def main():
     write_manifest(OUT / "files.tsv", patch)
     sources = sorted(SRC.glob("*.cs"))
     compile_exe(OUT / "WC4-ZH.exe", sources, "/target:winexe")
-    if args.check:
+    if args.check or args.check_online:
         # The same Patch folder players get.
         for name, source in patch.items():
             target = OUT / "Patch" / name
@@ -128,6 +130,8 @@ def main():
         compile_exe(OUT / "check_launcher.exe", sources + [ROOT / "tools/CheckLauncher.cs"], "/main:CheckLauncher")
         for game in args.check:
             subprocess.run([OUT / "check_launcher.exe", game.resolve(), OUT / "Patch"], check=True)
+        if args.check_online:
+            subprocess.run([OUT / "check_launcher.exe", "online"], check=True)
     if args.package:
         package(patch)
 

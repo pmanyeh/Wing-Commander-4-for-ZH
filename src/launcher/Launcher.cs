@@ -18,7 +18,7 @@ using Store = Installation.Store;
 
 internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta16";
+    internal const string Version = "0.9.0-beta17";
     internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
     // Wine red and gold, as in the icon. The WC3 launcher is blue and aqua.
     internal static readonly Color Ink = Color.FromArgb(32, 12, 17), Rail = Color.FromArgb(48, 18, 24), Surface = Color.FromArgb(72, 30, 36);
@@ -263,11 +263,17 @@ internal sealed partial class Launcher : Form
         }
     }
 
+    // Every version of the launcher reads this, so a new one finds the copy by itself.
+    void Remember()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(memory));
+        File.WriteAllText(memory, game);
+    }
+
     void Use(string path)
     {
         game = Path.GetFullPath(path).TrimEnd('\\');
-        Directory.CreateDirectory(Path.GetDirectoryName(memory));
-        File.WriteAllText(memory, game);
+        Remember();
         Fill();
         problem = null;
         Show(navPlay);

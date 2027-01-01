@@ -219,8 +219,8 @@ class Guide(Sheet):
                   "開啟後，遊戲正常結束而且有新進度時才會複製。")
         y += 104
         self.head(y, "更新中文版", "UPDATE")
-        self.text(36, y + 39, "關閉遊戲，把新版解壓縮到新資料夾，執行新的 WC4-ZH.exe，再到「更新與關於」更新。")
-        self.text(36, y + 59, "找不到原來的副本時，按「選擇其他副本」，選舊版的 WC4_Enhanced。存檔和設定不會變動。")
+        self.text(36, y + 39, "在「更新與關於」檢查並下載新版，或自行解壓縮到新資料夾，執行新的 WC4-ZH.exe 更新。")
+        self.text(36, y + 59, "同一頁也能補回缺少的中文化檔案，或還原上次更新。存檔和設定不會變動。")
         y += 82
         self.head(y, "遇到問題時", "TROUBLESHOOTING")
         self.rows(y + 34,

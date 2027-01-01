@@ -15,7 +15,7 @@ python tools/package_mac.py --helper build/mac/MacHelper.zip
 
 啟動器只接受同一次 Windows 建置的清單。重建 Windows 版後要重新 `--pin` 並重新編譯，否則打包會停止。
 
-[Actions](../.github/workflows/mac.yml) 只取出 `src/mac`，不含遊戲檔案。三代的 arm64 執行器排不到機器，因此改用 `macos-15-intel` 執行測試，再交叉編譯 arm64。私人 repo 的 macOS 執行時間以十倍計算，平常的推送不會觸發。先推送 `main` 再推送建置分支時，兩者沒有差異，Actions 不會自動啟動，要手動觸發。
+[Actions](../.github/workflows/mac.yml) 只取出 `src/mac`，不含遊戲檔案。三代的 arm64 執行器排不到機器，因此改用 `macos-15-intel` 執行測試，再交叉編譯 arm64。專案公開後，這類標準執行器不計分鐘數。先推送建置分支，再推送 `main`；順序相反時兩者沒有差異，Actions 不會自動啟動，要手動觸發。
 
 ## 沿用三代的調整
 

@@ -1,10 +1,11 @@
 # 《銀河飛將 IV》P5｜Windows 啟動器與安裝包
 
-第一個測試版 `0.9.0-beta16` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器，配色改用和圖示相同的酒紅與金色，方便和三代的藍綠色區分。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
+第一個測試版 `0.9.0-beta17` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器，配色改用和圖示相同的酒紅與金色，方便和三代的藍綠色區分。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
 
 ```powershell
 python tools/build_launcher.py --package                       # 產生 build/p5/WC4-ZH-<版本>-Windows.zip
 python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真正的原版試裝並測試每項功能
+python tools/build_launcher.py --check-online                  # 實際連線到 GitHub 查詢與下載
 ```
 
 建置前要先執行 `build_patch.py` 與 `stage_game.py`，內容不是最新版時會停止。
@@ -23,7 +24,7 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 | 影片鑑賞室 | 以編號或中文台詞搜尋、播放 245 段影片 |
 | 操作說明 | 可搜尋的快捷鍵表 |
 | 疑難排解 | 匯出診斷報告 |
-| 更新與關於 | 更新中文化檔案、授權 |
+| 更新與關於 | 從 GitHub 下載新版、更新或補回中文化檔案、還原上次更新、授權 |
 
 輕量安裝以 NTFS 硬連結共用 `.TRE` 與 `.mp4`，只新增約 40 MB，必須和原版在同一個磁碟。完整安裝複製 7.4 GB。原版的遊戲檔案只讀取，不寫入；只有玩家選擇「複製到 GOG／Steam」時才會寫入原版的存檔。
 
@@ -43,6 +44,17 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 中文化的 `dwrap.dll` 改成跳過缺少的片段，繼續播放下一段或進入對話選項，並在 `wc4w_en.log` 記下 `Movie file missing, skipped`。修改在 [build_patch.py](../tools/build_patch.py) 的 `patch_missing`。整個影片資料夾都找不到時仍視為錯誤。啟動器遇到缺檔會先列出檔名，由玩家決定是否繼續。
 
 逐一比對 `Gameflow.tre` 的劇情腳本與影片檔，只有 `sc_3380` 有引用卻沒有檔案，GOG、Steam 與舊版 DVD 的 VOB 都沒有。它由第 40 段腳本 6 號房間的一個點擊區觸發，尚未在遊戲中走到那裡確認。
+
+### 線上更新、修復與還原
+
+移植自三代（提交 98def2a）。下載在 [OnlineRelease.cs](../src/launcher/OnlineRelease.cs)，更新紀錄在 [PatchHistory.cs](../src/launcher/PatchHistory.cs)。
+
+- 按「檢查更新」才會查詢 GitHub 的最新正式版。只接受 GitHub 的 HTTPS 網址，不帶登入資訊。
+- 下載後核對大小與 SHA-256，檢查檔名與啟動器版本，再解壓縮到新資料夾。新版從 AppData 的紀錄找到目前的副本，不需要三代的交接檔。
+- 副本裡的 `WC4-ZH.version` 記下版本與上次更新的備份。舊啟動器不能更新、還原或開啟較新的副本。beta16 以前的副本沒有這個檔案，更新時會提醒玩家自行確認。
+- 更新會先備好全部檔案再替換，中途失敗會全部復原。缺少的中文化檔案也在這時補回。
+- 「還原上次更新」會先核對清單、備份與目前的檔案，任何一項有變動就停止。
+- Mac 版沒有線上更新。
 
 ### 設定位置
 
@@ -112,9 +124,11 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 - 控制器設定視窗：在遊戲中逐一開啟搖桿與滑鼠的 12 個分頁，文字與下拉選單都是中文，按「取消」不會改動設定。校正與另存配置兩個小視窗需要接上搖桿，只檢查過版面。
 - 專案作者完整通關一次，並確認回到交誼廳後不再殘留任務提示，艾克修斯的識別碼選單也正常。
 - 影片缺檔：在測試副本分別移除整場、開頭與結尾的片段，遊戲都能繼續到下一段或對話選項；完整的片段照常銜接。beta15 缺少整場影片時會結束遊戲。
+- 線上更新：四代還沒有正式版，所以借用三代 1.0.0 測試查詢、轉址、下載、SHA-256 與解壓縮。另用真正的 beta16 安裝包測過解壓縮，並由介面把 beta15 副本更新到新版、補回缺檔，再還原。
 
 尚未驗證：
 
+- 從四代的正式版下載，並由舊啟動器接手開啟新版（要等第一個正式版）
 - 只在這台 Windows 11 測試過，未試 Windows 10 與其他電腦
 - GOG 版的真實存檔匯入（Steam 版已用 31 筆通關存檔驗證，GOG 只用測試存檔）
 - 以實體滑鼠長時間空戰的手感、切換中文輸入法後的按鍵
@@ -123,4 +137,9 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 
 ## 正式發行前要完成
 
-- **啟動器線上更新與修復**：移植三代的 `OnlineRelease.cs`、`PatchHistory.cs` 與 `tools/CheckUpdates.cs`（三代 `integration/macos-wine-pr1` 分支，提交 98def2a）。功能包括查詢與下載 GitHub 正式版並驗證 SHA-256、補回缺少的中文化檔案，以及還原上次更新。三代的程式不帶登入資訊，只能讀取公開的 Release，所以要等四代公開發行才能啟用與測試。
+線上更新只認得符合下列格式的發行，發布前要確認：
+
+- 標籤是 `v1.0.0` 這種三段數字，不能標成 Pre-release 或草稿。
+- Windows 安裝包的檔名是 `WC4-ZH-1.0.0-Windows.zip`，`Launcher.Version` 也是 `1.0.0`，`AssemblyVersion` 一併更新。
+- `tools/package_mac.py --pin` 目前只接受帶 `-beta` 的版本號，正式版之前要改。
+- 發布後執行 `build_launcher.py --check-online`，再用舊版啟動器實際下載一次。

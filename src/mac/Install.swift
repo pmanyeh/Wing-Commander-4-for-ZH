@@ -8,7 +8,7 @@ struct Problem: LocalizedError {
 }
 
 let fm = FileManager.default
-let version = "0.9.0-beta16"
+let version = "0.9.0-beta17"
 let folder = "WC4-ZH-" + version
 // Written by tools/package_mac.py --pin after each Windows build, before the arm64 build.
 let manifestHash = "fd45133231d6638271113c0991e34c963cb2d987de042fbbc632106b43082843"
