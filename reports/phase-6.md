@@ -7,14 +7,15 @@
 ```powershell
 python tools/build_launcher.py --package      # 先完成 Windows 版
 python tools/package_mac.py --pin             # 把版本與 files.tsv 的雜湊寫進 Mac 啟動器
-git push origin main:build/mac-<版本>          # 提交後推送到 build/mac-* 分支，觸發 Actions
+git push origin main:build/mac-<版本>          # 提交後推送到 build/mac-* 分支
+gh workflow run mac.yml --ref build/mac-<版本> # 如果 Actions 沒有自動啟動
 gh run download <編號> -n MacHelper-arm64 -D build/mac
 python tools/package_mac.py --helper build/mac/MacHelper.zip
 ```
 
 啟動器只接受同一次 Windows 建置的清單。重建 Windows 版後要重新 `--pin` 並重新編譯，否則打包會停止。
 
-[Actions](../.github/workflows/mac.yml) 只取出 `src/mac`，不含遊戲檔案。三代的 arm64 執行器排不到機器，因此改用 `macos-15-intel` 執行測試，再交叉編譯 arm64。私人 repo 的 macOS 執行時間以十倍計算，平常的推送不會觸發。
+[Actions](../.github/workflows/mac.yml) 只取出 `src/mac`，不含遊戲檔案。三代的 arm64 執行器排不到機器，因此改用 `macos-15-intel` 執行測試，再交叉編譯 arm64。私人 repo 的 macOS 執行時間以十倍計算，平常的推送不會觸發。先推送 `main` 再推送建置分支時，兩者沒有差異，Actions 不會自動啟動，要手動觸發。
 
 ## 沿用三代的調整
 
@@ -42,6 +43,6 @@ python tools/package_mac.py --helper build/mac/MacHelper.zip
 - `Xanlib.dll` 補上旗標後的雜湊和三代實機用過的 `XANLIB.DLL` 相同。
 - 在 Windows 用補上四個旗標的副本執行，確認 DEP 已開啟。片頭影片、對話選項、第一個任務的飛行畫面、通訊影片與中文字幕都正常，沒有當機。
 - 逐一核對主程式、`dwrap.dll`、libVLC 等檔案的匯入函式，這版 Wine 引擎都有提供。這只代表載得起來，不代表行為相同。
-- [Actions 建置](https://github.com/pmanyeh/Wing-Commander-4-for-ZH/actions/runs/53132883211)（beta15）以替代檔案執行 [Test.swift](../src/mac/Test.swift) 與 [test_wine.sh](../src/mac/test_wine.sh)：建立副本、失敗還原、設定、原始母帶、清單竄改、重新安裝與啟動參數。
+- [Actions 建置](https://github.com/pmanyeh/Wing-Commander-4-for-ZH/actions/runs/53140015835)（beta16）以替代檔案執行 [Test.swift](../src/mac/Test.swift) 與 [test_wine.sh](../src/mac/test_wine.sh)：建立副本、失敗還原、設定、原始母帶、清單竄改、重新安裝與啟動參數。
 
 尚未驗證：實際安裝與啟動、影片流暢度、字幕字型、聲音、手把、全螢幕切換、存讀檔，以及 CrossOver 的全部流程。Wine 引擎的下載與解壓步驟沿用三代，四代的流程沒有重跑。CrossOver 版沒有套用 NX 旗標與字型登記，做法和三代相同。
