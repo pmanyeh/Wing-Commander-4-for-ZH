@@ -1,3 +1,4 @@
 *.pdf binary
 *.ico binary
+src/mac/** text eol=lf
 *.icns binary

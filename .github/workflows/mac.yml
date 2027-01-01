@@ -1,0 +1,43 @@
+name: WC4-ZH Mac launcher (Apple silicon)
+on:
+  push:
+    branches: ['build/mac-*']
+    paths: ['src/mac/**', '.github/workflows/mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    # As in the WC3 project: no arm64 runner could be had, so test on Intel and cross-compile.
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: src/mac
+      - name: Test on the Intel host and cross-compile the Apple silicon launcher
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          app=WC4-ZH.app
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          plutil -lint src/mac/Info.plist
+          cp src/mac/Info.plist "$app/Contents/"
+          cp src/mac/WC4-ZH.icns "$app/Contents/Resources/"
+          xcrun swiftc -swift-version 5 -target x86_64-apple-macosx13.0 src/mac/Install.swift src/mac/Test.swift -o check
+          ./check
+          bash src/mac/test_wine.sh
+          xcrun swiftc -swift-version 5 -target arm64-apple-macosx13.0 -O src/mac/Install.swift src/mac/main.swift -o "$app/Contents/MacOS/WC4-ZH"
+          test "$(lipo -archs "$app/Contents/MacOS/WC4-ZH")" = arm64
+          codesign --force --sign - "$app"
+          codesign --verify --strict --verbose=2 "$app"
+          zip -qr MacHelper.zip "$app"
+          unzip -q MacHelper.zip -d verify
+          codesign --verify --strict "verify/$app"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: MacHelper-arm64
+          path: MacHelper.zip
+          if-no-files-found: error
+          retention-days: 7

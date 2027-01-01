@@ -1,11 +1,12 @@
-"""Rebuild src/launcher/WC4-ZH.ico from the SVG files. Needs Microsoft Edge and Pillow.
+"""Rebuild the Windows and Mac icons from the SVG files. Needs Microsoft Edge and Pillow.
 
-The normal launcher build uses the checked-in icon.
+The normal launcher builds use the checked-in icons. --mac leaves the Windows one alone.
 """
 from io import BytesIO
 from pathlib import Path
 import struct
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import time
 
@@ -32,9 +33,24 @@ def render(name, scale, folder):
         return image.convert("RGBA")
 
 
+def write_mac(art):
+    """An .icns is a list of PNG files. These types cover 16 to 512 points at both scales."""
+    chunks = b""
+    for kind, size in ((b"icp4", 16), (b"icp5", 32), (b"icp6", 64), (b"ic07", 128), (b"ic08", 256), (b"ic09", 512),
+                       (b"ic10", 1024), (b"ic11", 32), (b"ic12", 64), (b"ic13", 256), (b"ic14", 512)):
+        name = "WC4-ZH-16" if size == 16 else "WC4-ZH-small" if size < 48 else "WC4-ZH"
+        out = BytesIO()
+        art[name].resize((size, size), Image.LANCZOS).save(out, "PNG")
+        chunks += kind + struct.pack(">I", len(out.getvalue()) + 8) + out.getvalue()
+    (SRC.parent / "mac/WC4-ZH.icns").write_bytes(b"icns" + struct.pack(">I", len(chunks) + 8) + chunks)
+
+
 def main():
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         art = {name: render(name, 1024, folder) for name in ("WC4-ZH-16", "WC4-ZH-small", "WC4-ZH")}
+    write_mac(art)
+    if "--mac" in sys.argv:
+        return
     sizes = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
     data = []
     for size in sizes:
