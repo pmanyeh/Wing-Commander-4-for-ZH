@@ -69,6 +69,38 @@ def patch_choices(src):
     replace(display, "static void Surfaces_Destroy() {\n", "static void Surfaces_Destroy() {\n    ResetMovieChoices();\n")
 
 
+def patch_missing(src):
+    """Skip movie segments that have no file, as movies.ini does with -1.
+
+    Upstream gives up on the whole sequence and returns to the original player. This
+    release has no original movies, so the game would end with an error message. The
+    game's own script asks for one movie that was never shipped: sc_3380.
+    """
+    vlc = src / "libvlc_Movies.cpp"
+    replace(vlc, """    if (!p_retPath)
+        return FALSE;
+
+    p_retPath->assign(movie_dir);
+""", """    std::string probe;
+    if (!p_retPath) // only asks whether this branch can be played
+        p_retPath = &probe;
+
+    p_retPath->assign(movie_dir);
+""")
+    # A missing folder is still an error: that is a wrong setting, not a lost file.
+    replace(vlc, """    //Debug_Info("Create_Movie_Path: %s", p_retPath->c_str());
+    if (GetFileAttributesA(p_retPath->c_str()) == INVALID_FILE_ATTRIBUTES)
+        return FALSE;
+""", """    //Debug_Info("Create_Movie_Path: %s", p_retPath->c_str());
+    if (GetFileAttributesA(p_retPath->c_str()) == INVALID_FILE_ATTRIBUTES) {
+        if (GetLastError() != ERROR_FILE_NOT_FOUND)
+            return FALSE;
+        Debug_Info_Error("Movie file missing, skipped: %s%s", movie_name_fixed, c_branch);
+        return -1;
+    }
+""")
+
+
 def patch_flight(src):
     display, dx11 = src / "Mod_Display.cpp", src / "Display_DX11_Functions.cpp"
     replace(src / "dllmain.cpp", '#include "modifications.h"\n', '#include "modifications.h"\n#include "FlightLayer.h"\n')
@@ -178,6 +210,7 @@ VLC::Instance vlc_instance = VLC::Instance(_countof(vlc_options), vlc_options);
     (src / "ChoiceTable.h").write_text(choices.header(stage_game.COPY, config, font_file), "ascii")
     (src / "FlightTable.h").write_text(flight.header(stage_game.COPY, config, font_file), "ascii")
     patch_choices(src)
+    patch_missing(src)
     patch_flight(src)
     patch_input(src)
     controller_ui.localize(src)

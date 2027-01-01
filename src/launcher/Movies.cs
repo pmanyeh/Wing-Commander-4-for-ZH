@@ -20,12 +20,15 @@ internal static partial class Installation
 
     internal static string MovieFolder(string game) { return SourceMovies(game) ? SourceFolder : UpscaledFolder; }
 
-    internal static void CheckMovies(string game)
+    // The game skips movies that have no file. Without the folder it cannot play at all.
+    internal static string[] MissingMovies(string game)
     {
         string folder = MovieFolder(game);
-        foreach (string name in (folder == SourceFolder ? Source : Original).Keys)
-            if (name.EndsWith(".mp4") && name.StartsWith(folder + "/") && !File.Exists(Path.Combine(game, name)))
-                throw new FileNotFoundException("影片不完整，請到「遊戲設定」改選另一個影片版本。\r\n" + Path.Combine(game, name));
+        if (!Directory.Exists(Path.Combine(game, folder)))
+            throw new DirectoryNotFoundException("找不到影片資料夾，請到「遊戲設定」改選另一個影片版本。\r\n" + Path.Combine(game, folder));
+        return (folder == SourceFolder ? Source : Original).Keys
+            .Where(n => n.EndsWith(".mp4") && n.StartsWith(folder + "/") && !File.Exists(Path.Combine(game, n)))
+            .Select(n => Path.GetFileName(n)).OrderBy(n => n).ToArray();
     }
 
     internal static void AddSource(string game, string original, Action<int> progress)
@@ -72,7 +75,7 @@ internal static partial class Installation
     internal static List<Clip> Library(string game)
     {
         CheckInstalled(game);
-        CheckMovies(game);
+        MissingMovies(game);
         foreach (string file in new[] { "libvlc.dll", "libvlccore.dll" }) Verify(game, file, Original[file]);
         string folder = MovieFolder(game);
         return Patch.Keys.Where(n => n.StartsWith(UpscaledFolder + "/") && n.EndsWith(".en.srt")).OrderBy(n => n)

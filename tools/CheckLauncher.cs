@@ -122,14 +122,18 @@ internal static class CheckLauncher
         var s = new Settings(game);
         s.SourceMovies = true;
         s.SaveGame();
-        Fails(() => Installation.CheckMovies(game), "還沒有原始母帶");
+        Fails(() => Installation.MissingMovies(game), "還沒有原始母帶");
         // Added to a copy from before a subtitle existed, then updated.
         string added = @"\subtitles\sc_1200d.en.srt";
         File.Delete(Path.Combine(game, Installation.UpscaledFolder + added));
         Installation.AddSource(game, original, n => { });
         Is(Installation.Update(game, patch) == 2 && File.Exists(Path.Combine(game, Installation.SourceFolder + added)), "舊副本加入原始母帶後再更新");
         Installation.CheckInstalled(game);
-        Installation.CheckMovies(game);
+        Is(Installation.MissingMovies(game).Length == 0, "原始母帶影片齊全");
+        string movie = Path.Combine(game, Installation.SourceFolder, "SC_0010B.mp4");
+        File.Move(movie, movie + ".bak");
+        Is(Installation.MissingMovies(game).SequenceEqual(new[] { "SC_0010B.mp4" }) && Installation.Library(game).Count == 244, "缺少一段影片");
+        File.Move(movie + ".bak", movie);
         Fails(() => Installation.AddSource(game, original, n => { }), "重複加入原始母帶");
         var library = Installation.Library(game);
         Is(library.Count == 245 && library.All(c => c.Movie.Contains(Installation.SourceFolder) && c.Script.Contains("-->")), "鑑賞室用原始母帶");

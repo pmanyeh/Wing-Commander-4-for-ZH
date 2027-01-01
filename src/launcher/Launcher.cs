@@ -18,7 +18,7 @@ using Store = Installation.Store;
 
 internal sealed partial class Launcher : Form
 {
-    internal const string Version = "0.9.0-beta15";
+    internal const string Version = "0.9.0-beta16";
     internal static readonly Icon AppIcon = new Icon(typeof(Launcher).Assembly.GetManifestResourceStream("WC4-ZH.ico"), SystemInformation.IconSize);
     // Wine red and gold, as in the icon. The WC3 launcher is blue and aqua.
     internal static readonly Color Ink = Color.FromArgb(32, 12, 17), Rail = Color.FromArgb(48, 18, 24), Surface = Color.FromArgb(72, 30, 36);
@@ -305,7 +305,9 @@ internal sealed partial class Launcher : Form
         {
             Installation.Idle();
             Installation.CheckInstalled(game);
-            Installation.CheckMovies(game);
+            string[] missing = Installation.MissingMovies(game);
+            if (missing.Length > 0 && !Confirm("少了 " + missing.Length + " 段影片，遊戲會直接跳過，可能錯過部分劇情：\r\n\r\n"
+                + String.Join("、", missing.Take(10)) + (missing.Length > 10 ? "……" : "") + "\r\n\r\n仍要開始遊戲嗎？")) return;
             var names = Store.Names.Where(n => Store.Auto(game, n)).ToArray();
             SaveSet before = null;
             if (names.Length > 0)

@@ -1,6 +1,6 @@
 # 《銀河飛將 IV》P5｜Windows 啟動器與安裝包
 
-第一個測試版 `0.9.0-beta15` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器，配色改用和圖示相同的酒紅與金色，方便和三代的藍綠色區分。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
+第一個測試版 `0.9.0-beta16` 已可建置：啟動器會從玩家的原版建立獨立中文副本，頁面與功能比照三代啟動器，配色改用和圖示相同的酒紅與金色，方便和三代的藍綠色區分。ZIP 約 4 MB，只含中文化檔案，尚未公開發行。
 
 ```powershell
 python tools/build_launcher.py --package                       # 產生 build/p5/WC4-ZH-<版本>-Windows.zip
@@ -35,6 +35,14 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 ### 影片版本
 
 `Master_FMVs_Source` 與升頻版的檔名相同。逐段比對 278 段的音軌包絡，277 段時間一致，另一段是 0.04 秒的空片，所以不需要三代的分支對調，也共用同一份字幕。設定寫在 `wc4w_en.ini` 的 `[MOVIES] PATH`。
+
+### 影片缺檔
+
+30 週年版沒有附原版的 `.mve` 影片。只要一串片段中缺一段，增強補丁就會把整串交給原版播放器，接著出現「Application files could not be found on the local hard drive or on any CD ROM drive」並結束遊戲。
+
+中文化的 `dwrap.dll` 改成跳過缺少的片段，繼續播放下一段或進入對話選項，並在 `wc4w_en.log` 記下 `Movie file missing, skipped`。修改在 [build_patch.py](../tools/build_patch.py) 的 `patch_missing`。整個影片資料夾都找不到時仍視為錯誤。啟動器遇到缺檔會先列出檔名，由玩家決定是否繼續。
+
+逐一比對 `Gameflow.tre` 的劇情腳本與影片檔，只有 `sc_3380` 有引用卻沒有檔案，GOG、Steam 與舊版 DVD 的 VOB 都沒有。它由第 40 段腳本 6 號房間的一個點擊區觸發，尚未在遊戲中走到那裡確認。
 
 ### 設定位置
 
@@ -103,6 +111,7 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 - 先前版本已由介面安裝、啟動，走過開場選項、影片字幕、任務簡報、空戰通訊、存檔與重新讀檔。
 - 控制器設定視窗：在遊戲中逐一開啟搖桿與滑鼠的 12 個分頁，文字與下拉選單都是中文，按「取消」不會改動設定。校正與另存配置兩個小視窗需要接上搖桿，只檢查過版面。
 - 專案作者完整通關一次，並確認回到交誼廳後不再殘留任務提示，艾克修斯的識別碼選單也正常。
+- 影片缺檔：在測試副本分別移除整場、開頭與結尾的片段，遊戲都能繼續到下一段或對話選項；完整的片段照常銜接。beta15 缺少整場影片時會結束遊戲。
 
 尚未驗證：
 
@@ -111,3 +120,7 @@ python tools/build_launcher.py --check "<安裝目錄>\WC4_Enhanced"   # 用真�
 - 以實體滑鼠長時間空戰的手感、切換中文輸入法後的按鍵
 - 全螢幕啟動、手把與飛行搖桿
 - 這次通關沒有走到的劇情分支
+
+## 正式發行前要完成
+
+- **啟動器線上更新與修復**：移植三代的 `OnlineRelease.cs`、`PatchHistory.cs` 與 `tools/CheckUpdates.cs`（三代 `integration/macos-wine-pr1` 分支，提交 98def2a）。功能包括查詢與下載 GitHub 正式版並驗證 SHA-256、補回缺少的中文化檔案，以及還原上次更新。三代的程式不帶登入資訊，只能讀取公開的 Release，所以要等四代公開發行才能啟用與測試。

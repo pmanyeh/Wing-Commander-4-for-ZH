@@ -237,6 +237,7 @@ internal static partial class Installation
             string name = line.Substring(0, split), digest;
             if (!Original.TryGetValue(name, out digest) && !Source.TryGetValue(name, out digest)) throw new InvalidDataException("共用檔案清單損毀，請備份存檔後另建副本。");
             string path = Path.Combine(game, name);
+            if (!File.Exists(path) && name.EndsWith(".mp4")) continue; // the game skips it, see MissingMovies
             if (File.Exists(path) && Stamp(path) == line.Substring(split + 1) || Same(game, name, digest)) continue;
             throw new IOException("與原版共用的檔案已改變。請先備份存檔，再重新建立中文副本。\r\n" + path);
         }

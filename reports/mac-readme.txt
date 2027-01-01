@@ -1,4 +1,4 @@
-《銀河飛將 IV》正體中文版  0.9.0-beta15（Mac 測試版）
+《銀河飛將 IV》正體中文版  0.9.0-beta16（Mac 測試版）
 Apple 晶片 Mac  /  需自備 Windows 30 週年版（GOG 或 Steam）
 
 這是玩家製作的正體中文化套件，不含遊戲本體。
@@ -24,7 +24,7 @@ Mac 版的安裝程式與啟動器通過了自動化測試，但還沒有在真�
               的遊戲資料夾。也可以選 GOG 的 setup_….exe，所有 .bin 要放在同一層。
   CrossOver   先在容器的 C 槽安裝原版，確認原版可以執行，再關閉遊戲。
               在 CrossOver 按 Open C: Drive 找到 WC4_Enhanced 資料夾，拖進選取視窗。
-              中文副本會建立在 C:\WC4-ZH-0.9.0-beta15。
+              中文副本會建立在 C:\WC4-ZH-0.9.0-beta16。
 
   驗證檔案要讀取約 7 GB，可能需要幾分鐘。
 
@@ -67,11 +67,12 @@ Mac 版的安裝程式與啟動器通過了自動化測試，但還沒有在真�
 遇到問題
   影片字幕變成方框    Wine 版請選「重新安裝」，會重新登記字型。
   影片一頓一頓        Wine 版請選「重新安裝」，會重新套用相容旗標。
+  影片直接跳過        副本少了那段影片。請先確認原版影片完整，再選「重新安裝」。
   安裝中斷            看到「仍在執行」但確定沒有時，按 Command + Shift + 句點顯示隱藏檔。
                       先備份 prefix 資料夾。prefix/drive_c 裡如果有 wc4-install 開頭的資料夾，
                       先確認裡面 old-zh、old-en 的存檔，再刪除空資料夾 .install-lock。
   CrossOver 沒有啟動  在同一個容器按 Run Command，執行：
-      cmd.exe /d /c "cd /d C:\WC4-ZH-0.9.0-beta15 && wc4dvd.exe -L0"
+      cmd.exe /d /c "cd /d C:\WC4-ZH-0.9.0-beta16 && wc4dvd.exe -L0"
   回報時請附上晶片型號、macOS 版本、執行方式、商店版本和操作步驟。
   Wine 版請附「安裝紀錄.log」或「遊戲紀錄.log」。分享前請遮住個人資訊，不要附上遊戲檔案。
 

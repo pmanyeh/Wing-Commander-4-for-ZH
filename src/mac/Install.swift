@@ -8,10 +8,10 @@ struct Problem: LocalizedError {
 }
 
 let fm = FileManager.default
-let version = "0.9.0-beta15"
+let version = "0.9.0-beta16"
 let folder = "WC4-ZH-" + version
 // Written by tools/package_mac.py --pin after each Windows build, before the arm64 build.
-let manifestHash = "1399663263c37d37598c0c789b10efb77e76856c4cedc753b8ac79b309f0064e"
+let manifestHash = "fd45133231d6638271113c0991e34c963cb2d987de042fbbc632106b43082843"
 let gameFolder = "WC4_Enhanced", exe = "wc4dvd.exe", dll = "dwrap.dll"
 let mainIni = "wc4w_en.ini", playerIni = "wc4w_en_ingame.ini"
 let upscaledFolder = "Master_FMVs_Upscaled", sourceFolder = "Master_FMVs_Source"
