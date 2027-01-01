@@ -7,6 +7,7 @@ The launcher is compiled by .github/workflows/mac.yml, started by a push to a bu
 gh run download <run> -n MacHelper-arm64 -D build/mac
 """
 import argparse
+from copy import copy
 from hashlib import sha256
 from pathlib import Path
 import plistlib
@@ -76,9 +77,10 @@ def package(helper):
             files[item] = text.encode()
         out = P5 / f"{name}.zip"
         with ZipFile(out, "w", ZIP_DEFLATED, compresslevel=9) as archive:
-            for entry in app.infolist():
-                data, entry.filename = app.read(entry), f"{name}/{entry.filename}"
-                archive.writestr(entry, data)
+            for source in app.infolist():
+                entry = copy(source)  # keeps the executable bit
+                entry.filename = f"{name}/{source.filename}"
+                archive.writestr(entry, app.read(source))
             for item, data in files.items():
                 entry = ZipInfo(f"{name}/{item}", pc.getinfo("WC4-ZH.exe").date_time)
                 entry.create_system, entry.compress_type = 3, ZIP_DEFLATED

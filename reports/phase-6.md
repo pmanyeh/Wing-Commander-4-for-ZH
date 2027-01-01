@@ -42,6 +42,6 @@ python tools/package_mac.py --helper build/mac/MacHelper.zip
 - `Xanlib.dll` 補上旗標後的雜湊和三代實機用過的 `XANLIB.DLL` 相同。
 - 在 Windows 用補上四個旗標的副本執行，確認 DEP 已開啟。片頭影片、對話選項、第一個任務的飛行畫面、通訊影片與中文字幕都正常，沒有當機。
 - 逐一核對主程式、`dwrap.dll`、libVLC 等檔案的匯入函式，這版 Wine 引擎都有提供。這只代表載得起來，不代表行為相同。
-- Actions 以替代檔案執行 [Test.swift](../src/mac/Test.swift) 與 [test_wine.sh](../src/mac/test_wine.sh)：建立副本、失敗還原、設定、原始母帶、清單竄改、重新安裝與啟動參數。
+- [Actions 建置](https://github.com/pmanyeh/Wing-Commander-4-for-ZH/actions/runs/53132883211)（beta15）以替代檔案執行 [Test.swift](../src/mac/Test.swift) 與 [test_wine.sh](../src/mac/test_wine.sh)：建立副本、失敗還原、設定、原始母帶、清單竄改、重新安裝與啟動參數。
 
 尚未驗證：實際安裝與啟動、影片流暢度、字幕字型、聲音、手把、全螢幕切換、存讀檔，以及 CrossOver 的全部流程。Wine 引擎的下載與解壓步驟沿用三代，四代的流程沒有重跑。CrossOver 版沒有套用 NX 旗標與字型登記，做法和三代相同。
